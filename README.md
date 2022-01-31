@@ -1,3 +1,6 @@
 # CSE439-Project
 
-REPLACE THIS TEXT WITH TEAM MEMBER NAMES AND STUDENT IDS
+Aaron Arora
+Michael Casey 466580
+Ashley Lin
+Katie Steinmeyer
