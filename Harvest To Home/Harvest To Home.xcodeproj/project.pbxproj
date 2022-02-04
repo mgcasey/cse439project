@@ -15,6 +15,8 @@
 		94D3D9B827AB2E8D005BA0FC /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 94D3D9B627AB2E8D005BA0FC /* LaunchScreen.storyboard */; };
 		94D3D9C327AB2E8D005BA0FC /* Harvest_To_HomeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D3D9C227AB2E8D005BA0FC /* Harvest_To_HomeTests.swift */; };
 		94D3D9CE27AB2E8D005BA0FC /* Harvest_To_HomeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D3D9CD27AB2E8D005BA0FC /* Harvest_To_HomeUITests.swift */; };
+		94D3D9DC27ACE02F005BA0FC /* NutritionStructs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D3D9DB27ACE02F005BA0FC /* NutritionStructs.swift */; };
+		94D3D9DE27ACE05E005BA0FC /* RecipeStructs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D3D9DD27ACE05E005BA0FC /* RecipeStructs.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -49,6 +51,8 @@
 		94D3D9C927AB2E8D005BA0FC /* Harvest To HomeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Harvest To HomeUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		94D3D9CD27AB2E8D005BA0FC /* Harvest_To_HomeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Harvest_To_HomeUITests.swift; sourceTree = "<group>"; };
 		94D3D9CF27AB2E8D005BA0FC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		94D3D9DB27ACE02F005BA0FC /* NutritionStructs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionStructs.swift; sourceTree = "<group>"; };
+		94D3D9DD27ACE05E005BA0FC /* RecipeStructs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeStructs.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -106,6 +110,8 @@
 				94D3D9B427AB2E8D005BA0FC /* Assets.xcassets */,
 				94D3D9B627AB2E8D005BA0FC /* LaunchScreen.storyboard */,
 				94D3D9B927AB2E8D005BA0FC /* Info.plist */,
+				94D3D9DB27ACE02F005BA0FC /* NutritionStructs.swift */,
+				94D3D9DD27ACE05E005BA0FC /* RecipeStructs.swift */,
 			);
 			path = "Harvest To Home";
 			sourceTree = "<group>";
@@ -258,7 +264,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				94D3D9DE27ACE05E005BA0FC /* RecipeStructs.swift in Sources */,
 				94D3D9B027AB2E8C005BA0FC /* ViewController.swift in Sources */,
+				94D3D9DC27ACE02F005BA0FC /* NutritionStructs.swift in Sources */,
 				94D3D9AC27AB2E8C005BA0FC /* AppDelegate.swift in Sources */,
 				94D3D9AE27AB2E8C005BA0FC /* SceneDelegate.swift in Sources */,
 			);
