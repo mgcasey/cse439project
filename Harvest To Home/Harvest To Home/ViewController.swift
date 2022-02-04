@@ -14,7 +14,7 @@ class ViewController: UIViewController {
         // Do any additional setup after loading the view.
 //        testNutrientCall()
 //        foodNutrientsAPICall(foodName:"Almond Milk")
-        recipeAPICall()
+//        recipeAPICall()
     }
     
     func recipeAPICall() {
@@ -22,15 +22,16 @@ class ViewController: UIViewController {
         //api key = a5c5ba3605644bdda0cdd175fcd4416f
         //DISCLAIMER -- we have a limit of 150 points per day on free account, this will likely run out quick? so test sparingly
 //        https://api.spoonacular.com/recipes/findByIngredients
+        let julySeasonal = "apples,+beans,+blackberries,+cantaloupes,+cucumbers,+eggplant,+herbs,+nectarines,+peaches,+peppers,+potatoes,+raspberries,+squash,+tomatoes"
+        let numberOfFoods = "14"
+        
         let apiKey = "a5c5ba3605644bdda0cdd175fcd4416f"
-        let requestUrl = URL(string: "https://api.spoonacular.com/recipes/findByIngredients?apiKey=\(apiKey)&ingredients=apples,+flour,+sugar&number=1")
+        let requestUrl = URL(string: "https://api.spoonacular.com/recipes/findByIngredients?apiKey=\(apiKey)&ingredients=\(julySeasonal)&number=\(numberOfFoods)")
         
         let data = try! Data(contentsOf: requestUrl!)
         let theData = try! JSONDecoder().decode([RecipeAPIResults].self, from:data)
         print(theData)
     }
-    
-    
     
     func testNutrientCall() {
         let apiKey = "cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy"
