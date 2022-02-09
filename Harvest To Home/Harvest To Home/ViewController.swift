@@ -14,7 +14,19 @@ class ViewController: UIViewController {
         // Do any additional setup after loading the view.
 //        testNutrientCall()
 //        foodNutrientsAPICall(foodName:"Almond Milk")
-//        recipeAPICall()
+        recipeAPICall()
+//        getRecipeDetails()
+    }
+    
+    func getRecipeDetails(recipeId: Int) {
+//        let recipeId = "664689"
+//        https://api.spoonacular.com/recipes/716429/information?includeNutrition=false
+        let apiKey = "a5c5ba3605644bdda0cdd175fcd4416f"
+        let requestUrl = URL(string:"https://api.spoonacular.com/recipes/\(recipeId)/information?apiKey=\(apiKey)&includeNutrition=false")
+        
+        let data = try! Data(contentsOf: requestUrl!)
+        let theData = try! JSONDecoder().decode(RecipeDetails.self, from:data)
+        print(theData)
     }
     
     func recipeAPICall() {
@@ -30,7 +42,8 @@ class ViewController: UIViewController {
         
         let data = try! Data(contentsOf: requestUrl!)
         let theData = try! JSONDecoder().decode([RecipeAPIResults].self, from:data)
-        print(theData)
+        print(theData[1])
+        getRecipeDetails(recipeId: theData[1].id)
     }
     
     func testNutrientCall() {
@@ -57,7 +70,7 @@ class ViewController: UIViewController {
         let data = try! Data(contentsOf: requestUrl!)
 //        print(data.results.foods[0].foodNutrients)
         let theData = try! JSONDecoder().decode(NutritionAPIResults.self, from:data)
-        print(theData.foods[0])
+        print(theData.foods[1])
         //fcid 45001529
 //        print("data \(theData.foods[0])")
 //        print("before unwrapping")
