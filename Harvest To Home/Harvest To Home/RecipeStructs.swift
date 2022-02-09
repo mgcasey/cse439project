@@ -9,6 +9,8 @@ import Foundation
 
 struct RecipeAPIResults: Decodable {
     let title: String
+    let id: Int
+    let image: String
     let usedIngredients: [Ingredient]
     let usedIngredientCount: Int
 }
@@ -17,6 +19,43 @@ struct Recipe: Decodable {
     let title: String
     let usedIngredients: [Ingredient]
     let usedIngredientCount: Int
+}
+
+struct RecipeDetails: Decodable {
+    let id: Int
+    let title: String
+    let image: String
+    let imageType: String
+    let servings: Int
+    let readyInMinutes: Int
+    let license: String
+    let sourceName: String
+    let sourceUrl: String
+    let spoonacularSourceUrl: String
+    let aggregateLikes: Int
+    let healthScore: Double
+    let spoonacularScore: Double
+    let pricePerServing: Double
+//    let analyzedInstructions: [String?]
+    let cheap: Bool
+    let creditsText: String
+    let cuisines: [String?]
+    let dairyFree: Bool
+    let diets: [String?]
+    let gaps: String
+    let glutenFree: Bool?
+    let instructions: String?
+    let ketogenic: Bool?
+    let lowFodmap: Bool?
+    let occasions: [String?]
+    let sustainable: Bool?
+    let vegan: Bool?
+    let vegetarian: Bool?
+    let veryHealthy: Bool?
+    let veryPopular: Bool?
+    let whole30: Bool?
+    let weightWatcherSmartPoints: Int?
+    let dishTypes: [String?]
 }
 
 //"title": "Apple Or Peach Strudel",
