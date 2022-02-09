@@ -39,9 +39,9 @@ class ViewController: UIViewController {
 //        let fdic = "1999631"
         let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/food/\(fdcId)?api_key=\(apiKey)")
         do {
-            let data = try! Data(contentsOf: requestUrl!)
+            let data = try Data(contentsOf: requestUrl!)
             print(data)
-            let theData = try! JSONDecoder().decode(NutritionAPIFoodResults.self, from:data)
+            let theData = try JSONDecoder().decode(NutritionAPIFoodResults.self, from:data)
             print(theData)
             print(theData.labelNutrients)
         }

@@ -31,7 +31,7 @@ struct NutritionAPIFoodResults : Decodable {
     let servingSizeUnit: String
     let packageWeight: String
     let foodUpdateLog:[FoodUpdate]?
-    // may need to find a way to use Codable to get the list of nutrients?
+    // may need to find a way to use Codable to get the list of nutrients? Not sure
     let labelNutrients:LabelNutrients
     
 }
