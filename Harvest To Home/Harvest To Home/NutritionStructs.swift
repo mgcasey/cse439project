@@ -7,32 +7,34 @@
 
 import Foundation
 
+// Structs for /food/{fcdId} requests
 
-struct NutritionAPIFoodResults : Decodable {
+struct NutritionAPIFDCIdResults : Decodable {
     let foodComponents:[String]?
-    let foodAttributes:[FoodAttribute]
+    let foodAttributes:[FoodAttribute]?
     let foodPortions: [String]?
     let fdcId: Int
     let description: String
-    let publicationDate: String
-    let foodNutrients: [FoodNutrient]
-    let dataType: String // maybe make enum?
-    let foodClass: String
-    let modifiedDate: String // should we convert this to date?
-    let availableDate: String // same with this one
-    let brandOwner: String
-    let brandName: String
-    let dataSource: String
-    let brandedFoodCategory: String
-    let gtinUpc: String
-    let ingredients: String
-    let marketCountry: String
-    let servingSize: Float
-    let servingSizeUnit: String
-    let packageWeight: String
-    let foodUpdateLog:[FoodUpdate]?
+    let foodNutrients: [FoodNutrient]?
+    let foodClass: String?
+    let brandedFoodCategory: String?
+    let ingredients: String?
+    let servingSize: Float?
+    let servingSizeUnit: String?
+    let labelNutrients:LabelNutrients?
+//    let gtinUpc: String
+//    let marketCountry: String
+//    let publicationDate: String
+//    let dataType: String // maybe make enum?
+//    let modifiedDate: String // should we convert this to date?
+//    let availableDate: String // same with this one
+//    let brandOwner: String
+//    let brandName: String
+//    let dataSource: String
+//    let packageWeight: String
+//    let foodUpdateLog:[FoodUpdate]?
     // may need to find a way to use Codable to get the list of nutrients? Not sure
-    let labelNutrients:LabelNutrients
+    
     
 }
 
@@ -65,31 +67,31 @@ struct FoodNutrientDerivation: Decodable {
     let description: String
 }
 
-struct FoodUpdate: Decodable {
-    let foodComponents:[String]?
-    let foodAttributes:[FoodAttribute]?
-    let foodPortions: [String]?
-    let fdcId: Int?
-    let description: String?
-    let publicationDate: String?
-    let foodNutrients: [FoodNutrient]?
-    let dataType: String?
-    let foodClass: String?
-    let modifiedDate: String?// should we convert this to date?
-    let availableDte: String? // same with this one
-    let brandOwner: String?
-    let brandName: String?
-    let subbrandName: String?
-    let dataSource: String?
-    let brandedFoodCategory: String?
-    let gtinUpc: String?
-    let ingredients: String?
-    let marketCountry: String?
-    let servingSize: Float?
-    let servingSizeUnit: String?
-    let packageWeight: String?
-    let notaSignificantSourceOf: String?
-}
+//struct FoodUpdate: Decodable {
+//    let foodComponents:[String]?
+//    let foodAttributes:[FoodAttribute]?
+//    let foodPortions: [String]?
+//    let fdcId: Int?
+//    let description: String?
+//    let publicationDate: String?
+//    let foodNutrients: [FoodNutrient]?
+//    let dataType: String?
+//    let foodClass: String?
+//    let modifiedDate: String?// should we convert this to date?
+//    let availableDte: String? // same with this one
+//    let brandOwner: String?
+//    let brandName: String?
+//    let subbrandName: String?
+//    let dataSource: String?
+//    let brandedFoodCategory: String?
+//    let gtinUpc: String?
+//    let ingredients: String?
+//    let marketCountry: String?
+//    let servingSize: Float?
+//    let servingSizeUnit: String?
+//    let packageWeight: String?
+//    let notaSignificantSourceOf: String?
+//}
 
 struct LabelNutrients: Decodable {
     let fat: NutrientValue?
@@ -103,6 +105,7 @@ struct LabelNutrients: Decodable {
     let protein: NutrientValue?
     let calcium: NutrientValue?
     let iron:NutrientValue?
+    let potassium: NutrientValue?
     let calories: NutrientValue?
     
 }
@@ -112,47 +115,68 @@ struct NutrientValue : Decodable {
 }
 
 
-struct NutritionAPIResults: Decodable {
-    let totalHits: Int
-    let currentPage: Int
-    let totalPages: Int
-    let foodSearchCriteria: searchCriteria
-    let foods: [food]
+// Structs for /foods/search
+
+struct NutritionAPIFoodSearchResults : Decodable {
+    let totalHits: Int?
+    let currentPage: Int?
+    let totalPages: Int?
+    let pageList: [Int]?
+    let foodSearchCriteria:searchCriteria
+    let foods: [Food]
+    
 }
+
+
 
 struct searchCriteria: Decodable {
     let query: String
-    let dataType: [String]?
-    let pageSize: Int
-    let pageNumber: Int
-    let sortBy: String?
-    let sortOrder: String?
+    let generalSearchInput: String?
+    let pageNumber: Int?
+    let numberOfResultsPerPage: Int?
+    let pageSize: Int?
+    let requireAllWords: Bool?
 }
 
-struct food: Decodable {
+struct Food: Decodable {
     let fdcId: Int
-    let dataType: String?
     let description: String
-    let foodCode: Int?
-    let publicationDate: String?
-    let scientificName: String?
-    let brandOwner: String?
+    let lowercaseDescription: String
+    let commonNames: String?
     let additionalDescriptions: String?
-    let ingredients: String?
-    let foodNutrients: [nutrients]?
+    let dataType: String?
+    let foodCode: Int?
+    let publishedDate: String?
+    let foodCategory: String?
+    let foodCategoryId:Int?
+    let allHighlightFields: String?
+    let score: Float?
+    let foodNutrients: [SearchNutrient]?
+    let finalFoodInputFoods: [FinalFoodInputFood]
 
 }
 
-struct nutrients: Decodable {
-    let number: Int?
-    let name: String?
-    let amount: Float?
-    let unitName: String?
-    let derivationCode: String?
-    let derivationDescription: String?
+struct SearchNutrient: Decodable {
+    let nutrientId: Int?
+    let nutrientName: String?
+    let nutrientNumber: String?
+    let value: Float?
+    let rank: Int?
+    let indentLevel: Int?
+    let foodNutrientId: Int?
 }
 
-struct unwrappedFood {
-    let title: String
-    let nutrients: [nutrients]
+struct FinalFoodInputFood : Decodable {
+    let foodDescription: String?
+    let gramWeight: Int?
+    let id: Int?
+    let portionCode: String?
+    let portionDescription: String?
+    let unit: String?
+    let rank: Int?
+    let srCode: Int?
+    let value: Float?
 }
+
+
+

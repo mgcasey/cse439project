@@ -12,8 +12,8 @@ class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
-        testNutrientCall()
-//        foodNutrientsAPICall(foodName:"Almond Milk")
+//        testNutrientCall()
+        foodNutrientsAPICall(foodName:"Almond Milk")
 //        recipeAPICall()
     }
     
@@ -34,19 +34,20 @@ class ViewController: UIViewController {
     }
     
     func testNutrientCall() {
+        print("******************** testNutrientCall **********************")
         let apiKey = "cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy"
         let fdcId = "2015943"
-//        let fdic = "1999631"
+//        let fdcId = "1999631"
         let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/food/\(fdcId)?api_key=\(apiKey)")
         do {
             let data = try Data(contentsOf: requestUrl!)
             print(data)
-            let theData = try JSONDecoder().decode(NutritionAPIFoodResults.self, from:data)
+            let theData = try JSONDecoder().decode(NutritionAPIFDCIdResults.self, from:data)
             print(theData)
-            print(theData.labelNutrients)
+            print(theData.labelNutrients!)
         }
         catch {
-            print("error getting nutrition data")
+            print("error getting nutrition FCD Id data")
         }
 //        let data = try! Data(contentsOf: requestUrl!)
 //        let theData = try! JSONDecoder().decode(food.self, from:data)
@@ -59,18 +60,33 @@ class ViewController: UIViewController {
         //nutrition database api key: cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy
         //https://api.nal.usda.gov/fdc/v1/foods/search?query=apple&pageSize=2&api_key=cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy
         //curl https://api.nal.usda.gov/fdc/v1/foods/search?api_key=DEMO_KEY&query=Cheddar%20Cheese
-        
+        print("******************** foodNutrientsAPICall **********************")
+//        let other = "gummy bears"
         let apiKey = "cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy"
-        let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/foods/search?api_key=\(apiKey)&query=cheddar%20cheese&dataType=Survey%20%28FNDDS%29&pagesize=5")
+        let foodNameNoSpaces = foodName.replacingOccurrences(of: " ", with: "%20")
+        
+//        let foodNameNoSpaces = other.replacingOccurrences(of: " ", with: "%20")
+        let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/foods/search?api_key=\(apiKey)&query=\(foodNameNoSpaces)&pageSize=1")
+//        let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/foods/search?api_key=cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy&query=Almond%20Milk&pageSize=1")
+        print(requestUrl!)
 
         do {
             let data = try Data(contentsOf: requestUrl!)
-            let theData = try JSONDecoder().decode(NutritionAPIFoodResults.self, from:data)
-            print(theData.labelNutrients)
+            print(data)
+            let theData = try JSONDecoder().decode(NutritionAPIFoodSearchResults.self, from:data)
+            print(theData.foods)
         }
-        catch {
-            print("error getting video data")
-        }
+        catch DecodingError.keyNotFound( _ , let context) {
+                   fatalError("Failed to decode file from bundle due to missing key not found – \(context.debugDescription)")
+               } catch DecodingError.typeMismatch(_, let context) {
+                   fatalError("Failed to decode file from bundle due to type mismatch – \(context.debugDescription)")
+               } catch DecodingError.valueNotFound(let type, let context) {
+                   fatalError("Failed to decode file from bundle due to missing \(type) value – \(context.debugDescription)")
+               } catch DecodingError.dataCorrupted(_) {
+                   fatalError("Failed to decode file from bundle because it appears to be invalid JSON")
+               } catch {
+                   fatalError("Failed to decode file from bundle: \(error.localizedDescription)")
+               }
        
         //fcid 45001529
 //        print("data \(theData.foods[0])")
