@@ -7,6 +7,22 @@
 
 import Foundation
 
+//this is a class for the storyboard
+//I know it looks the same as the struct but I think I need it to be var?
+//we can discuss later in class if there are issues with it
+
+import UIKit
+class RecipeforStoryboard {
+    var recipeImage: UIImage
+    var recipeTitle: String
+    
+    init(recipeImage: UIImage, recipeTitle: String){
+        self.recipeImage = recipeImage
+        self.recipeTitle = recipeTitle
+    }
+    
+}
+
 struct RecipeAPIResults: Decodable {
     let title: String
     let id: Int
