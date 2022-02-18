@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 50;
+	objectVersion = 52;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -19,6 +19,10 @@
 		94D3D9CE27AB2E8D005BA0FC /* Harvest_To_HomeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D3D9CD27AB2E8D005BA0FC /* Harvest_To_HomeUITests.swift */; };
 		94D3D9DC27ACE02F005BA0FC /* NutritionStructs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D3D9DB27ACE02F005BA0FC /* NutritionStructs.swift */; };
 		94D3D9DE27ACE05E005BA0FC /* RecipeStructs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D3D9DD27ACE05E005BA0FC /* RecipeStructs.swift */; };
+		94D3D9E227BD86AE005BA0FC /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 94D3D9E127BD86AE005BA0FC /* GoogleService-Info.plist */; };
+		94D3D9E527BD8AB1005BA0FC /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 94D3D9E427BD8AB1005BA0FC /* FirebaseAnalytics */; };
+		94D3D9E727BD8AB1005BA0FC /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 94D3D9E627BD8AB1005BA0FC /* FirebaseAuth */; };
+		94D3D9E927BD8AB1005BA0FC /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 94D3D9E827BD8AB1005BA0FC /* FirebaseFirestore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -57,6 +61,7 @@
 		94D3D9CF27AB2E8D005BA0FC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		94D3D9DB27ACE02F005BA0FC /* NutritionStructs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionStructs.swift; sourceTree = "<group>"; };
 		94D3D9DD27ACE05E005BA0FC /* RecipeStructs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeStructs.swift; sourceTree = "<group>"; };
+		94D3D9E127BD86AE005BA0FC /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -64,6 +69,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				94D3D9E527BD8AB1005BA0FC /* FirebaseAnalytics in Frameworks */,
+				94D3D9E727BD8AB1005BA0FC /* FirebaseAuth in Frameworks */,
+				94D3D9E927BD8AB1005BA0FC /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -107,6 +115,7 @@
 		94D3D9AA27AB2E8C005BA0FC /* Harvest To Home */ = {
 			isa = PBXGroup;
 			children = (
+				94D3D9E127BD86AE005BA0FC /* GoogleService-Info.plist */,
 				94D3D9AB27AB2E8C005BA0FC /* AppDelegate.swift */,
 				94D3D9AD27AB2E8C005BA0FC /* SceneDelegate.swift */,
 				94D3D9AF27AB2E8C005BA0FC /* ViewController.swift */,
@@ -156,6 +165,11 @@
 			dependencies = (
 			);
 			name = "Harvest To Home";
+			packageProductDependencies = (
+				94D3D9E427BD8AB1005BA0FC /* FirebaseAnalytics */,
+				94D3D9E627BD8AB1005BA0FC /* FirebaseAuth */,
+				94D3D9E827BD8AB1005BA0FC /* FirebaseFirestore */,
+			);
 			productName = "Harvest To Home";
 			productReference = 94D3D9A827AB2E8C005BA0FC /* Harvest To Home.app */;
 			productType = "com.apple.product-type.application";
@@ -227,6 +241,9 @@
 				Base,
 			);
 			mainGroup = 94D3D99F27AB2E8C005BA0FC;
+			packageReferences = (
+				94D3D9E327BD8AB1005BA0FC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			productRefGroup = 94D3D9A927AB2E8C005BA0FC /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -244,6 +261,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				94D3D9B827AB2E8D005BA0FC /* LaunchScreen.storyboard in Resources */,
+				94D3D9E227BD86AE005BA0FC /* GoogleService-Info.plist in Resources */,
 				94D3D9B527AB2E8D005BA0FC /* Assets.xcassets in Resources */,
 				94D3D9B327AB2E8C005BA0FC /* Main.storyboard in Resources */,
 			);
@@ -459,7 +477,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "arora-casey-lin-steinmeyer.Harvest-To-Home";
+				PRODUCT_BUNDLE_IDENTIFIER = "HarvestToHome.Harvest-To-Home";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -478,7 +496,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "arora-casey-lin-steinmeyer.Harvest-To-Home";
+				PRODUCT_BUNDLE_IDENTIFIER = "HarvestToHome.Harvest-To-Home";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -609,6 +627,35 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		94D3D9E327BD8AB1005BA0FC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.12.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		94D3D9E427BD8AB1005BA0FC /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 94D3D9E327BD8AB1005BA0FC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
+		};
+		94D3D9E627BD8AB1005BA0FC /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 94D3D9E327BD8AB1005BA0FC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		94D3D9E827BD8AB1005BA0FC /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 94D3D9E327BD8AB1005BA0FC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 94D3D9A027AB2E8C005BA0FC /* Project object */;
 }

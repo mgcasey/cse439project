@@ -135,7 +135,7 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="xdp-SZ-Mel" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-578" y="294"/>
+            <point key="canvasLocation" x="-600" y="-145"/>
         </scene>
     </scenes>
     <resources>
