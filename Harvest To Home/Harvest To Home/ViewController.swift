@@ -7,7 +7,7 @@
 
 import UIKit
 import Firebase
-import FirebaseFirestoreTarget
+//import FirebaseFirestoreTarget
 
 class ViewController: UIViewController {
 
@@ -18,10 +18,22 @@ class ViewController: UIViewController {
 //        foodNutrientsAPICall(foodName:"Almond Milk")
 //        recipeAPICall()
 //        getRecipeDetails()
+        firebaseCall()
         
     }
     
     func firebaseCall() {
+        let db = Firestore.firestore()
+        db.collection("States").document("Missouri").collection("May").getDocuments() { (querySnapshot, err) in
+            if let err = err {
+                print("Error getting documents: \(err)")
+            } else {
+                for document in querySnapshot!.documents {
+                    print("\(document.documentID) => \(document.data())")
+                }
+            }
+            
+        }
 //        let MissouriDoc = Firestore.collection('States')
 //            .firestore().collection("States").document("Missouri")
         
