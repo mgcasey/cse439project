@@ -6,16 +6,25 @@
 //
 
 import UIKit
+import Firebase
+import FirebaseFirestoreTarget
 
 class ViewController: UIViewController {
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
 //        testNutrientCall()
 //        foodNutrientsAPICall(foodName:"Almond Milk")
-        recipeAPICall()
+//        recipeAPICall()
 //        getRecipeDetails()
+        
+    }
+    
+    func firebaseCall() {
+//        let MissouriDoc = Firestore.collection('States')
+//            .firestore().collection("States").document("Missouri")
+        
     }
     
     func getRecipeDetails(recipeId: Int) {
