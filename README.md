@@ -19,6 +19,7 @@ git checkout BRANCHNAME -> switch which branch you're on
 
 git checkout -b BRANCHNAME -> will create a new branch and switch to it
 
+git pull origin main -> pull from main branch onto local branch 
 
 Sources:
 
