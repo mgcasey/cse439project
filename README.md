@@ -23,4 +23,4 @@ git checkout -b BRANCHNAME -> will create a new branch and switch to it
 Sources:
 
 Firebase setup:
-https://firebase.google.com/docs/ios/setup
+https://console.firebase.google.com/project/harvesttohome-7544f/overview
