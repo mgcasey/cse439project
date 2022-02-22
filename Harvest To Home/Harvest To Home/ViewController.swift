@@ -10,36 +10,35 @@ import Firebase
 //import FirebaseFirestoreTarget
 
 class ViewController: UIViewController {
+    
+    // Name of food, month that begins season, month that ends season
+    typealias FoodInfo = (String, Int, Int)
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        print("view did load")
         // Do any additional setup after loading the view.
 //        testNutrientCall()
 //        foodNutrientsAPICall(foodName:"Almond Milk")
 //        recipeAPICall()
 //        getRecipeDetails()
 //        firebaseCall()
-        let mo = ["August","September", "October", "November", "December"]
-        let all_mo_foods = ["Apples,Apricots,Blackberries,Blueberries,Cantaloupe,Cherries,Gooseberries,Table Grapes,Wine Grapes,Nectarines,Peaches,Pears,Plums,Black Raspberries,Red Raspberries,Strawberries,Watermelon,Artichokes,Asparagus,Lima Beans,Snap Beans,Beets,Broccoli,Brussels Sprouts,Cabbage,Carrots,Cauliflower,Cucumbers,Eggplant,Garlic,Greens,Horseradish,Kohlrabi,Leeks,Lettuce,Okra,Dry Onions,Green Onions,Green Peas,Southern Peas,Bell Peppers,Hot Peppers,Popcorn,Potatoes,Pumpkins,Radishes,Rhubarb,Spinach,Summer Squash,Winter Squash,Sweet Corn,Sweet Potatoes,Tomatoes,Turnips"]
         
-        let aug_foods = "Apples,Blackberries,Blueberries,Cantaloupe,Table Grapes,Wine Grapes,Nectarines,Peaches,Pears,Plums,Red Raspberries,Strawberries,Watermelon,Artichokes,Lima Beans,Snap Beans,Beets,Broccoli,Cabbage,Carrots,Cucumbers,Eggplant,Garlic,Horseradish,Leeks,Okra,Dry Onions,Green Onions,Green Peas,Southern Peas,Bell Peppers,Hot Peppers,Popcorn,Potatoes,Pumpkins,Radishes,Rhubarb,Summer Squash,Winter Squash,Sweet Corn,Sweet Potatoes,Tomatoes,Turnips"
-        let sept_foods = "Apples,Blackberries,Blueberries,Cantaloupe,Table Grapes,Wine Grapes,Nectarines,Peaches,Pears,Plums,Red Raspberries,Strawberries,Watermelon,Artichokes,Lima Beans,Snap Beans,Beets,Broccoli,Cabbage,Carrots,Cauliflower,Cucumbers,Eggplant,Garlic,Greens,Horseradish,Kohlrabi,Leeks,Lettuce,Okra,Dry Onions,Green Onions,Green Peas,Southern Peas,Bell Peppers,Hot Peppers,Popcorn,Potatoes,Pumpkins,Radishes,Rhubarb,Spinach,Summer Squash,Winter Squash,Sweet Corn,Sweet Potatoes,Tomatoes,Turnips"
-        let oct_foods = "Apples,Blueberries,Cantaloupe,Table Grapes,Wine Grapes,Peaches,Pears,Plums,Red Raspberries,Watermelon,Lima Beans,Snap Beans,Beets,Broccoli,Cabbage,Carrots,Cauliflower,Cucumbers,Eggplant,Garlic,Greens,Horseradish,Kohlrabi,Lettuce,Okra,Dry Onions,Green Onions,Green Peas,Southern Peas,Bell Peppers,Hot Peppers,Popcorn,Potatoes,Pumpkins,Radishes,Rhubarb,Spinach,Summer Squash,Winter Squash,Sweet Corn,Sweet Potatoes,Tomatoes,Turnips"
-        let nov_foods = "Apples,Cantaloupe,Table Grapes,Wine Grapes,Pears,Plums,Red Raspberries,Watermelon,Snap Beans,Beets,Broccoli,Cabbage,Cauliflower,Cucumbers,Eggplant,Garlic,Greens,Horseradish,Kohlrabi,Lettuce,Okra,Dry Onions,Green Onions,Green Peas,Southern Peas,Bell Peppers,Hot Peppers,Popcorn,Potatoes,Pumpkins,Radishes,Rhubarb,Spinach,Summer Squash,Winter Squash,Sweet Potatoes,Tomatoes,Turnips"
-        let dec_foods = "Apples,Snap Beans,Beets,Broccoli,Cauliflower,Garlic,Greens,Horseradish,Lettuce,Dry Onions,Hot Peppers,Popcorn,Potatoes,Pumpkins,Spinach,Winter Squash,Sweet Potatoes,Turnips"
         
-        let monthfoods = [aug_foods, sept_foods,oct_foods,nov_foods,dec_foods]
+/** Here's an example of a list of food data to be loaded into firebase. You create an array of
+ FoodInfo tuples, with the name of the food first, the month that begins its season, and then the month that ends its season.*/
+        let mo_foods = [("apples", 6, 12), ("apricots", 6, 7), ("blackberries", 6, 9), ("blueberries", 6, 10), ("cantaloupe", 6, 11), ("cherries", 5, 7), ("gooseberries", 5, 7), ("table grapes", 7,11), ("wine grapes", 7, 11), ("nectarines", 6, 9), ("peaches", 6, 10), ("pears", 7, 11), ("plums", 6, 11), ("black raspberries", 6, 7), ("red raspberries", 6, 11), ("strawberries", 5, 9), ("watermelon", 6, 11), ("artichokes", 7,9), ("asparagus", 3,7), ("lima beans", 7, 10), ("snap beans", 6, 11), ("beets", 5, 12), ("brocooli", 5, 12), ("brussels sprouts", 5, 6), ("cabbage", 5, 11), ("carrots", 6, 11), ("cauliflower", 5, 12), ("cucumbers", 5, 11), ("eggplant", 6, 11), ("garlic", 6, 12), ("greens", 5, 12), ("horseradish", 6, 12), ("kohlrabi", 5, 11), ("leeks", 5, 9), ("lettuce", 4, 12), ("okra", 6, 11), ("dry onions", 5, 12), ("green onions", 4, 11), ("green peas", 4, 12), ("southern peas", 7, 11), ("bell peppers", 7, 11), ("hot peppers", 7, 11), ("popcorn", 8, 12), ("potatoes", 6, 12), ("pumpkins", 7, 12), ("radishes", 5, 11), ("rhubarb", 5, 11), ("spnach", 3, 12), ("summer squash", 5, 11), ("winter squash", 7, 12), ("sweet corn", 6, 10), ("sweet potatoes", 8, 12), ("tomatoes", 5, 11), ("turnips", 5, 12)]
         
-        let mo_foods = [("apples", 6, 12), ("apricots", 6, 7), ("blackberries", 6, 9), ("blueberries", 6, 10), ("cantaloupe", 6, 11), ("cherries", 5, 7), ("gooseberries", 5, 7), ("table grapes", 7,11), ("wine grapes", 7, 11), ("nectarines", 6, 9), ("peaches", 6, 10), ("pears", 7, 11), ("plums", 6, 11), ("black raspberries", 6, 7), ("red raspberries", 6, 11), ("strawberries", 5, 9), ("watermelon", 6, 11), ("artichokes", 7,9)]
+//        print(mo_foods)
+//        print(mo_foods[0].0)
         
-        print(mo_foods)
-        print(mo_foods[0].0)
-        
-//        writeFoodData(state:"Missouri", months: mo, foodsByMonth:monthfoods)
+/** This function writes data to the firebase */
+//        writeFoodData(state:"Missouri", foodData: mo_foods)
 
     }
     
+    
+    
+    /// firebaseCall() is a function to test the connection to Firebase. Mostly used in configuration and debugging.
     func firebaseCall() {
         let db = Firestore.firestore()
         db.collection("States").document("Missouri").collection("May").getDocuments() { (querySnapshot, err) in
@@ -68,25 +67,33 @@ class ViewController: UIViewController {
         print(theData)
     }
     
-    func writeFoodData(state:String, months: [String], foodsByMonth:[String]) {
+    
+    
+    
+    /// This function writes data to the Firebase database, specifically foods and the beginning and end months to their seasons
+    /// - Parameters:
+    ///   - state: String representing the state that the data is for
+    ///   - foodData: array of FoodInfo tuples representing the data to be written to the database
+    func writeFoodData(state:String, foodData:[FoodInfo]) {
         // Add a new document in collection "cities"
         let db = Firestore.firestore()
-        for i in 0...(months.count-1) {
-            let foods = foodsByMonth[i].components(separatedBy: ",")
-            for food in foods {
-//                print(months[i])
-//                print(food)
-                db.collection("States").document(state).collection(months[i]).document(food).setData([
-                    "name": food.lowercased()
-                ]) { err in
-                    if let err = err {
-                        print("Error writing document: \(err)")
-                    } else {
-//                        print("Document successfully written!")
-                    }
+        
+        for food in foodData {
+            let name = food.0
+            let begin_month = food.1
+            let end_month = food.2
+            db.collection("States").document(state).collection("Produce").document(name).setData([
+                "name": name,
+                "begin": begin_month,
+                "end": end_month
+            ]) { err in
+                if let err = err {
+                    print("Error writing document: \(err)")
+                } else {
+                    print("Document successfully written!")
                 }
             }
-            
+
         }
         
     }
@@ -108,11 +115,10 @@ class ViewController: UIViewController {
         getRecipeDetails(recipeId: theData[1].id)
     }
     
+    
     func testNutrientCall() {
-        print("******************** testNutrientCall **********************")
         let apiKey = "cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy"
         let fdcId = "2015943"
-//        let fdcId = "1999631"
         let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/food/\(fdcId)?api_key=\(apiKey)")
         do {
             let data = try Data(contentsOf: requestUrl!)
@@ -124,9 +130,7 @@ class ViewController: UIViewController {
         catch {
             print("error getting nutrition FCD Id data")
         }
-//        let data = try! Data(contentsOf: requestUrl!)
-//        let theData = try! JSONDecoder().decode(food.self, from:data)
-//        print("RESULTS \(theData)")
+
     }
     
     func foodNutrientsAPICall(foodName:String ) {
@@ -134,20 +138,15 @@ class ViewController: UIViewController {
         //documenetation: https://fdc.nal.usda.gov/api-guide.html#bkmk-6
         //nutrition database api key: cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy
         //https://api.nal.usda.gov/fdc/v1/foods/search?query=apple&pageSize=2&api_key=cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy
-        //curl https://api.nal.usda.gov/fdc/v1/foods/search?api_key=DEMO_KEY&query=Cheddar%20Cheese
-        print("******************** foodNutrientsAPICall **********************")
-//        let other = "gummy bears"
+
+
+        
         let apiKey = "cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy"
         let foodNameNoSpaces = foodName.replacingOccurrences(of: " ", with: "%20")
-        
-//        let foodNameNoSpaces = other.replacingOccurrences(of: " ", with: "%20")
         let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/foods/search?api_key=\(apiKey)&query=\(foodNameNoSpaces)&pageSize=1")
-//        let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/foods/search?api_key=cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy&query=Almond%20Milk&pageSize=1")
-        print(requestUrl!)
 
         do {
             let data = try Data(contentsOf: requestUrl!)
-            print(data)
             let theData = try JSONDecoder().decode(NutritionAPIFoodSearchResults.self, from:data)
             print(theData.foods)
         }
@@ -163,29 +162,6 @@ class ViewController: UIViewController {
                    fatalError("Failed to decode file from bundle: \(error.localizedDescription)")
                }
        
-        //fcid 45001529
-//        print("data \(theData.foods[0])")
-//        print("before unwrapping")
-//        var filteredNutrients = [nutrients]()
-//        print("here1 \(theData.foods.count)")
-//        var i = 0
-//        for food in theData.foods {
-//
-//            print(i)
-//            i += 1
-//            for nutrient in food.foodNutrients! {
-////                print(nutrient)
-//                if let nutrientName = nutrient.amount {
-//                    filteredNutrients.append(nutrient)
-//
-//                } else {
-//                }
-//            }
-//        }
-//        print("here2")
-//        let unwrappedData = unwrappedFood(title: theData.foodSearchCriteria.query, nutrients: filteredNutrients)
-//        print("ehre")
-//        print("UNWRAPPED data \(unwrappedData.title) \(unwrappedData.nutrients)")
     }
 
 }
