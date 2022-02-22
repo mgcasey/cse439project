@@ -178,5 +178,9 @@ struct FinalFoodInputFood : Decodable {
     let value: Float?
 }
 
+struct FirebaseFood {
+    let name: String
+}
+
 
 
