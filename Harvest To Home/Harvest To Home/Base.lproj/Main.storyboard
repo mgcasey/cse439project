@@ -22,7 +22,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1410" y="1174"/>
+            <point key="canvasLocation" x="1252.1739130434783" y="1622.5446428571429"/>
         </scene>
         <!--Foods-->
         <scene sceneID="iXZ-Ke-mnw">
@@ -143,7 +143,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="6Eq-ab-WeT" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-336.23188405797106" y="1172.5446428571429"/>
+            <point key="canvasLocation" x="-2486" y="1623"/>
         </scene>
         <!--Home-->
         <scene sceneID="BRJ-kj-PtS">
@@ -217,7 +217,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Bmo-Jb-unG" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-975.36231884057975" y="1172.5446428571429"/>
+            <point key="canvasLocation" x="-3178" y="1623"/>
         </scene>
         <!--Tab Bar Controller-->
         <scene sceneID="jxS-CS-JQp">
@@ -231,7 +231,7 @@
                     <connections>
                         <segue destination="PtY-mv-emh" kind="relationship" relationship="viewControllers" id="Du8-FM-Rwu"/>
                         <segue destination="udo-OZ-egj" kind="relationship" relationship="viewControllers" id="y4A-oF-gah"/>
-                        <segue destination="mgJ-Ch-CwP" kind="relationship" relationship="viewControllers" id="HfX-LR-yJs"/>
+                        <segue destination="ZI0-hm-PIG" kind="relationship" relationship="viewControllers" id="HfX-LR-yJs"/>
                         <segue destination="BYZ-38-t0r" kind="relationship" relationship="viewControllers" id="HTS-rD-xff"/>
                     </connections>
                 </tabBarController>
@@ -239,7 +239,7 @@
             </objects>
             <point key="canvasLocation" x="-1661" y="871"/>
         </scene>
-        <!--Recipe-->
+        <!--Recipe ListVC-->
         <scene sceneID="SkK-Om-tLO">
             <objects>
                 <viewController id="mgJ-Ch-CwP" customClass="RecipeListVC" customModule="Harvest_To_Home" customModuleProvider="target" sceneMemberID="viewController">
@@ -248,7 +248,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="100" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="LQo-bO-3zF">
-                                <rect key="frame" x="0.0" y="215" width="414" height="598"/>
+                                <rect key="frame" x="0.0" y="259" width="414" height="554"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="Recipe" id="KJV-d3-zvK" customClass="RecipeCell" customModule="Harvest_To_Home" customModuleProvider="target">
@@ -319,13 +319,13 @@
                                 </prototypes>
                             </tableView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Recipes" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="P0c-hk-ADE">
-                                <rect key="frame" x="20" y="170" width="90" height="32"/>
+                                <rect key="frame" x="20" y="214" width="90" height="32"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="26"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="View by" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="XI8-ra-EkN">
-                                <rect key="frame" x="216" y="179" width="60" height="30"/>
+                                <rect key="frame" x="216" y="223" width="60" height="30"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="30" id="s1A-mF-q8K"/>
                                 </constraints>
@@ -334,7 +334,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wNs-FY-tQp">
-                                <rect key="frame" x="284" y="180" width="48" height="30"/>
+                                <rect key="frame" x="284" y="224" width="48" height="30"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="30" id="hmb-R6-KDr"/>
                                 </constraints>
@@ -345,7 +345,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                             </activityIndicatorView>
                             <searchBar contentMode="redraw" translatesAutoresizingMaskIntoConstraints="NO" id="nDk-pq-ezv">
-                                <rect key="frame" x="0.0" y="97" width="414" height="51"/>
+                                <rect key="frame" x="0.0" y="141" width="414" height="51"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="51" id="v17-bX-5w2"/>
                                 </constraints>
@@ -382,7 +382,6 @@
                             <constraint firstItem="LQo-bO-3zF" firstAttribute="top" secondItem="Hnt-cz-GpU" secondAttribute="bottom" constant="5" id="vtZ-I6-2wN"/>
                         </constraints>
                     </view>
-                    <tabBarItem key="tabBarItem" title="Recipe" image="list.bullet.rectangle.portrait" catalog="system" id="cBM-EX-NDe"/>
                     <navigationItem key="navigationItem" id="wmR-HO-yic"/>
                     <userDefinedRuntimeAttributes>
                         <userDefinedRuntimeAttribute type="boolean" keyPath="" value="YES"/>
@@ -394,27 +393,27 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dF0-Gr-uck" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="676.81159420289862" y="1172.5446428571429"/>
+            <point key="canvasLocation" x="-691.304347826087" y="1622.5446428571429"/>
         </scene>
         <!--View Controller-->
         <scene sceneID="2Y2-VJ-vml">
             <objects>
                 <viewController id="PX5-Je-fUs" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8EF-xk-meE">
-                        <rect key="frame" x="0.0" y="0.0" width="414" height="842"/>
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Fruit" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="OmL-L2-yn5">
-                                <rect key="frame" x="191" y="53" width="75" height="47"/>
+                                <rect key="frame" x="191" y="141" width="75" height="47"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="39"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="u9I-hG-c1w">
-                                <rect key="frame" x="35" y="36" width="135" height="135"/>
+                                <rect key="frame" x="35" y="124" width="135" height="52"/>
                             </imageView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Apple" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0Rv-sX-2Xd">
-                                <rect key="frame" x="191" y="108" width="95" height="46"/>
+                                <rect key="frame" x="191" y="196" width="95" height="46"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="38"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
@@ -437,7 +436,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Zuo-yM-LBu" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="790" y="1905"/>
+            <point key="canvasLocation" x="-7.2463768115942031" y="1622.5446428571429"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="rPE-Lm-NfX">
@@ -453,6 +452,25 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="xdp-SZ-Mel" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="-600" y="-145"/>
+        </scene>
+        <!--Recipe-->
+        <scene sceneID="vl0-iU-NtU">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="ZI0-hm-PIG" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Recipe" image="list.bullet.rectangle.portrait" catalog="system" id="cBM-EX-NDe"/>
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="cYv-9S-dHn">
+                        <rect key="frame" x="0.0" y="44" width="414" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="mgJ-Ch-CwP" kind="relationship" relationship="rootViewController" id="eJz-hD-6Sc"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Siy-V4-17m" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1601.449275362319" y="1622.5446428571429"/>
         </scene>
     </scenes>
     <resources>
