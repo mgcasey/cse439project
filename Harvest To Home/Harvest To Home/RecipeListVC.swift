@@ -62,12 +62,10 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
                 return
             }
             self.recipesData = tempRecipesData
-//            print(self.recipesData)
         }
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        print(self.recipesData?.count ?? 0)
         return self.recipesData?.count ?? 0
     }
     
@@ -75,8 +73,7 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         let recipe = recipeTableView.dequeueReusableCell(withIdentifier: "Recipe", for: indexPath) as! RecipeCell
         if let recipesData = self.recipesData {
             recipe.recipeTitleLabel.text = recipesData[indexPath.row].title
-            recipe.imageView?.image = recipeImageCache[indexPath.row]
-            print(recipesData[indexPath.row].title)
+            recipe.recipeImageView?.image = recipeImageCache[indexPath.row]
         }
         
         return recipe
