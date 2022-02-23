@@ -21,7 +21,7 @@ struct NutritionAPIFDCIdResults : Decodable {
     let ingredients: String?
     let servingSize: Float?
     let servingSizeUnit: String?
-    let labelNutrients:LabelNutrients?
+    let labelNutrients:LabelNutrients
 //    let gtinUpc: String
 //    let marketCountry: String
 //    let publicationDate: String
@@ -157,12 +157,12 @@ struct Food: Decodable {
 }
 
 struct SearchNutrient: Decodable {
-    let nutrientId: Int?
-    let nutrientName: String?
+    let nutrientId: Int
+    let nutrientName: String
     let nutrientNumber: String?
-    let value: Float?
+    let unitName: String
+    let value: Float
     let rank: Int?
-    let indentLevel: Int?
     let foodNutrientId: Int?
 }
 
@@ -182,5 +182,12 @@ struct FirebaseFood {
     let name: String
 }
 
+
+struct DisplayNutrient: Decodable {
+    let nutrientId: Int
+    let nutrientName: String
+    let unitName: String
+    let value: Float
+}
 
 

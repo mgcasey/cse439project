@@ -6,6 +6,7 @@
 //
 
 import XCTest
+
 @testable import Harvest_To_Home
 
 class Harvest_To_HomeTests: XCTestCase {
@@ -28,6 +29,18 @@ class Harvest_To_HomeTests: XCTestCase {
         self.measure {
             // Put the code you want to measure the time of here.
         }
+    }
+    
+    func testGetFoodsInSeason() throws {
+        let foodsInSeason = ["asparagus", "spnach", "green onions", "green peas", "lettuce", "beets", "brocooli", "brussels sprouts", "cabbage", "cauliflower", "cherries", "cucumbers", "dry onions", "gooseberries", "greens", "kohlrabi", "leeks", "radishes", "rhubarb", "strawberries", "summer squash", "tomatoes", "turnips"]
+        
+        let vc = ViewController()
+        
+        vc.getFoodsInSeason(state: "Missouri", currentMonth: 5, completion: {functionFoods in
+            XCTAssertEqual(foodsInSeason, functionFoods)
+        })
+        
+        
     }
 
 }

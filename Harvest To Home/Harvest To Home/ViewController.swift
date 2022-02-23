@@ -32,6 +32,8 @@ class ViewController: UIViewController {
                 // should i have main inside a completion block?
                 DispatchQueue.main.async {
                     print("Foods in season: \(self.foodsInSeason)")
+                    let nutrients = self.getFoodNutrientData(forFood: self.foodsInSeason[0])
+                    print("nutrients for \(self.foodsInSeason[0]) are: \(nutrients)")
 
                 }
             })
@@ -43,11 +45,6 @@ class ViewController: UIViewController {
         
         print("Foods in season: \(self.foodsInSeason)")
 
-//        var f = [String]()
-//        getFoodsInSeason(state: "Missouri", currentMonth: 5, completion: {foods in
-//            print("Foods in season: \(foods)")
-//            f = foods
-//        })
         
         
 /** Here's an example of a list of food data to be loaded into firebase. You create an array of
@@ -55,16 +52,11 @@ class ViewController: UIViewController {
 //        let mo_foods = [("apples", 6, 12), ("apricots", 6, 7), ("blackberries", 6, 9), ("blueberries", 6, 10), ("cantaloupe", 6, 11), ("cherries", 5, 7), ("gooseberries", 5, 7), ("table grapes", 7,11), ("wine grapes", 7, 11), ("nectarines", 6, 9), ("peaches", 6, 10), ("pears", 7, 11), ("plums", 6, 11), ("black raspberries", 6, 7), ("red raspberries", 6, 11), ("strawberries", 5, 9), ("watermelon", 6, 11), ("artichokes", 7,9), ("asparagus", 3,7), ("lima beans", 7, 10), ("snap beans", 6, 11), ("beets", 5, 12), ("brocooli", 5, 12), ("brussels sprouts", 5, 6), ("cabbage", 5, 11), ("carrots", 6, 11), ("cauliflower", 5, 12), ("cucumbers", 5, 11), ("eggplant", 6, 11), ("garlic", 6, 12), ("greens", 5, 12), ("horseradish", 6, 12), ("kohlrabi", 5, 11), ("leeks", 5, 9), ("lettuce", 4, 12), ("okra", 6, 11), ("dry onions", 5, 12), ("green onions", 4, 11), ("green peas", 4, 12), ("southern peas", 7, 11), ("bell peppers", 7, 11), ("hot peppers", 7, 11), ("popcorn", 8, 12), ("potatoes", 6, 12), ("pumpkins", 7, 12), ("radishes", 5, 11), ("rhubarb", 5, 11), ("spnach", 3, 12), ("summer squash", 5, 11), ("winter squash", 7, 12), ("sweet corn", 6, 10), ("sweet potatoes", 8, 12), ("tomatoes", 5, 11), ("turnips", 5, 12)]
         
 
-        
-/** This function writes data to the firebase */
-//        writeFoodData(state:"Missouri", foodData: mo_foods)
-
     }
     
+    
+    
 // MARK: Firebase Methods
-    
-
-    
     
     /// This function queries Firestore to retrieve all of the seasonal foods for the passed in month and state. The return will be an array of strings of all of the foods' names.
     /// - Parameters:
@@ -178,17 +170,19 @@ class ViewController: UIViewController {
     
     
     
-    /// <#Description#>
-    /// - Parameter fdcId: <#fdcId description#>
-    func getNutrientDataWithFdcId(fdcId: Int) {
+    /// This function calls the USDA Nutrition API using an FDC ID, which is a unique Int that represents a unique item of food in the USDA's API system.
+    /// - Parameter fdcId: An Int representing a unique identifier for a food item in the USDA's API system.
+    /// - Returns: A list of LabelNutrients, which includes the name of the nutrients as well as their values.
+    func getNutrientDataWithFdcId(fdcId: Int) -> LabelNutrients {
 //        let fdcId = "2015943"
         let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/food/\(fdcId)?api_key=\(nutritionAPIKey)")
+        var nutrients: LabelNutrients
+        
         do {
             let data = try Data(contentsOf: requestUrl!)
             print(data)
             let theData = try JSONDecoder().decode(NutritionAPIFDCIdResults.self, from:data)
-            print(theData)
-            print(theData.labelNutrients!)
+            nutrients = theData.labelNutrients
         }
         catch DecodingError.keyNotFound( _ , let context) {
                    fatalError("Failed to decode file from bundle due to missing key not found – \(context.debugDescription)")
@@ -201,20 +195,16 @@ class ViewController: UIViewController {
                } catch {
                    fatalError("Failed to decode file from bundle: \(error.localizedDescription)")
                }
+        
+        return nutrients
 
     }
     
     
-//    func getSeasonalNutrientData(forList list:[String]) -> [Nutrient] {
-//        var nutrients = [Nutrient]()
-//        for food in foodsInSeason {
-//
-//        }
-//
-//        return nutrients
-//    }
     
-    
+    /// This function gets the nutrient data for a given food.
+    /// - Parameter food: String representing the food whose nutrients are to be found
+    /// - Returns: An array of SearchNutrients that contains information about common nutrients in the food
     func getFoodNutrientData(forFood food:String) -> [SearchNutrient] {
         let foodNameNoSpaces = food.replacingOccurrences(of: " ", with: "%20")
         let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/foods/search?api_key=\(nutritionAPIKey)&query=\(foodNameNoSpaces)&pageSize=1")
@@ -244,19 +234,24 @@ class ViewController: UIViewController {
     }
     
     
-    /// <#Description#>
-    /// - Parameter food: <#food description#>
-    func getAllNutritionData(forFood food:String ) {
+    
+    /// This function is similar to `getFoodNutrientData` except that it gets *all* nutrition data associated with the food. This includes packaging details, brand information, and other pieces of data.
+    /// - Parameter food: A String representing the food for which the nutrition data should be returned
+    /// - Returns: A struct containing all of the relevant information returned from the USDA API call
+    func getAllNutritionData(forFood food:String ) -> NutritionAPIFoodSearchResults {
         //usda nutrition api used, homepage: https://fdc.nal.usda.gov/
         //documentation: https://fdc.nal.usda.gov/api-guide.html#bkmk-6
 
         let foodNameNoSpaces = food.replacingOccurrences(of: " ", with: "%20")
+        
         let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/foods/search?api_key=\(nutritionAPIKey)&query=\(foodNameNoSpaces)&pageSize=1")
+        
+        var nutritionSearchResults: NutritionAPIFoodSearchResults
 
         do {
             let data = try Data(contentsOf: requestUrl!)
             let theData = try JSONDecoder().decode(NutritionAPIFoodSearchResults.self, from:data)
-            print(theData.foods)
+            nutritionSearchResults = theData
         }
         catch DecodingError.keyNotFound( _ , let context) {
                    fatalError("Failed to decode file from bundle due to missing key not found – \(context.debugDescription)")
@@ -269,8 +264,29 @@ class ViewController: UIViewController {
                } catch {
                    fatalError("Failed to decode file from bundle: \(error.localizedDescription)")
                }
+        
+        return nutritionSearchResults
        
     }
+    
+    
+    
+    //    /// This function converts the output of SearchNutrient into a usable format for displaying the nutrients on screen.
+    //    /// - Parameter forNutrients: The array of SearchNutrient objects that need to be converted into DisplayNutrient objects
+    //    /// - Returns: An array of DisplayNutrient objects that do not have optional types and can thus be used more easily in displaying information.
+    //    func getNonOptionalNutrients(forNutrients: [SearchNutrient]) -> [DisplayNutrient]{
+    //
+    //        var displayNutrients = [DisplayNutrient]()
+    //
+    //        for nutrient in forNutrients {
+    //            let displayNutrient = DisplayNutrient(nutrientId: nutrient.nutrientId, nutrientName: nutrient.nutrientName, unitName: nutrient.unitName, value: nutrient.value)
+    //
+    //            displayNutrients.append(displayNutrient)
+    //        }
+    //
+    //        return displayNutrients
+    //
+    //    }
 
 }
 
