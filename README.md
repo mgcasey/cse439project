@@ -26,6 +26,8 @@ Sources:
 Firebase setup:
 https://console.firebase.google.com/project/harvesttohome-7544f/overview
 
+Used Katie Steinmeyer's 438 project 4 for reference, student id 464398
+
 
 States:
 
