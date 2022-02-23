@@ -248,7 +248,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="100" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="LQo-bO-3zF">
-                                <rect key="frame" x="0.0" y="259" width="414" height="554"/>
+                                <rect key="frame" x="0.0" y="176" width="414" height="637"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="Recipe" id="KJV-d3-zvK" customClass="RecipeCell" customModule="Harvest_To_Home" customModuleProvider="target">
@@ -319,13 +319,36 @@
                                 </prototypes>
                             </tableView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Recipes" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="P0c-hk-ADE">
-                                <rect key="frame" x="20" y="214" width="90" height="32"/>
+                                <rect key="frame" x="20" y="139" width="90" height="32"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="26"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wNs-FY-tQp">
+                                <rect key="frame" x="284" y="141" width="46" height="30"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="30" id="hmb-R6-KDr"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                            </button>
+                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="medium" id="wlc-hi-KCW" userLabel="Spinner">
+                                <rect key="frame" x="0.0" y="179" width="414" height="634"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </activityIndicatorView>
+                            <searchBar contentMode="redraw" translatesAutoresizingMaskIntoConstraints="NO" id="nDk-pq-ezv">
+                                <rect key="frame" x="0.0" y="88" width="414" height="51"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="51" id="v17-bX-5w2"/>
+                                </constraints>
+                                <textInputTraits key="textInputTraits"/>
+                            </searchBar>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" id="Hnt-cz-GpU">
+                                <rect key="frame" x="347" y="141" width="47" height="30"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <state key="normal" title="Button"/>
+                            </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="View by" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="XI8-ra-EkN">
-                                <rect key="frame" x="216" y="223" width="60" height="30"/>
+                                <rect key="frame" x="216" y="141" width="60" height="30"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="30" id="s1A-mF-q8K"/>
                                 </constraints>
@@ -333,53 +356,30 @@
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wNs-FY-tQp">
-                                <rect key="frame" x="284" y="224" width="48" height="30"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="30" id="hmb-R6-KDr"/>
-                                </constraints>
-                                <state key="normal" title="Button"/>
-                            </button>
-                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="medium" id="wlc-hi-KCW" userLabel="Spinner">
-                                <rect key="frame" x="0.0" y="215" width="414" height="598"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                            </activityIndicatorView>
-                            <searchBar contentMode="redraw" translatesAutoresizingMaskIntoConstraints="NO" id="nDk-pq-ezv">
-                                <rect key="frame" x="0.0" y="141" width="414" height="51"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="51" id="v17-bX-5w2"/>
-                                </constraints>
-                                <textInputTraits key="textInputTraits"/>
-                            </searchBar>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" id="Hnt-cz-GpU">
-                                <rect key="frame" x="340" y="180" width="47" height="30"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <state key="normal" title="Button"/>
-                            </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="5Cf-oc-MMS"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="XI8-ra-EkN" firstAttribute="firstBaseline" secondItem="Hnt-cz-GpU" secondAttribute="baseline" constant="-5.5" id="0SA-vV-6m7"/>
+                            <constraint firstItem="XI8-ra-EkN" firstAttribute="firstBaseline" secondItem="Hnt-cz-GpU" secondAttribute="baseline" constant="-4.5" id="0SA-vV-6m7"/>
                             <constraint firstItem="nDk-pq-ezv" firstAttribute="trailing" secondItem="LQo-bO-3zF" secondAttribute="trailing" id="13n-TX-heT"/>
-                            <constraint firstItem="LQo-bO-3zF" firstAttribute="top" secondItem="XI8-ra-EkN" secondAttribute="bottom" constant="6" id="2cJ-lG-a0o"/>
-                            <constraint firstItem="Hnt-cz-GpU" firstAttribute="leading" secondItem="wNs-FY-tQp" secondAttribute="trailing" constant="8" id="40F-0t-pBM"/>
+                            <constraint firstItem="LQo-bO-3zF" firstAttribute="top" secondItem="XI8-ra-EkN" secondAttribute="bottom" constant="5" id="2cJ-lG-a0o"/>
                             <constraint firstItem="nDk-pq-ezv" firstAttribute="leading" secondItem="5Cf-oc-MMS" secondAttribute="leading" id="5Kj-hh-aX2"/>
                             <constraint firstItem="nDk-pq-ezv" firstAttribute="centerX" secondItem="SrG-hG-i3i" secondAttribute="centerX" id="Mxf-3B-mBG"/>
-                            <constraint firstItem="nDk-pq-ezv" firstAttribute="top" secondItem="5Cf-oc-MMS" secondAttribute="top" constant="53" id="S3V-9L-Jys"/>
-                            <constraint firstItem="P0c-hk-ADE" firstAttribute="top" secondItem="nDk-pq-ezv" secondAttribute="bottom" constant="22" id="Wfk-2Q-me7"/>
+                            <constraint firstItem="nDk-pq-ezv" firstAttribute="top" secondItem="5Cf-oc-MMS" secondAttribute="top" id="S3V-9L-Jys"/>
+                            <constraint firstItem="P0c-hk-ADE" firstAttribute="top" secondItem="nDk-pq-ezv" secondAttribute="bottom" id="Wfk-2Q-me7"/>
                             <constraint firstItem="P0c-hk-ADE" firstAttribute="leading" secondItem="SrG-hG-i3i" secondAttribute="leadingMargin" id="aYZ-P2-nG4"/>
                             <constraint firstItem="LQo-bO-3zF" firstAttribute="bottom" secondItem="5Cf-oc-MMS" secondAttribute="bottom" id="cCc-bj-xY9"/>
                             <constraint firstItem="XI8-ra-EkN" firstAttribute="leading" secondItem="P0c-hk-ADE" secondAttribute="trailing" constant="106" id="fQk-Zg-wdC"/>
                             <constraint firstItem="wNs-FY-tQp" firstAttribute="leading" secondItem="XI8-ra-EkN" secondAttribute="trailing" constant="8" id="gxq-VG-P98"/>
-                            <constraint firstItem="wNs-FY-tQp" firstAttribute="trailing" secondItem="SrG-hG-i3i" secondAttribute="trailingMargin" constant="-62" id="lnc-OO-JeB"/>
-                            <constraint firstItem="XI8-ra-EkN" firstAttribute="firstBaseline" secondItem="Hnt-cz-GpU" secondAttribute="firstBaseline" constant="-5.5" id="mfF-GO-qHm"/>
-                            <constraint firstItem="5Cf-oc-MMS" firstAttribute="trailing" relation="lessThanOrEqual" secondItem="Hnt-cz-GpU" secondAttribute="trailing" constant="27" id="sBZ-M8-xHh"/>
+                            <constraint firstItem="wNs-FY-tQp" firstAttribute="trailing" secondItem="SrG-hG-i3i" secondAttribute="trailingMargin" constant="-55" id="lnc-OO-JeB"/>
+                            <constraint firstItem="XI8-ra-EkN" firstAttribute="firstBaseline" secondItem="Hnt-cz-GpU" secondAttribute="firstBaseline" constant="-4.5" id="mfF-GO-qHm"/>
+                            <constraint firstItem="5Cf-oc-MMS" firstAttribute="trailing" secondItem="Hnt-cz-GpU" secondAttribute="trailing" constant="27" id="sBZ-M8-xHh"/>
                             <constraint firstItem="LQo-bO-3zF" firstAttribute="top" secondItem="wNs-FY-tQp" secondAttribute="bottom" constant="5" id="tS2-f3-Ah3"/>
-                            <constraint firstItem="P0c-hk-ADE" firstAttribute="top" secondItem="Hnt-cz-GpU" secondAttribute="top" constant="-10" id="v8O-E4-vZ2"/>
-                            <constraint firstItem="XI8-ra-EkN" firstAttribute="baseline" secondItem="wNs-FY-tQp" secondAttribute="baseline" constant="4" id="vFZ-Vb-Uya"/>
+                            <constraint firstItem="P0c-hk-ADE" firstAttribute="top" secondItem="Hnt-cz-GpU" secondAttribute="top" constant="-2" id="v8O-E4-vZ2"/>
+                            <constraint firstItem="XI8-ra-EkN" firstAttribute="baseline" secondItem="wNs-FY-tQp" secondAttribute="baseline" constant="5" id="vFZ-Vb-Uya"/>
                             <constraint firstItem="nDk-pq-ezv" firstAttribute="leading" secondItem="LQo-bO-3zF" secondAttribute="leading" id="vRZ-Ot-DBP"/>
                             <constraint firstItem="LQo-bO-3zF" firstAttribute="top" secondItem="Hnt-cz-GpU" secondAttribute="bottom" constant="5" id="vtZ-I6-2wN"/>
+                            <constraint firstItem="Hnt-cz-GpU" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="wNs-FY-tQp" secondAttribute="trailing" constant="8" symbolic="YES" id="xqm-50-WiT"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="wmR-HO-yic"/>
