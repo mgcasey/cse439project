@@ -7,7 +7,7 @@
 
 import Foundation
 
-// Structs for /food/{fcdId} requests
+// MARK: Structs for /food/{fcdId} requests
 
 struct NutritionAPIFDCIdResults : Decodable {
     let foodComponents:[String]?
@@ -115,7 +115,7 @@ struct NutrientValue : Decodable {
 }
 
 
-// Structs for /foods/search
+// MARK: Structs for /foods/search
 
 struct NutritionAPIFoodSearchResults : Decodable {
     let totalHits: Int?
