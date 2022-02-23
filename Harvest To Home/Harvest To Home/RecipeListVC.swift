@@ -10,6 +10,7 @@ import UIKit
 class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     
     var recipesData: [RecipeAPIResults]?
+    var recipeImageCache: [UIImage] = []
     
     @IBOutlet weak var recipeTableView: UITableView!
     @IBOutlet weak var spinner: UIActivityIndicatorView!
@@ -24,7 +25,7 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         self.spinner.startAnimating()
         DispatchQueue.global(qos: .userInitiated).async {
             self.fetchRecipesData()
-//            self.cacheImages()
+            self.cacheRecipeImages()
             DispatchQueue.main.async {
                 self.recipeTableView.reloadData()
                 self.spinner.stopAnimating()
@@ -74,11 +75,32 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         let recipe = recipeTableView.dequeueReusableCell(withIdentifier: "Recipe", for: indexPath) as! RecipeCell
         if let recipesData = self.recipesData {
             recipe.recipeTitleLabel.text = recipesData[indexPath.row].title
-//            recipe.imageView?.image = recipesData[indexPath.row].image
+            recipe.imageView?.image = recipeImageCache[indexPath.row]
             print(recipesData[indexPath.row].title)
         }
         
         return recipe
+    }
+    
+    func cacheRecipeImages() {
+        if let recipesData = recipesData {
+            recipeImageCache.removeAll()
+                for recipe in recipesData {
+                    print(recipe.image)
+                    let url = URL(string: recipe.image)
+                    let image = try? Data(contentsOf: url!)
+                    if let image = image {
+                        let recipeImage = UIImage(data: image)
+                        recipeImageCache.append(recipeImage!)
+                    } else {
+                        let blankImage = UIImage(named: "BlankImage")
+                        if let blankImage = blankImage {
+                        recipeImageCache.append(blankImage)
+                        }
+                    }
+                }
+        }
+        
     }
     
 }
