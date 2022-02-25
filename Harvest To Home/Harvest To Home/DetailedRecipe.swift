@@ -80,10 +80,13 @@ class DetailedRecipe: UIViewController {
             if let instructions = recipeDetails.instructions {
                 let theTextFrame = CGRect(x: 0, y: currentObjectHeight + 10, width: view.frame.width, height: view.frame.maxY)
                 let textView = UITextView(frame: theTextFrame)
-                textView.text = instructions
-                textView.textAlignment = .center
-                textView.font = textView.font?.withSize(20)
+                textView.text = "Instructions: \(instructions)"
+//                textView.textAlignment = .center
+                textView.font = textView.font?.withSize(16)
                 textView.isScrollEnabled = true
+                textView.isUserInteractionEnabled = true
+                textView.isEditable = false
+                textView.textContainer.lineBreakMode = .byWordWrapping
                 view.addSubview(textView)
             }
         }
