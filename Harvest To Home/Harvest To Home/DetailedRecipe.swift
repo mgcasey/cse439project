@@ -29,14 +29,14 @@ class DetailedRecipe: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = UIColor.systemBackground
-        setupTitleAndImage()
+        let currentHeight = setupTitleAndImage()
         fetchDetailedRecipeInfo()
-        setupDetailedRecipeInfo()
+        setupDetailedRecipeInfo(currentObjectHeight: currentHeight)
         
         
     }
     
-    func setupTitleAndImage() {
+    func setupTitleAndImage() -> CGFloat {
         //add title
         let theTextFrame = CGRect(x: 0, y: 100, width: view.frame.width, height: 30)
         let textView = UILabel(frame: theTextFrame)
@@ -53,6 +53,7 @@ class DetailedRecipe: UIViewController {
         imageView.image = image
         
         view.addSubview(imageView)
+        return 100 + theTextFrame.height + theImageFrame.height
     }
     
     func fetchDetailedRecipeInfo() {
@@ -70,12 +71,21 @@ class DetailedRecipe: UIViewController {
                 return
             }
             self.recipeDetailsData = tempRecipeDetailsData
-            
+            print(tempRecipeDetailsData)
         }
-
     }
     
-    func setupDetailedRecipeInfo() {
-        
+    func setupDetailedRecipeInfo(currentObjectHeight: CGFloat) {
+        if let recipeDetails = recipeDetailsData {
+            if let instructions = recipeDetails.instructions {
+                let theTextFrame = CGRect(x: 0, y: currentObjectHeight + 10, width: view.frame.width, height: view.frame.maxY)
+                let textView = UITextView(frame: theTextFrame)
+                textView.text = instructions
+                textView.textAlignment = .center
+                textView.font = textView.font?.withSize(20)
+                textView.isScrollEnabled = true
+                view.addSubview(textView)
+            }
+        }
     }
 }
