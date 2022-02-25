@@ -24,6 +24,7 @@
 		94D3D9E527BD8AB1005BA0FC /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 94D3D9E427BD8AB1005BA0FC /* FirebaseAnalytics */; };
 		94D3D9E727BD8AB1005BA0FC /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 94D3D9E627BD8AB1005BA0FC /* FirebaseAuth */; };
 		94D3D9E927BD8AB1005BA0FC /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 94D3D9E827BD8AB1005BA0FC /* FirebaseFirestore */; };
+		94D3D9ED27C6C856005BA0FC /* DetailedRecipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D3D9EC27C6C856005BA0FC /* DetailedRecipe.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -64,6 +65,7 @@
 		94D3D9DB27ACE02F005BA0FC /* NutritionStructs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionStructs.swift; sourceTree = "<group>"; };
 		94D3D9DD27ACE05E005BA0FC /* RecipeStructs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeStructs.swift; sourceTree = "<group>"; };
 		94D3D9E127BD86AE005BA0FC /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		94D3D9EC27C6C856005BA0FC /* DetailedRecipe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailedRecipe.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -130,6 +132,7 @@
 				2439EBAF27B9D9BE00C4DB4E /* RecipeCell.swift */,
 				94D3D9B927AB2E8D005BA0FC /* Info.plist */,
 				94D3D9DB27ACE02F005BA0FC /* NutritionStructs.swift */,
+				94D3D9EC27C6C856005BA0FC /* DetailedRecipe.swift */,
 			);
 			path = "Harvest To Home";
 			sourceTree = "<group>";
@@ -296,6 +299,7 @@
 				94D3D9DE27ACE05E005BA0FC /* RecipeStructs.swift in Sources */,
 				94D3D9B027AB2E8C005BA0FC /* ViewController.swift in Sources */,
 				2439EBB027B9D9BE00C4DB4E /* RecipeCell.swift in Sources */,
+				94D3D9ED27C6C856005BA0FC /* DetailedRecipe.swift in Sources */,
 				94D3D9DC27ACE02F005BA0FC /* NutritionStructs.swift in Sources */,
 				94D3D9AC27AB2E8C005BA0FC /* AppDelegate.swift in Sources */,
 				94D3D9AE27AB2E8C005BA0FC /* SceneDelegate.swift in Sources */,

@@ -19,7 +19,6 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         super.viewDidLoad()
         recipeTableView.delegate = self
         recipeTableView.dataSource = self
-        loadRecipeTableView()
         
         self.spinner.hidesWhenStopped = true
         self.spinner.startAnimating()
@@ -33,10 +32,6 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         }
 
     
-    }
-    
-    func loadRecipeTableView() {
- 
     }
     
     func fetchRecipesData() {
@@ -79,6 +74,17 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         return recipe
     }
     
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        
+        if let recipesData = self.recipesData {
+            let detailedRecipe = DetailedRecipe()
+            detailedRecipe.name = recipesData[indexPath.row].title
+            detailedRecipe.image = recipeImageCache[indexPath.row]
+            detailedRecipe.recipeId = recipesData[indexPath.row].id
+            navigationController?.pushViewController(detailedRecipe, animated: true)
+        }
+    }
+    
     func cacheRecipeImages() {
         if let recipesData = recipesData {
             recipeImageCache.removeAll()
@@ -92,7 +98,7 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
                     } else {
                         let blankImage = UIImage(named: "BlankImage")
                         if let blankImage = blankImage {
-                        recipeImageCache.append(blankImage)
+                            recipeImageCache.append(blankImage)
                         }
                     }
                 }
