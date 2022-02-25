@@ -258,32 +258,32 @@
                                             <rect key="frame" x="0.0" y="0.0" width="384.5" height="100"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="ServingsLabel" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6Fo-55-Akb">
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="ServingsLabel" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6Fo-55-Akb">
                                                     <rect key="frame" x="236.5" y="40" width="83" height="15"/>
                                                     <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="13"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="RecipeLabel" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="JnD-Ie-xdZ">
-                                                    <rect key="frame" x="117.5" y="5" width="259" height="21"/>
+                                                    <rect key="frame" x="113.5" y="5" width="263" height="21"/>
                                                     <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="TimeLabel" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9dW-9g-XBp">
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="TimeLabel" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9dW-9g-XBp">
                                                     <rect key="frame" x="117.5" y="40" width="61" height="15"/>
                                                     <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="13"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="IngredientsLabel" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1Xe-fU-LlP">
-                                                    <rect key="frame" x="117.5" y="59" width="97" height="15"/>
+                                                    <rect key="frame" x="113.5" y="59" width="97" height="15"/>
                                                     <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="13"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="LhE-Xr-TQn">
-                                                    <rect key="frame" x="19" y="6" width="90" height="88"/>
+                                                    <rect key="frame" x="15" y="6" width="90" height="88"/>
                                                     <constraints>
                                                         <constraint firstAttribute="width" constant="90" id="jNE-Ck-VxS"/>
                                                     </constraints>
@@ -292,15 +292,15 @@
                                             <constraints>
                                                 <constraint firstItem="9dW-9g-XBp" firstAttribute="leading" secondItem="1Xe-fU-LlP" secondAttribute="leading" id="7J2-NM-Znd"/>
                                                 <constraint firstItem="LhE-Xr-TQn" firstAttribute="top" secondItem="VwS-h8-fdF" secondAttribute="topMargin" constant="-5" id="8Im-M9-cO8"/>
-                                                <constraint firstAttribute="trailingMargin" secondItem="6Fo-55-Akb" secondAttribute="trailing" constant="57" id="9Wx-WK-leq"/>
+                                                <constraint firstAttribute="trailingMargin" relation="lessThanOrEqual" secondItem="6Fo-55-Akb" secondAttribute="trailing" constant="57" id="9Wx-WK-leq"/>
                                                 <constraint firstItem="9dW-9g-XBp" firstAttribute="top" secondItem="JnD-Ie-xdZ" secondAttribute="bottom" constant="14" id="C0b-ZC-957"/>
                                                 <constraint firstItem="JnD-Ie-xdZ" firstAttribute="leading" secondItem="9dW-9g-XBp" secondAttribute="leading" id="HoG-pi-9zu"/>
-                                                <constraint firstItem="6Fo-55-Akb" firstAttribute="leading" secondItem="9dW-9g-XBp" secondAttribute="trailing" constant="58" id="JOX-2e-gPC"/>
+                                                <constraint firstItem="6Fo-55-Akb" firstAttribute="leading" relation="lessThanOrEqual" secondItem="9dW-9g-XBp" secondAttribute="trailing" constant="58" id="JOX-2e-gPC"/>
                                                 <constraint firstItem="1Xe-fU-LlP" firstAttribute="top" secondItem="9dW-9g-XBp" secondAttribute="bottom" constant="4" id="evD-dQ-uo5"/>
                                                 <constraint firstItem="JnD-Ie-xdZ" firstAttribute="leading" secondItem="LhE-Xr-TQn" secondAttribute="trailing" constant="8.5" id="exu-Vn-tbz"/>
                                                 <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="1Xe-fU-LlP" secondAttribute="trailing" constant="20" symbolic="YES" id="ioG-mi-ExC"/>
                                                 <constraint firstItem="6Fo-55-Akb" firstAttribute="baseline" secondItem="9dW-9g-XBp" secondAttribute="firstBaseline" id="mR7-BS-f3l"/>
-                                                <constraint firstItem="LhE-Xr-TQn" firstAttribute="leading" secondItem="VwS-h8-fdF" secondAttribute="leading" constant="19" id="mkx-s1-hj4"/>
+                                                <constraint firstItem="LhE-Xr-TQn" firstAttribute="leading" secondItem="VwS-h8-fdF" secondAttribute="leading" constant="15" id="mkx-s1-hj4"/>
                                                 <constraint firstItem="JnD-Ie-xdZ" firstAttribute="top" secondItem="VwS-h8-fdF" secondAttribute="topMargin" constant="-6" id="ns1-7A-Ge8"/>
                                                 <constraint firstAttribute="bottomMargin" secondItem="6Fo-55-Akb" secondAttribute="bottom" constant="34" id="r0D-hr-seE"/>
                                                 <constraint firstItem="JnD-Ie-xdZ" firstAttribute="trailing" secondItem="VwS-h8-fdF" secondAttribute="trailingMargin" id="xL2-fh-cJV"/>

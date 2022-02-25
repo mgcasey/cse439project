@@ -89,7 +89,6 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         if let recipesData = recipesData {
             recipeImageCache.removeAll()
                 for recipe in recipesData {
-                    print(recipe.image)
                     let url = URL(string: recipe.image)
                     let image = try? Data(contentsOf: url!)
                     if let image = image {
