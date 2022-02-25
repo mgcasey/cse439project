@@ -19,6 +19,8 @@ class DetailedRecipe: UIViewController {
     var name: String = ""
     var image: UIImage = UIImage(named: "BlankImage")!
     var recipeId: Int = 0
+    let apiKey = "a5c5ba3605644bdda0cdd175fcd4416f"
+    var recipeDetailsData: RecipeDetails?
     
     @IBOutlet weak var recipeTitle: UILabel!
     @IBOutlet weak var recipeImage: UIImageView!
@@ -54,7 +56,23 @@ class DetailedRecipe: UIViewController {
     }
     
     func fetchDetailedRecipeInfo() {
-        
+        //https://api.spoonacular.com/recipes/716429/information?includeNutrition=false
+        let requestUrl = URL(string:"https://api.spoonacular.com/recipes/\(self.recipeId)/information?apiKey=\(self.apiKey)&includeNutrition=false")
+        if let requestUrl = requestUrl {
+            guard let data = try? Data(contentsOf: requestUrl)
+            else {
+                invalidUrlError(view: self)
+                return
+            }
+            guard let tempRecipeDetailsData = try? JSONDecoder().decode(RecipeDetails.self, from:data)
+            else {
+                failedToFetchDataError(view: self)
+                return
+            }
+            self.recipeDetailsData = tempRecipeDetailsData
+            
+        }
+
     }
     
     func setupDetailedRecipeInfo() {

@@ -44,16 +44,12 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         if let requestUrl = requestUrl {
             guard let data = try? Data(contentsOf: requestUrl)
             else {
-                let alertError = UIAlertController(title: "Error: invalid url", message: "Please try again later.", preferredStyle: .alert)
-                alertError.addAction(UIAlertAction(title: "Dismiss", style: .default, handler: nil))
-                self.present(alertError, animated: true, completion: nil)
+                invalidUrlError(view: self)
                 return
             }
             guard let tempRecipesData = try? JSONDecoder().decode([RecipeAPIResults].self, from:data)
             else {
-                let alertError = UIAlertController(title: "Error: failed to fetch data", message: "Check to make sure your api key is valid", preferredStyle: .alert)
-                alertError.addAction(UIAlertAction(title: "Dismiss", style: .default, handler: nil))
-                self.present(alertError, animated: true, completion: nil)
+                failedToFetchDataError(view: self)
                 return
             }
             self.recipesData = tempRecipesData
