@@ -7,33 +7,47 @@
 
 import UIKit
 import Firebase
-//import FirebaseFirestoreTarget
+import CoreLocation
 
-class ViewController: UIViewController {
+class ViewController: UIViewController, CLLocationManagerDelegate {
     
     // Name of food, month that begins season, month that ends season
     typealias FoodInfo = (String, Int, Int)
     
-    private var db = Firestore.firestore()
-    private var recipeAPIKey = "a5c5ba3605644bdda0cdd175fcd4416f"
-    private var nutritionAPIKey = "cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy"
+    private let db = Firestore.firestore()
+    private let recipeAPIKey = "a5c5ba3605644bdda0cdd175fcd4416f"
+    private let nutritionAPIKey = "cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy"
     var state: String = "Missouri"
-    var currentMonth: Int = 5
+    var currentMonth: Int = 2
     var foodsInSeason: [String] = []
+    lazy var geocoder = CLGeocoder()
+    let locationManager = CLLocationManager()
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        setCurrentMonth()
+        print("Current Month: \(currentMonth)")
+        
+        locationManager.delegate = self
+//        locationManager.requestWhenInUseAuthorization()
+        locationManager.requestLocation()
+//        setState()
 
         
         DispatchQueue.global(qos: .userInitiated).async {
-            self.getFoodsInSeason(state: self.state, currentMonth: self.currentMonth, completion: {foods in
+            self.getFoodsInSeason(forState: self.state, currentMonth: self.currentMonth, completion: {foods in
                 self.foodsInSeason = foods
                 
                 // should i have main inside a completion block?
                 DispatchQueue.main.async {
                     print("Foods in season: \(self.foodsInSeason)")
-                    let nutrients = self.getFoodNutrientData(forFood: self.foodsInSeason[0])
-                    print("nutrients for \(self.foodsInSeason[0]) are: \(nutrients)")
+                    if self.foodsInSeason.isEmpty {
+                        
+                    } else {
+                        let nutrients = self.getFoodNutrientData(forFood: self.foodsInSeason[0])
+                        print("nutrients for \(self.foodsInSeason[0]) are: \(nutrients)")
+                    }
 
                 }
             })
@@ -43,7 +57,6 @@ class ViewController: UIViewController {
 
         }
         
-        print("Foods in season: \(self.foodsInSeason)")
 
         
         
@@ -63,9 +76,9 @@ class ViewController: UIViewController {
     ///   - state: a String representing the state that the user is currently in
     ///   - currentMonth: an Int representing the current month of where the user is
     /// - Returns: an array of Strings that consists of the names of all the foods currently in season
-    func getFoodsInSeason(state: String,
-                          currentMonth: Int,
-                          completion: @escaping (_ foods:[String]) -> Void) {
+    func getFoodsInSeason(forState state: String,
+                            currentMonth: Int,
+                            completion: @escaping (_ foods:[String]) -> Void) {
 
         var foodsInSeason = [String]()
         db.collection("States").document(state).collection("Produce").whereField("begin", isLessThanOrEqualTo: currentMonth).getDocuments() { (querySnapshot, err) in
@@ -134,10 +147,10 @@ class ViewController: UIViewController {
     
 // MARK: Recipe API Methods
     
-    func getRecipeDetails(recipeId: Int) {
-//        let recipeId = "664689"
-//        https://api.spoonacular.com/recipes/716429/information?includeNutrition=false
-//        let apiKey ="a5c5ba3605644bdda0cdd175fcd4416f"
+    
+    /// This function gets the recipe details for a given recipe ID.
+    /// - Parameter recipeId: A unique identifier for the recipe in Spoonacular's API.
+    func getRecipeDetails(forRecipeId recipeId: Int) {
         let requestUrl = URL(string:"https://api.spoonacular.com/recipes/\(recipeId)/information?apiKey=\(recipeAPIKey)&includeNutrition=false")
         
         let data = try! Data(contentsOf: requestUrl!)
@@ -160,7 +173,7 @@ class ViewController: UIViewController {
         let data = try! Data(contentsOf: requestUrl!)
         let theData = try! JSONDecoder().decode([RecipeAPIResults].self, from:data)
         print(theData[1])
-        getRecipeDetails(recipeId: theData[1].id)
+        getRecipeDetails(forRecipeId: theData[1].id)
     }
     
     
@@ -173,7 +186,7 @@ class ViewController: UIViewController {
     /// This function calls the USDA Nutrition API using an FDC ID, which is a unique Int that represents a unique item of food in the USDA's API system.
     /// - Parameter fdcId: An Int representing a unique identifier for a food item in the USDA's API system.
     /// - Returns: A list of LabelNutrients, which includes the name of the nutrients as well as their values.
-    func getNutrientDataWithFdcId(fdcId: Int) -> LabelNutrients {
+    func getNutrientData(withFdcID fdcId: Int) -> LabelNutrients {
 //        let fdcId = "2015943"
         let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/food/\(fdcId)?api_key=\(nutritionAPIKey)")
         var nutrients: LabelNutrients
@@ -270,23 +283,80 @@ class ViewController: UIViewController {
     }
     
     
+    // MARK: Location and Time Setter Methods
     
-    //    /// This function converts the output of SearchNutrient into a usable format for displaying the nutrients on screen.
-    //    /// - Parameter forNutrients: The array of SearchNutrient objects that need to be converted into DisplayNutrient objects
-    //    /// - Returns: An array of DisplayNutrient objects that do not have optional types and can thus be used more easily in displaying information.
-    //    func getNonOptionalNutrients(forNutrients: [SearchNutrient]) -> [DisplayNutrient]{
-    //
-    //        var displayNutrients = [DisplayNutrient]()
-    //
-    //        for nutrient in forNutrients {
-    //            let displayNutrient = DisplayNutrient(nutrientId: nutrient.nutrientId, nutrientName: nutrient.nutrientName, unitName: nutrient.unitName, value: nutrient.value)
-    //
-    //            displayNutrients.append(displayNutrient)
-    //        }
-    //
-    //        return displayNutrients
-    //
-    //    }
+    func setState() {
+//        let locationManager = CLLocationManager()
+//        locationManager.delegate = self
+//        locationManager.requestLocation()
+    }
+    
+    
+    // Location manager function stubs taken from: https://www.advancedswift.com/user-location-in-swift/
+    func locationManager(
+        _ manager: CLLocationManager,
+        didUpdateLocations locations: [CLLocation]
+    ) {
+        if let location = locations.first {
+            // Handle location update
+            
+            geocoder.reverseGeocodeLocation(location, completionHandler: { (placemarks, error) in
+                if let error = error {
+                    print("Unable to reverse geocode location.")
+                    print("\(error.localizedDescription)")
+                    // probably would want to show another way to get location?
+                } else {
+                    if let placemarks = placemarks {
+                        let placemark = placemarks.first
+                        if let state = placemark?.administrativeArea {
+                            // set state
+                            self.state = state
+                            print("current state: \(self.state)")
+                            
+                        } else {
+                            // show other state thing?
+                        }
+    
+                    }
+                }
+                
+            })
+        }
+    }
+    
+    func locationManager(
+        _ manager: CLLocationManager,
+        didFailWithError error: Error
+    ) {
+        // Handle failure to get a user’s location
+        
+        // show a dial to select state instead?
+    }
+    
+    
+    /// This function sets the current month variable using Swift's built-in Date and Calendar classes.
+    func setCurrentMonth() {
+        let date = Date() // gets current date
+        let calendar = Calendar.current
+        let currentMonth = calendar.component(.month, from: date)
+        self.currentMonth = currentMonth
+    }
+    
+    
+    // MARK: Location and Time Getter Methods
+
+    
+    /// This function is a simple getter method for the state the user is in.
+    /// - Returns: String representing the state that the user is currently in.
+    func getState() -> String {
+        return state
+    }
+    
+    /// This function is a simple getter method for the current month.
+    /// - Returns: Int representing the current month.
+    func getCurrentMonth() -> Int {
+        return currentMonth
+    }
 
 }
 

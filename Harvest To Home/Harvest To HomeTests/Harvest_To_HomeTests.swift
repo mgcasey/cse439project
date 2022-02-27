@@ -36,11 +36,21 @@ class Harvest_To_HomeTests: XCTestCase {
         
         let vc = ViewController()
         
-        vc.getFoodsInSeason(state: "Missouri", currentMonth: 5, completion: {functionFoods in
+        vc.getFoodsInSeason(forState: "Missouri", currentMonth: 5, completion: {functionFoods in
             XCTAssertEqual(foodsInSeason, functionFoods)
         })
         
         
+    }
+    
+    func testGetUserLocation() throws {
+        let vc = ViewController()
+        XCTAssertEqual("Missouri", vc.getState())
+    }
+    
+    func testGetUserTime() throws {
+        let vc = ViewController()
+        XCTAssertEqual(2, vc.getCurrentMonth())
     }
 
 }
