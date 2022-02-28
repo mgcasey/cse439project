@@ -37,6 +37,8 @@ Alaska: http://dnr.alaska.gov/ag/Marketing/PRODCHART.jpg
 
 Arizona: https://agriculture.az.gov/sites/default/files/Harvest%20Calendar.pdf
 
+Missouri: http://agebb.missouri.edu/fmktdir/harvest.htm
+
 Arkansas
 California
 Colorado
