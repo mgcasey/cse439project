@@ -35,7 +35,8 @@ Alabama: https://farmflavor.com/alabama/whats-growing-alabama-produce-calendar/
 
 Alaska: http://dnr.alaska.gov/ag/Marketing/PRODCHART.jpg
 
-Arizona
+Arizona: https://agriculture.az.gov/sites/default/files/Harvest%20Calendar.pdf
+
 Arkansas
 California
 Colorado
