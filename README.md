@@ -33,56 +33,100 @@ States:
 
 Alabama: https://farmflavor.com/alabama/whats-growing-alabama-produce-calendar/
 
-Alaska: http://dnr.alaska.gov/ag/Marketing/PRODCHART.jpg
+Alaska: 
 
-Arizona: https://agriculture.az.gov/sites/default/files/Harvest%20Calendar.pdf
+Arizona:
+
+Arkansas:
+
+California:
+
+Colorado: 
+
+Connecticut: 
+
+Delaware:
+
+Florida:
+
+Georgia:
+
+Hawaii:
+
+Idaho:
+
+Illinois:
+
+Indiana:
+
+Iowa:
+
+Kansas:
+
+Kentucky:
+
+Louisiana:
+
+Maine:
+
+Maryland:
+
+Massachusetts:
+
+Michigan:
+
+Minnesota:
+
+Mississippi:
 
 Missouri: http://agebb.missouri.edu/fmktdir/harvest.htm
 
-Arkansas
-California
-Colorado
-Connecticut
-Delaware
-Florida
-Georgia
-Hawaii
-Idaho
-Illinois
-Indiana
-Iowa
-Kansas
-Kentucky
-Louisiana
-Maine
-Maryland
-Massachusetts
-Michigan
-Minnesota
-Mississippi
-Missouri
-Montana
-Nebraska
-Nevada
-New Hampshire
-New Jersey
-New Mexico
-New York
-North Carolina
-North Dakota
-Ohio
-Oklahoma
-Oregon
-Pennsylvania
-Rhode Island
-South Carolina
-South Dakota
-Tennessee
-Texas
-Utah
-Vermont
-Virginia
-Washington
-West Virginia
-Wisconsin
-Wyoming
+Montana:
+
+Nebraska:
+
+Nevada:
+
+New Hampshire:
+
+New Jersey:
+
+New Mexico:
+
+New York:
+
+North Carolina:
+
+North Dakota:
+
+Ohio:
+
+Oklahoma:
+
+Oregon:
+
+Pennsylvania:
+
+Rhode Island:
+
+South Carolina:
+
+South Dakota:
+
+Tennessee:
+
+Texas:
+
+Utah:
+
+Vermont:
+
+Virginia:
+
+Washington:
+
+West Virginia:
+
+Wisconsin:
+
+Wyoming:
