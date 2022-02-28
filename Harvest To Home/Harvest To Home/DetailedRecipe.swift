@@ -78,7 +78,7 @@ class DetailedRecipe: UIViewController {
     func setupDetailedRecipeInfo(currentObjectHeight: CGFloat) {
         if let recipeDetails = recipeDetailsData {
             if let instructions = recipeDetails.instructions {
-                let theTextFrame = CGRect(x: 0, y: currentObjectHeight + 10, width: view.frame.width, height: view.frame.maxY)
+                let theTextFrame = CGRect(x: 10, y: currentObjectHeight + 10, width: view.frame.width - 20, height: view.frame.maxY)
                 let textView = UITextView(frame: theTextFrame)
                 textView.text = "Instructions: \(instructions)"
 //                textView.textAlignment = .center
