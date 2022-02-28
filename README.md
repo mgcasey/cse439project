@@ -33,8 +33,8 @@ States:
 
 Alabama: https://farmflavor.com/alabama/whats-growing-alabama-produce-calendar/
 
+Alaska: http://dnr.alaska.gov/ag/Marketing/PRODCHART.jpg
 
-Alaska
 Arizona
 Arkansas
 California
