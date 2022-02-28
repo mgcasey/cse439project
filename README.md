@@ -31,7 +31,9 @@ Used Katie Steinmeyer's 438 project 4 for reference, student id 464398
 
 States:
 
-Alabama
+Alabama: https://farmflavor.com/alabama/whats-growing-alabama-produce-calendar/
+
+
 Alaska
 Arizona
 Arkansas
