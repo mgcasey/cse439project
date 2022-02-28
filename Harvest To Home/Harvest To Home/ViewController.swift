@@ -291,47 +291,7 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
 //        locationManager.requestLocation()
     }
     
-    
-    // Location manager function stubs taken from: https://www.advancedswift.com/user-location-in-swift/
-    func locationManager(
-        _ manager: CLLocationManager,
-        didUpdateLocations locations: [CLLocation]
-    ) {
-        if let location = locations.first {
-            // Handle location update
-            
-            geocoder.reverseGeocodeLocation(location, completionHandler: { (placemarks, error) in
-                if let error = error {
-                    print("Unable to reverse geocode location.")
-                    print("\(error.localizedDescription)")
-                    // probably would want to show another way to get location?
-                } else {
-                    if let placemarks = placemarks {
-                        let placemark = placemarks.first
-                        if let state = placemark?.administrativeArea {
-                            // set state
-                            self.state = state
-                            print("current state: \(self.state)")
-                            
-                        } else {
-                            // show other state thing?
-                        }
-    
-                    }
-                }
-                
-            })
-        }
-    }
-    
-    func locationManager(
-        _ manager: CLLocationManager,
-        didFailWithError error: Error
-    ) {
-        // Handle failure to get a user’s location
-        
-        // show a dial to select state instead?
-    }
+
     
     
     /// This function sets the current month variable using Swift's built-in Date and Calendar classes.
@@ -356,6 +316,77 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
     /// - Returns: Int representing the current month.
     func getCurrentMonth() -> Int {
         return currentMonth
+    }
+    
+    
+    // MARK: CLLocationManagerDelegate
+    
+    // Location manager function stubs taken from: https://www.advancedswift.com/user-location-in-swift/
+    func locationManager(
+        _ manager: CLLocationManager,
+        didUpdateLocations locations: [CLLocation]
+    ) {
+        if let location = locations.first {
+            // Handle location update
+            
+            geocoder.reverseGeocodeLocation(location, completionHandler: { (placemarks, error) in
+                if let error = error {
+                    print("Unable to reverse geocode location.")
+                    print("\(error.localizedDescription)")
+                    // probably would want to show another way to get location?
+                } else {
+                    if let placemarks = placemarks {
+                        let placemark = placemarks.first
+                        if let state = placemark?.administrativeArea {
+                            // set state
+                            self.state = state
+                            
+                            print("current state: \(self.state)")
+                            
+                        } else {
+                            // show other state thing?
+                        }
+    
+                    }
+                }
+                
+            })
+        }
+    }
+    
+    func locationManager(
+        _ manager: CLLocationManager,
+        didFailWithError error: Error
+    ) {
+        // Handle failure to get a user’s location
+        print("\(error.localizedDescription)")
+        
+        // show a dial to select state instead?
+    }
+    
+    
+    // stub from https://sarunw.com/posts/how-to-request-user-location/
+    func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
+        switch status {
+                case .notDetermined:
+                    print("notDetermined")
+                    manager.requestWhenInUseAuthorization()
+                case .restricted:
+                    print("restricted")
+                    // Inform user about the restriction
+                    break
+                case .denied:
+                    print("denied")
+                    // The user denied the use of location services for the app or they are disabled globally in Settings.
+                    // Direct them to re-enable this.
+                    break
+                case .authorizedAlways, .authorizedWhenInUse:
+                    print("authorized")
+                    manager.requestLocation()
+        @unknown default:
+            // handle other cases?!
+            self.state = "Missouri"
+        }
     }
 
 }
