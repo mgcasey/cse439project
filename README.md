@@ -34,7 +34,7 @@ States:
 
 Alabama: https://farmflavor.com/alabama/whats-growing-alabama-produce-calendar/
 
-Alaska: 
+Alaska: https://farmflavor.com/alaska/whats-growing-alaska/
 
 Arizona:
 
