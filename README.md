@@ -6,6 +6,8 @@
 
 Project Firebase: https://console.firebase.google.com/project/harvesttohome-7544f/overview
 
+Project Figma: https://www.figma.com/file/rIEWWvD5eQfpgwedpYKGsW/Harvest-to-Home?node-id=0%3A1
+
 
 Git commands:
 
