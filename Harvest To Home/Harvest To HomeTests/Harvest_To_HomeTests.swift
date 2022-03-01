@@ -32,15 +32,20 @@ class Harvest_To_HomeTests: XCTestCase {
     }
     
     func testGetFoodsInSeason() throws {
+        
+        let expectation = self.expectation(description: "Getting foods in season from Firebase")
+        
         let foodsInSeason = ["asparagus", "spnach", "green onions", "green peas", "lettuce", "beets", "brocooli", "brussels sprouts", "cabbage", "cauliflower", "cherries", "cucumbers", "dry onions", "gooseberries", "greens", "kohlrabi", "leeks", "radishes", "rhubarb", "strawberries", "summer squash", "tomatoes", "turnips"]
         
         let vc = ViewController()
         
         vc.getFoodsInSeason(forState: "Missouri", currentMonth: 5, completion: {functionFoods in
             XCTAssertEqual(foodsInSeason, functionFoods)
+            
+            expectation.fulfill()
         })
         
-        
+        waitForExpectations(timeout: 3.0, handler: nil)
     }
     
     func testGetUserLocation() throws {
