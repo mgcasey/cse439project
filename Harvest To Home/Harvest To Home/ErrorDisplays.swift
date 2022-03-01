@@ -1,0 +1,21 @@
+//
+//  ErrorDisplays.swift
+//  Harvest To Home
+//
+//  Created by Katie Steinmeyer on 2/25/22.
+//
+
+import Foundation
+import UIKit
+
+func invalidUrlError(view: UIViewController) {
+    let alertError = UIAlertController(title: "Error: invalid url", message: "Please try again later.", preferredStyle: .alert)
+    alertError.addAction(UIAlertAction(title: "Dismiss", style: .default, handler: nil))
+    view.present(alertError, animated: true, completion: nil)
+}
+
+func failedToFetchDataError(view: UIViewController) {
+    let alertError = UIAlertController(title: "Error: failed to fetch data", message: "Check to make sure your api key is valid", preferredStyle: .alert)
+    alertError.addAction(UIAlertAction(title: "Dismiss", style: .default, handler: nil))
+    view.present(alertError, animated: true, completion: nil)
+}

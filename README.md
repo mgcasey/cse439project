@@ -4,6 +4,8 @@
 * Ashley Lin    464169
 * Katie Steinmeyer 464398
 
+Project Firebase: https://console.firebase.google.com/project/harvesttohome-7544f/overview
+
 
 Git commands:
 
@@ -23,8 +25,7 @@ git pull origin main -> pull from main branch onto local branch
 
 Sources:
 
-Firebase setup:
-https://console.firebase.google.com/project/harvesttohome-7544f/overview
+Firebase setup: https://firebase.google.com/docs/ios/setup
 
 Used Katie Steinmeyer's 438 project 4 for reference, student id 464398
 

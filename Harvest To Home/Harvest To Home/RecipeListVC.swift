@@ -19,7 +19,6 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         super.viewDidLoad()
         recipeTableView.delegate = self
         recipeTableView.dataSource = self
-        loadRecipeTableView()
         
         self.spinner.hidesWhenStopped = true
         self.spinner.startAnimating()
@@ -35,10 +34,6 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
     
     }
     
-    func loadRecipeTableView() {
- 
-    }
-    
     func fetchRecipesData() {
         let julySeasonal = "apples,+beans,+blackberries,+cantaloupes,+cucumbers,+eggplant,+herbs,+nectarines,+peaches,+peppers,+potatoes,+raspberries,+squash,+tomatoes"
         let numberOfFoods = "14"
@@ -49,16 +44,12 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         if let requestUrl = requestUrl {
             guard let data = try? Data(contentsOf: requestUrl)
             else {
-                let alertError = UIAlertController(title: "Error: invalid url", message: "Please try again later.", preferredStyle: .alert)
-                alertError.addAction(UIAlertAction(title: "Dismiss", style: .default, handler: nil))
-                self.present(alertError, animated: true, completion: nil)
+                invalidUrlError(view: self)
                 return
             }
             guard let tempRecipesData = try? JSONDecoder().decode([RecipeAPIResults].self, from:data)
             else {
-                let alertError = UIAlertController(title: "Error: failed to fetch data", message: "Check to make sure your api key is valid", preferredStyle: .alert)
-                alertError.addAction(UIAlertAction(title: "Dismiss", style: .default, handler: nil))
-                self.present(alertError, animated: true, completion: nil)
+                failedToFetchDataError(view: self)
                 return
             }
             self.recipesData = tempRecipesData
@@ -79,11 +70,21 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         return recipe
     }
     
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        
+        if let recipesData = self.recipesData {
+            let detailedRecipe = DetailedRecipe()
+            detailedRecipe.name = recipesData[indexPath.row].title
+            detailedRecipe.image = recipeImageCache[indexPath.row]
+            detailedRecipe.recipeId = recipesData[indexPath.row].id
+            navigationController?.pushViewController(detailedRecipe, animated: true)
+        }
+    }
+    
     func cacheRecipeImages() {
         if let recipesData = recipesData {
             recipeImageCache.removeAll()
                 for recipe in recipesData {
-                    print(recipe.image)
                     let url = URL(string: recipe.image)
                     let image = try? Data(contentsOf: url!)
                     if let image = image {
@@ -92,7 +93,7 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
                     } else {
                         let blankImage = UIImage(named: "BlankImage")
                         if let blankImage = blankImage {
-                        recipeImageCache.append(blankImage)
+                            recipeImageCache.append(blankImage)
                         }
                     }
                 }
