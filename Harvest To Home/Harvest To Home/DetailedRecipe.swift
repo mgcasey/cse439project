@@ -71,7 +71,7 @@ class DetailedRecipe: UIViewController {
                 return
             }
             self.recipeDetailsData = tempRecipeDetailsData
-            print(tempRecipeDetailsData)
+//            print(tempRecipeDetailsData)
         }
     }
     

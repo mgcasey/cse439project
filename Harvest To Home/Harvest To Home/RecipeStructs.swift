@@ -52,7 +52,7 @@ struct RecipeDetails: Decodable {
     let healthScore: Double
     let spoonacularScore: Double
     let pricePerServing: Double
-//    let analyzedInstructions: [String?]
+    let analyzedInstructions: [AnalyzedInstructions]?
     let cheap: Bool
     let creditsText: String
     let cuisines: [String?]
@@ -75,15 +75,42 @@ struct RecipeDetails: Decodable {
 }
 
 struct Ingredient: Decodable {
-    let aisle: String
-    let amount: Float
+    let aisle: String?
+    let amount: Float?
     let id: Int
+    let name: String?
     let image: String?
 //    let meta: []
     let original: String?
     let originalName: String?
-    let unit: String
+    let unit: String?
     let unitLong: String?
     let unitShort: String?
 }
+
+struct AnalyzedInstructions: Decodable {
+    let name: String
+    let steps: [InstructionStep]?
+}
+
+struct InstructionStep: Decodable {
+    let equipment: [Equipment]?
+    let ingredients: [Ingredient]?
+    let number: Int
+    let step: String
+}
+
+struct Equipment: Decodable {
+    let id: Int
+    let image: String?
+    let name: String
+    let temperature: Temperature?
+}
+
+struct Temperature: Decodable {
+    let number: Double
+    let unit: String
+}
+
+
 
