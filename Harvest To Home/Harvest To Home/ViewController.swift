@@ -27,13 +27,7 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
         super.viewDidLoad()
         
         setCurrentMonth()
-        print("Current Month: \(currentMonth)")
-        
-        locationManager.delegate = self
-//        locationManager.requestWhenInUseAuthorization()
-        locationManager.requestLocation()
-//        setState()
-
+        setState()
         
         DispatchQueue.global(qos: .userInitiated).async {
             self.getFoodsInSeason(forState: self.state, currentMonth: self.currentMonth, completion: {foods in
@@ -286,9 +280,9 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
     // MARK: Location and Time Setter Methods
     
     func setState() {
-//        let locationManager = CLLocationManager()
-//        locationManager.delegate = self
-//        locationManager.requestLocation()
+        let locationManager = CLLocationManager()
+        locationManager.delegate = self
+        locationManager.requestLocation()
     }
     
 
