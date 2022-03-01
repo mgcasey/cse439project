@@ -74,25 +74,6 @@ struct RecipeDetails: Decodable {
     let dishTypes: [String?]
 }
 
-//"title": "Apple Or Peach Strudel",
-//"unusedIngredients": [],
-//"usedIngredientCount": 1,
-//"usedIngredients": [
-//    {
-//        "aisle": "Produce",
-//        "amount": 6.0,
-//        "id": 9003,
-//        "image": "https://spoonacular.com/cdn/ingredients_100x100/apple.jpg",
-//        "meta": [],
-//        "name": "apples",
-//        "original": "6 large baking apples",
-//        "originalName": "baking apples",
-//        "unit": "large",
-//        "unitLong": "larges",
-//        "unitShort": "large"
-//    }
-//]
-
 struct Ingredient: Decodable {
     let aisle: String
     let amount: Float
