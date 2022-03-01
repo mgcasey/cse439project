@@ -40,7 +40,7 @@ Arizona: https://farmflavor.com/arizona/arizona-produce-calendar/
 
 Arkansas: https://farmflavor.com/arkansas/arkansas-farm-to-table/whats-season-arkansas-produce-calendar/
 
-California:
+California: https://farmflavor.com/california/whats-growing-california-produce-calendar/
 
 Colorado: 
 
