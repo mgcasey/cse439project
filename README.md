@@ -38,7 +38,7 @@ Alaska: https://farmflavor.com/alaska/whats-growing-alaska/
 
 Arizona: https://farmflavor.com/arizona/arizona-produce-calendar/
 
-Arkansas:
+Arkansas: https://farmflavor.com/arkansas/arkansas-farm-to-table/whats-season-arkansas-produce-calendar/
 
 California:
 
