@@ -19,3 +19,9 @@ func failedToFetchDataError(view: UIViewController) {
     alertError.addAction(UIAlertAction(title: "Dismiss", style: .default, handler: nil))
     view.present(alertError, animated: true, completion: nil)
 }
+
+func noFoodsInSeasonError(view: UIViewController) {
+    let alertError = UIAlertController(title: "No Foods in Season", message: "Oh no! Looks like no foods are in season in your area. Check back next month!", preferredStyle: .alert)
+    alertError.addAction(UIAlertAction(title: "Dismiss", style: .default, handler: nil))
+    view.present(alertError, animated: true, completion: nil)
+}

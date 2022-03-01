@@ -18,7 +18,7 @@ class ViewController: UIViewController {
     private var recipeAPIKey = "a5c5ba3605644bdda0cdd175fcd4416f"
     private var nutritionAPIKey = "cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy"
     var state: String = "Missouri"
-    var currentMonth: Int = 5
+    var currentMonth: Int = 2
     var foodsInSeason: [String] = []
 
     override func viewDidLoad() {
@@ -29,7 +29,7 @@ class ViewController: UIViewController {
             self.getFoodsInSeason(state: self.state, currentMonth: self.currentMonth, completion: {foods in
                 self.foodsInSeason = foods
                 if self.foodsInSeason.isEmpty {
-                    // input error
+                    noFoodsInSeasonError(view: self)
                 } else {
                     // should i have main inside a completion block?
                     DispatchQueue.main.async {
