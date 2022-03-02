@@ -118,6 +118,10 @@ class DetailedRecipe: UIViewController {
         stack.alignment = .center
         stack.distribution = .fillEqually
         stack.translatesAutoresizingMaskIntoConstraints = true
+//        stack.addConstraint(stack.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor))
+//        stack.addConstraint(stack.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor))
+
+        stack.backgroundColor = UIColor.blue
         
         var returnHeight: CGFloat = currentObjectHeight
         if let minutes = recipeDetailsData?.readyInMinutes {
@@ -130,8 +134,9 @@ class DetailedRecipe: UIViewController {
             textView.isEditable = false
             textView.textContainer.lineBreakMode = .byWordWrapping
             textView.sizeToFit()
-            stack.addArrangedSubview(textView)
-//            stack.addSubview(textView)
+//            stack.addArrangedSubview(textView)
+            textView.backgroundColor = UIColor.red
+            stack.addSubview(textView)
             returnHeight += textView.frame.height
         }
         if let servings = recipeDetailsData?.servings {
@@ -144,8 +149,10 @@ class DetailedRecipe: UIViewController {
             textView.isEditable = false
             textView.textContainer.lineBreakMode = .byWordWrapping
             textView.sizeToFit()
-            stack.addArrangedSubview(textView)
-//            stack.addSubview(textView)
+            textView.backgroundColor = UIColor.green
+
+//            stack.addArrangedSubview(textView)
+            stack.addSubview(textView)
             returnHeight += textView.frame.height
         }
         
