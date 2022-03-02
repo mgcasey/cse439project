@@ -35,6 +35,7 @@ class DetailedRecipe: UIViewController {
             self.fetchDetailedRecipeInfo()
             DispatchQueue.main.async {
                 let currentHeight = self.setupTitleAndImage()
+                print(currentHeight)
                 self.setupDetailedRecipeInfo(currentObjectHeight: currentHeight)
             }
         }
@@ -76,38 +77,26 @@ class DetailedRecipe: UIViewController {
                 return
             }
             self.recipeDetailsData = tempRecipeDetailsData
-//            print(tempRecipeDetailsData)
         }
     }
     
     func setupDetailedRecipeInfo(currentObjectHeight: CGFloat) {
-        print("in here!!!1")
-        if let recipeDetails = recipeDetailsData {
-            print("in here!!!")
+            print("in here!!! \(currentObjectHeight)")
 //            if let instructions = recipeDetails.instructions {
+            
                 let scrollFrame = CGRect(x: 10, y: currentObjectHeight + 10, width: view.frame.width - 20, height: view.frame.maxY)
                 let scrollView = UIScrollView(frame: scrollFrame)
-                createIngredientLabel(currentObjectHeight: currentObjectHeight + 10, view: scrollView)
+            scrollView.isScrollEnabled = true
+            scrollView.backgroundColor = UIColor.blue
+                let currentHeight = createIngredientLabel(currentObjectHeight: currentObjectHeight + 10, scrollView: scrollView)
+        createInstructionsSteps(currentObjectHeight: currentHeight, scrollView: scrollView)
                 
-                if let analyzedInstructions = recipeDetailsData?.analyzedInstructions {
-                    if let steps = analyzedInstructions[0].steps {
-                        var stepHeight = currentObjectHeight + 20
-                        for step in steps {
-                            let ingredientStepFrame = CGRect(x: 10, y: stepHeight + 10, width: view.frame.width - 20, height: view.frame.maxY)
-                            let textView = UITextView(frame: ingredientStepFrame)
-                            textView.text = "\(step.number). \(step.step)"
-                            scrollView.addSubview(textView)
-                            stepHeight += ingredientStepFrame.height
-                        }
-                    }
-                }
                 view.addSubview(scrollView)
 //            }
-        }
-        
     }
-    func createIngredientLabel(currentObjectHeight: CGFloat, view: UIScrollView) {
-        let labelFrame = CGRect(x: 10, y: currentObjectHeight, width: view.frame.width - 20, height: 20)
+    
+    func createIngredientLabel(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
+        let labelFrame = CGRect(x: 10, y: 0, width: view.frame.width - 20, height: 30)
         let labelTextView = UITextView(frame: labelFrame)
         labelTextView.text = "Instructions: "
         labelTextView.font = labelTextView.font?.withSize(16)
@@ -115,9 +104,44 @@ class DetailedRecipe: UIViewController {
         labelTextView.isUserInteractionEnabled = true
         labelTextView.isEditable = false
         labelTextView.textContainer.lineBreakMode = .byWordWrapping
-        view.addSubview(labelTextView)
+        scrollView.addSubview(labelTextView)
+        return labelFrame.height
     }
     
+    func createInstructionsSteps(currentObjectHeight: CGFloat, scrollView: UIScrollView) {
+        if let analyzedInstructions = recipeDetailsData?.analyzedInstructions {
+            print(analyzedInstructions)
+            if let steps = analyzedInstructions[0].steps {
+                var stepHeight = currentObjectHeight + 20
+                for step in steps {
+                    let ingredientStepFrame = CGRect(x: 10, y: stepHeight + 10, width: view.frame.width - 20, height: 20)
+                    let textView = UITextView(frame: ingredientStepFrame)
+                    textView.text = "\(step.number). \(step.step)"
+                    textView.font?.withSize(14)
+                    textView.translatesAutoresizingMaskIntoConstraints = true
+                    textView.sizeToFit()
+                    textView.isScrollEnabled = false
+                    textView.isEditable = false
+
+                    scrollView.addSubview(textView)
+                    stepHeight += textView.frame.height
+                }
+            }
+        } else {
+            if let instructions = recipeDetailsData?.instructions {
+                let instructionsFrame = CGRect(x: 10, y: 0, width: view.frame.width - 20, height: 20)
+                let textView = UITextView(frame: instructionsFrame)
+                textView.text = "\(instructions)"
+                textView.font?.withSize(14)
+                textView.translatesAutoresizingMaskIntoConstraints = true
+                textView.sizeToFit()
+                textView.isScrollEnabled = false
+                textView.isEditable = false
+                
+                scrollView.addSubview(textView)
+            }
+        }
+    }
 //    struct ContentView: View {
 //        @Binding var recipeDetailsData: RecipeDetails
 //        init(recipeDetailsData: Binding<RecipeDetails>) {
