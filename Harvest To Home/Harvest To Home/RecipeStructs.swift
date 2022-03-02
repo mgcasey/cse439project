@@ -42,6 +42,7 @@ struct RecipeDetails: Decodable {
     let title: String
     let image: String
     let imageType: String
+    let summary: String?
     let servings: Int
     let readyInMinutes: Int
     let license: String
