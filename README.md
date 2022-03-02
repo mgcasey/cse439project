@@ -32,6 +32,8 @@ Firebase setup: https://firebase.google.com/docs/ios/setup
 Used Katie Steinmeyer's 438 project 4 for reference, student id 464398
 
 https://stackoverflow.com/questions/38714272/how-to-make-uitextview-height-dynamic-according-to-text-length
+https://developer.apple.com/forums/thread/108049
+
 
 
 States:
