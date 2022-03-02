@@ -85,6 +85,7 @@ class DetailedRecipe: UIViewController {
                 
         var currentHeight: CGFloat = 0
         currentHeight += createSummary(currentObjectHeight: currentHeight, scrollView: scrollView)
+        currentHeight += createServingsAndTime(currentObjectHeight: currentHeight, scrollView: scrollView)
         currentHeight += createLabel(labelText: "Ingredients:", currentObjectHeight: currentHeight, scrollView: scrollView)
         currentHeight += createIngredientsList(currentObjectHeight: currentHeight, scrollView: scrollView)
         currentHeight += createLabel(labelText: "Cooking Instructions:", currentObjectHeight: currentHeight, scrollView: scrollView)
@@ -111,6 +112,45 @@ class DetailedRecipe: UIViewController {
             return textView.frame.height
         }
         return 0
+    }
+    
+    func createServingsAndTime(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
+        let stack = UIStackView()
+        var returnHeight: CGFloat = 0
+        if let minutes = recipeDetailsData?.readyInMinutes {
+            let textFrame = CGRect(x: 10, y: currentObjectHeight, width: scrollView.frame.width - 20, height: 30)
+            let textView = UITextView(frame: textFrame)
+            textView.text = "\(minutes) minutes"
+            textView.font?.withSize(14)
+            textView.isScrollEnabled = true
+            textView.isUserInteractionEnabled = false
+            textView.isEditable = false
+            textView.textContainer.lineBreakMode = .byWordWrapping
+            textView.sizeToFit()
+            stack.addSubview(textView)
+//            stack.addSubview(textView)
+            returnHeight += textView.frame.height
+        }
+        if let servings = recipeDetailsData?.servings {
+            let textFrame = CGRect(x: 10, y: currentObjectHeight, width: scrollView.frame.width - 20, height: 30)
+            let textView = UITextView(frame: textFrame)
+            textView.text = "\(servings) servings"
+            textView.font?.withSize(14)
+            textView.isScrollEnabled = true
+            textView.isUserInteractionEnabled = false
+            textView.isEditable = false
+            textView.textContainer.lineBreakMode = .byWordWrapping
+            textView.sizeToFit()
+            stack.addSubview(textView)
+            returnHeight += textView.frame.height
+        }
+        
+        stack.axis = .horizontal
+        stack.alignment = .center
+//        stack. = scrollView.leadingAnchor
+//        stack.trailingAnchor = scrollView.trailingAnchor
+        scrollView.addSubview(stack)
+        return returnHeight
     }
     
     func createLabel(labelText: String, currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
