@@ -323,14 +323,15 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
     }
     
     
-
+    /// This function presents the SwiftUI view LocationPickerView so that the user can select the state for which they want
+    /// to see seasonal foods. Upon the view's dismissal, the `closeAction` method will be called to reset the
+    /// UserDefaults as well as set `self.state` with the updated state.
     func presentPickerView() {
         let bridge = ViewModel()
         
         let statePickerView = UIHostingController(rootView: LocationPickerView(vm: bridge))
         statePickerView.rootView.vm.closeAction = { state in
-            print("\(statePickerView.rootView.selectedState)")
-            print("\(state)")
+
             let defaults = UserDefaults.standard
             defaults.set(state, forKey:"currentState")
             self.state = state
@@ -338,14 +339,6 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
         self.present(statePickerView, animated: true, completion: nil)
 
     }
-    
-//    override func viewWillDisappear(_ animated: Bool) {
-////        super.viewWillDisappear(animated)
-////        if isBeingDismissed {
-////            self.state = self.statePickerView.rootView.selectedState
-////            print("self.state = \(self.state)")
-////        }
-//    }
     
     
     // MARK: CLLocationManagerDelegate
@@ -368,7 +361,7 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
                         let placemark = placemarks.first
                         if let state = placemark?.administrativeArea {
                             // set state
-                            self.state = state
+                            self.state = state.longStateName()
                             
                             print("current state: \(self.state)")
                             
@@ -406,14 +399,14 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
                     break
                 case .denied:
                     print("denied")
+            
+                    // maybe add pop up dialog saying "since you denied location, use this picker"
                     let defaults = UserDefaults.standard
                     if let state = defaults.string(forKey: "currentState") {
                         self.state = state
                     } else {
                         presentPickerView()
                     }
-                    // The user denied the use of location services for the app or they are disabled globally in Settings.
-                    // Direct them to re-enable this.
                     break
                 case .authorizedAlways, .authorizedWhenInUse:
                     print("authorized")
