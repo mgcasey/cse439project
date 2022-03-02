@@ -58,7 +58,7 @@ class DetailedRecipe: UIViewController {
         imageView.image = image
         
         view.addSubview(imageView)
-        return 20 + theTextFrame.height + theImageFrame.height
+        return 50 + theTextFrame.height + theImageFrame.height
     }
     
     func fetchDetailedRecipeInfo() {
@@ -80,14 +80,14 @@ class DetailedRecipe: UIViewController {
     }
     
     func setupDetailedRecipeInfo(currentObjectHeight: CGFloat) {
-        let scrollFrame = CGRect(x: 10, y: currentObjectHeight + 10, width: view.frame.width - 20, height: view.frame.maxY - 100)
+        let scrollFrame = CGRect(x: 10, y: currentObjectHeight + 30, width: view.frame.width - 20, height: view.frame.maxY - 100)
         let scrollView = UIScrollView(frame: scrollFrame)
                 
         var currentHeight: CGFloat = 0
         currentHeight = createLabel(labelText: "Ingredients:", currentObjectHeight: currentHeight, scrollView: scrollView)
-        currentHeight = createIngredientsList(currentObjectHeight: currentHeight, scrollView: scrollView)
-        currentHeight = createLabel(labelText: "Instructions:", currentObjectHeight: currentHeight, scrollView: scrollView)
-        currentHeight = createInstructionsSteps(currentObjectHeight: currentHeight, scrollView: scrollView)
+        currentHeight += createIngredientsList(currentObjectHeight: currentHeight, scrollView: scrollView)
+        currentHeight += createLabel(labelText: "Instructions:", currentObjectHeight: currentHeight, scrollView: scrollView)
+        currentHeight += createInstructionsSteps(currentObjectHeight: currentHeight, scrollView: scrollView)
         
         scrollView.contentSize = CGSize(width: view.frame.width, height: currentObjectHeight + currentHeight)
         scrollView.isScrollEnabled = true
@@ -119,7 +119,11 @@ class DetailedRecipe: UIViewController {
                     
                     let textView = UITextView(frame: ingredientStepFrame)
                     if let amount = ingredient.amount {
-                        textView.text = "- \(Int(amount)) \(ingredient.measures?.us.unitShort ?? emptyString) \(ingredient.name ?? emptyString)"
+                        if(amount == floor(amount)){
+                            textView.text = "- \(Int(amount)) \(ingredient.measures?.us.unitShort ?? emptyString) \(ingredient.name ?? emptyString)"
+                        } else {
+                            textView.text = "- \(amount) \(ingredient.measures?.us.unitShort ?? emptyString) \(ingredient.name ?? emptyString)"
+                        }
                     } else {
                         textView.text = "- \(ingredient.name ?? emptyString)"
                     }
