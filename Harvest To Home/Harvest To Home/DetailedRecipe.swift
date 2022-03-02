@@ -40,6 +40,9 @@ class DetailedRecipe: UIViewController {
         }
     }
     
+    
+    /// Sets up the title and image at the top of page
+    /// - Returns: The height that the title and image take up so the area to place the next component can be determined
     func setupTitleAndImage() -> CGFloat {
         //add title
         let theTextFrame = CGRect(x: 0, y: 100, width: view.frame.width, height: 30)
@@ -60,6 +63,8 @@ class DetailedRecipe: UIViewController {
         return 20 + theTextFrame.height + theImageFrame.height
     }
     
+    
+    /// Gets the information for a specific recipe so that the detailed view can be filled in
     func fetchDetailedRecipeInfo() {
         //https://api.spoonacular.com/recipes/716429/information?includeNutrition=false
         let requestUrl = URL(string:"https://api.spoonacular.com/recipes/\(self.recipeId)/information?apiKey=\(self.apiKey)&includeNutrition=false")
@@ -78,6 +83,9 @@ class DetailedRecipe: UIViewController {
         }
     }
     
+    
+    /// Method calls helper methods to set up all other components on the detailed view page
+    /// - Parameter currentObjectHeight: The height that the title and image take up so the area to place the next component can be determined
     func setupDetailedRecipeInfo(currentObjectHeight: CGFloat) {
         let scrollFrame = CGRect(x: 10, y: currentObjectHeight + 10, width: view.frame.width - 20, height: view.frame.maxY - 100)
         let scrollView = UIScrollView(frame: scrollFrame)
@@ -96,6 +104,12 @@ class DetailedRecipe: UIViewController {
         view.addSubview(scrollView)
     }
     
+    
+    /// Adds the summary component to the page
+    /// - Parameters:
+    ///   - currentObjectHeight: The height that the current components take up so the place to put the next component can be determined
+    ///   - scrollView: the scrollable container for the summary to be added to
+    /// - Returns: The new height that the current components take up so the place to put the next component can be determined
     func createSummary(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
         if let summary = recipeDetailsData?.summary {
             let textFrame = CGRect(x: 10, y: currentObjectHeight, width: scrollView.frame.width - 20, height: 30)
@@ -112,6 +126,12 @@ class DetailedRecipe: UIViewController {
         return currentObjectHeight
     }
     
+    
+    /// Creates and places the stack view containing the time to cook and servings labels
+    /// - Parameters:
+    ///   - currentObjectHeight: The height that the current components take up so the place to put the next component can be determined
+    ///   - scrollView: the scrollable container to put the stack in
+    /// - Returns: The new height that the current components take up so the place to put the next component can be determined
     func createServingsAndTime(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
         let stack = UIStackView()
         stack.axis = .horizontal
@@ -163,6 +183,13 @@ class DetailedRecipe: UIViewController {
         return returnHeight
     }
     
+    
+    /// Method creates a label based on the text given
+    /// - Parameters:
+    ///   - labelText: The text to create the label with
+    ///   - currentObjectHeight: The height that the current components take up so the place to put the next component can be determined
+    ///   - scrollView: scrollable container to add label to
+    /// - Returns: The new height that the current components take up so the place to put the next component can be determined
     func createLabel(labelText: String, currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
         let labelFrame = CGRect(x: 10, y: currentObjectHeight, width: scrollView.frame.width - 20, height: 30)
         let labelTextView = UITextView(frame: labelFrame)
@@ -176,6 +203,12 @@ class DetailedRecipe: UIViewController {
         return currentObjectHeight + labelFrame.height
     }
     
+    
+    /// Creates the list of formatted ingredients
+    /// - Parameters:
+    ///   - currentObjectHeight: The height that the current components take up so the place to put the next component can be determined
+    ///   - scrollView: scrollable container to add ingredients to
+    /// - Returns: The new height that the current components take up so the place to put the next component can be determined
     func createIngredientsList(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
         if let extendedIngredients = recipeDetailsData?.extendedIngredients {
             var stepHeight = currentObjectHeight + 10
@@ -209,6 +242,12 @@ class DetailedRecipe: UIViewController {
         return currentObjectHeight
     }
     
+    
+    /// Creates the list of formatted instructions
+    /// - Parameters:
+    ///   - currentObjectHeight: The height that the current components take up so the place to put the next component can be determined
+    ///   - scrollView: scrollable container to add instructions to 
+    /// - Returns: The new height that the current components take up so the place to put the next component can be determined
     func createInstructionsSteps(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
         if let analyzedInstructions = recipeDetailsData?.analyzedInstructions {
             var stepHeight = currentObjectHeight + 10
