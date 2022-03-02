@@ -35,7 +35,6 @@ class DetailedRecipe: UIViewController {
             self.fetchDetailedRecipeInfo()
             DispatchQueue.main.async {
                 let currentHeight = self.setupTitleAndImage()
-                print(currentHeight)
                 self.setupDetailedRecipeInfo(currentObjectHeight: currentHeight)
             }
         }
@@ -84,12 +83,18 @@ class DetailedRecipe: UIViewController {
         let scrollView = UIScrollView(frame: scrollFrame)
                 
         var currentHeight: CGFloat = 0
-        currentHeight += createSummary(currentObjectHeight: currentHeight, scrollView: scrollView)
-        currentHeight += createServingsAndTime(currentObjectHeight: currentHeight, scrollView: scrollView)
-        currentHeight += createLabel(labelText: "Ingredients:", currentObjectHeight: currentHeight, scrollView: scrollView)
-        currentHeight += createIngredientsList(currentObjectHeight: currentHeight, scrollView: scrollView)
-        currentHeight += createLabel(labelText: "Cooking Instructions:", currentObjectHeight: currentHeight, scrollView: scrollView)
-        currentHeight += createInstructionsSteps(currentObjectHeight: currentHeight, scrollView: scrollView)
+        currentHeight = createSummary(currentObjectHeight: currentHeight, scrollView: scrollView)
+        print("HEIGHT: \(currentHeight)")
+        currentHeight = createServingsAndTime(currentObjectHeight: currentHeight, scrollView: scrollView)
+        print("HEIGHT: \(currentHeight)")
+        currentHeight = createLabel(labelText: "Ingredients:", currentObjectHeight: currentHeight, scrollView: scrollView)
+        print("HEIGHT: \(currentHeight)")
+        currentHeight = createIngredientsList(currentObjectHeight: currentHeight, scrollView: scrollView)
+        print("HEIGHT: \(currentHeight)")
+        currentHeight = createLabel(labelText: "Cooking Instructions:", currentObjectHeight: currentHeight, scrollView: scrollView)
+        print("HEIGHT: \(currentHeight)")
+        currentHeight = createInstructionsSteps(currentObjectHeight: currentHeight, scrollView: scrollView)
+        print("HEIGHT: \(currentHeight)")
         
         scrollView.contentSize = CGSize(width: view.frame.width, height: currentObjectHeight + currentHeight)
         scrollView.isScrollEnabled = true
@@ -109,14 +114,14 @@ class DetailedRecipe: UIViewController {
             textView.textContainer.lineBreakMode = .byWordWrapping
             textView.sizeToFit()
             scrollView.addSubview(textView)
-            return textView.frame.height
+            return currentObjectHeight + textView.frame.height
         }
-        return 0
+        return currentObjectHeight
     }
     
     func createServingsAndTime(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
         let stack = UIStackView()
-        var returnHeight: CGFloat = 0
+        var returnHeight: CGFloat = currentObjectHeight
         if let minutes = recipeDetailsData?.readyInMinutes {
             let textFrame = CGRect(x: 10, y: currentObjectHeight, width: scrollView.frame.width - 20, height: 30)
             let textView = UITextView(frame: textFrame)
@@ -163,7 +168,7 @@ class DetailedRecipe: UIViewController {
         labelTextView.isEditable = false
         labelTextView.textContainer.lineBreakMode = .byWordWrapping
         scrollView.addSubview(labelTextView)
-        return labelFrame.height
+        return currentObjectHeight + labelFrame.height
     }
     
     func createIngredientsList(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
@@ -191,12 +196,14 @@ class DetailedRecipe: UIViewController {
                     textView.isEditable = false
 
                     scrollView.addSubview(textView)
+                    print(textView.frame.height)
                     stepHeight += textView.frame.height
+                    print(stepHeight)
                 }
             
             return stepHeight
         }
-        return 0
+        return currentObjectHeight
     }
     
     func createInstructionsSteps(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
@@ -233,7 +240,7 @@ class DetailedRecipe: UIViewController {
                 return textView.frame.height
             }
         }
-        return 0
+        return currentObjectHeight
     }
 //    struct ContentView: View {
 //        @Binding var recipeDetailsData: RecipeDetails
