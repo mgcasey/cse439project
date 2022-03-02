@@ -14,6 +14,7 @@ import Foundation
 //
 
 import UIKit
+import SwiftUI
 
 class DetailedRecipe: UIViewController {
     var name: String = ""
@@ -29,10 +30,14 @@ class DetailedRecipe: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = UIColor.systemBackground
-        let currentHeight = setupTitleAndImage()
-        fetchDetailedRecipeInfo()
-        setupDetailedRecipeInfo(currentObjectHeight: currentHeight)
         
+        DispatchQueue.global(qos: .userInitiated).async {
+            self.fetchDetailedRecipeInfo()
+            DispatchQueue.main.async {
+                let currentHeight = self.setupTitleAndImage()
+                self.setupDetailedRecipeInfo(currentObjectHeight: currentHeight)
+            }
+        }
         
     }
     
@@ -76,19 +81,62 @@ class DetailedRecipe: UIViewController {
     }
     
     func setupDetailedRecipeInfo(currentObjectHeight: CGFloat) {
+        print("in here!!!1")
         if let recipeDetails = recipeDetailsData {
-            if let instructions = recipeDetails.instructions {
-                let theTextFrame = CGRect(x: 10, y: currentObjectHeight + 10, width: view.frame.width - 20, height: view.frame.maxY)
-                let textView = UITextView(frame: theTextFrame)
-                textView.text = "Instructions: \(instructions)"
-//                textView.textAlignment = .center
-                textView.font = textView.font?.withSize(16)
-                textView.isScrollEnabled = true
-                textView.isUserInteractionEnabled = true
-                textView.isEditable = false
-                textView.textContainer.lineBreakMode = .byWordWrapping
-                view.addSubview(textView)
-            }
+            print("in here!!!")
+//            if let instructions = recipeDetails.instructions {
+                let scrollFrame = CGRect(x: 10, y: currentObjectHeight + 10, width: view.frame.width - 20, height: view.frame.maxY)
+                let scrollView = UIScrollView(frame: scrollFrame)
+                createIngredientLabel(currentObjectHeight: currentObjectHeight + 10, view: scrollView)
+                
+                if let analyzedInstructions = recipeDetailsData?.analyzedInstructions {
+                    if let steps = analyzedInstructions[0].steps {
+                        var stepHeight = currentObjectHeight + 20
+                        for step in steps {
+                            let ingredientStepFrame = CGRect(x: 10, y: stepHeight + 10, width: view.frame.width - 20, height: view.frame.maxY)
+                            let textView = UITextView(frame: ingredientStepFrame)
+                            textView.text = "\(step.number). \(step.step)"
+                            scrollView.addSubview(textView)
+                            stepHeight += ingredientStepFrame.height
+                        }
+                    }
+                }
+                view.addSubview(scrollView)
+//            }
         }
+        
     }
+    func createIngredientLabel(currentObjectHeight: CGFloat, view: UIScrollView) {
+        let labelFrame = CGRect(x: 10, y: currentObjectHeight, width: view.frame.width - 20, height: 20)
+        let labelTextView = UITextView(frame: labelFrame)
+        labelTextView.text = "Instructions: "
+        labelTextView.font = labelTextView.font?.withSize(16)
+        labelTextView.isScrollEnabled = true
+        labelTextView.isUserInteractionEnabled = true
+        labelTextView.isEditable = false
+        labelTextView.textContainer.lineBreakMode = .byWordWrapping
+        view.addSubview(labelTextView)
+    }
+    
+//    struct ContentView: View {
+//        @Binding var recipeDetailsData: RecipeDetails
+//        init(recipeDetailsData: Binding<RecipeDetails>) {
+//            self.recipeDetailsData = recipeDetailsData
+//        }
+//        var body: some View {
+//            Text("Instruction:")
+//            VStack{
+//                if let analyzedInstructions = $recipeDetailsData.analyzedInstructions {
+//                     if let steps = analyzedInstructions[0].steps {
+//                        ForEach(steps) { step in
+//                            Text(step.step)
+//                                .font(.system(size: 14, weight: .light, design: .serif))
+//                        }
+//                    }
+//                }
+//            }
+//        }
+//    }
 }
+
+
