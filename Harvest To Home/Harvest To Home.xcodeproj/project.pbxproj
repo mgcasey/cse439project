@@ -10,6 +10,9 @@
 		2439EBAE27B9D4B200C4DB4E /* RecipeListVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2439EBAD27B9D4B200C4DB4E /* RecipeListVC.swift */; };
 		2439EBB027B9D9BE00C4DB4E /* RecipeCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2439EBAF27B9D9BE00C4DB4E /* RecipeCell.swift */; };
 		7F2CA8DF27CDC3CE0074D528 /* LocationPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F2CA8DE27CDC3CE0074D528 /* LocationPickerView.swift */; };
+		7F2CA8E527CEE42D0074D528 /* LocationPickerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F2CA8E427CEE42D0074D528 /* LocationPickerViewController.swift */; };
+		7F2CA8E627CEE42D0074D528 /* LocationPickerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F2CA8E427CEE42D0074D528 /* LocationPickerViewController.swift */; };
+		7F2CA8E727CEE42D0074D528 /* LocationPickerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F2CA8E427CEE42D0074D528 /* LocationPickerViewController.swift */; };
 		7FDC669F27C4852E00307C04 /* FirebaseStructs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FDC669E27C4852E00307C04 /* FirebaseStructs.swift */; };
 		94D3D9AC27AB2E8C005BA0FC /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D3D9AB27AB2E8C005BA0FC /* AppDelegate.swift */; };
 		94D3D9AE27AB2E8C005BA0FC /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D3D9AD27AB2E8C005BA0FC /* SceneDelegate.swift */; };
@@ -48,6 +51,7 @@
 		2439EBAD27B9D4B200C4DB4E /* RecipeListVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeListVC.swift; sourceTree = "<group>"; };
 		2439EBAF27B9D9BE00C4DB4E /* RecipeCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeCell.swift; sourceTree = "<group>"; };
 		7F2CA8DE27CDC3CE0074D528 /* LocationPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationPickerView.swift; sourceTree = "<group>"; };
+		7F2CA8E427CEE42D0074D528 /* LocationPickerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationPickerViewController.swift; sourceTree = "<group>"; };
 		7FDC669E27C4852E00307C04 /* FirebaseStructs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseStructs.swift; sourceTree = "<group>"; };
 		94D3D9A827AB2E8C005BA0FC /* Harvest To Home.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Harvest To Home.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		94D3D9AB27AB2E8C005BA0FC /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -133,6 +137,7 @@
 				94D3D9B927AB2E8D005BA0FC /* Info.plist */,
 				94D3D9DB27ACE02F005BA0FC /* NutritionStructs.swift */,
 				7F2CA8DE27CDC3CE0074D528 /* LocationPickerView.swift */,
+				7F2CA8E427CEE42D0074D528 /* LocationPickerViewController.swift */,
 			);
 			path = "Harvest To Home";
 			sourceTree = "<group>";
@@ -297,6 +302,7 @@
 				2439EBAE27B9D4B200C4DB4E /* RecipeListVC.swift in Sources */,
 				7F2CA8DF27CDC3CE0074D528 /* LocationPickerView.swift in Sources */,
 				7FDC669F27C4852E00307C04 /* FirebaseStructs.swift in Sources */,
+				7F2CA8E527CEE42D0074D528 /* LocationPickerViewController.swift in Sources */,
 				94D3D9DE27ACE05E005BA0FC /* RecipeStructs.swift in Sources */,
 				94D3D9B027AB2E8C005BA0FC /* ViewController.swift in Sources */,
 				2439EBB027B9D9BE00C4DB4E /* RecipeCell.swift in Sources */,
@@ -311,6 +317,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				94D3D9C327AB2E8D005BA0FC /* Harvest_To_HomeTests.swift in Sources */,
+				7F2CA8E627CEE42D0074D528 /* LocationPickerViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -319,6 +326,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				94D3D9CE27AB2E8D005BA0FC /* Harvest_To_HomeUITests.swift in Sources */,
+				7F2CA8E727CEE42D0074D528 /* LocationPickerViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

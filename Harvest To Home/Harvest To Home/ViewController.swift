@@ -8,6 +8,7 @@
 import UIKit
 import Firebase
 import CoreLocation
+import SwiftUI
 
 class ViewController: UIViewController, CLLocationManagerDelegate {
     
@@ -22,12 +23,18 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
     var foodsInSeason: [String] = []
     lazy var geocoder = CLGeocoder()
     let locationManager = CLLocationManager()
+    
 
     override func viewDidLoad() {
         super.viewDidLoad()
         
         setCurrentMonth()
         setState()
+        
+//        addChild(statePickerView)
+//        view.addSubview(statePickerView.view)
+//        setUpConstraints()
+        
         
         DispatchQueue.global(qos: .userInitiated).async {
             self.getFoodsInSeason(forState: self.state, currentMonth: self.currentMonth, completion: {foods in
@@ -59,6 +66,9 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
 //        let mo_foods = [("apples", 6, 12), ("apricots", 6, 7), ("blackberries", 6, 9), ("blueberries", 6, 10), ("cantaloupe", 6, 11), ("cherries", 5, 7), ("gooseberries", 5, 7), ("table grapes", 7,11), ("wine grapes", 7, 11), ("nectarines", 6, 9), ("peaches", 6, 10), ("pears", 7, 11), ("plums", 6, 11), ("black raspberries", 6, 7), ("red raspberries", 6, 11), ("strawberries", 5, 9), ("watermelon", 6, 11), ("artichokes", 7,9), ("asparagus", 3,7), ("lima beans", 7, 10), ("snap beans", 6, 11), ("beets", 5, 12), ("brocooli", 5, 12), ("brussels sprouts", 5, 6), ("cabbage", 5, 11), ("carrots", 6, 11), ("cauliflower", 5, 12), ("cucumbers", 5, 11), ("eggplant", 6, 11), ("garlic", 6, 12), ("greens", 5, 12), ("horseradish", 6, 12), ("kohlrabi", 5, 11), ("leeks", 5, 9), ("lettuce", 4, 12), ("okra", 6, 11), ("dry onions", 5, 12), ("green onions", 4, 11), ("green peas", 4, 12), ("southern peas", 7, 11), ("bell peppers", 7, 11), ("hot peppers", 7, 11), ("popcorn", 8, 12), ("potatoes", 6, 12), ("pumpkins", 7, 12), ("radishes", 5, 11), ("rhubarb", 5, 11), ("spnach", 3, 12), ("summer squash", 5, 11), ("winter squash", 7, 12), ("sweet corn", 6, 10), ("sweet potatoes", 8, 12), ("tomatoes", 5, 11), ("turnips", 5, 12)]
         
 
+    }
+    
+    fileprivate func setUpConstraints() {
     }
     
     
@@ -312,6 +322,27 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
         return currentMonth
     }
     
+    func presentPickerView() {
+        let bridge = ViewModel()
+        
+        let statePickerView = UIHostingController(rootView: LocationPickerView(vm: bridge))
+        statePickerView.rootView.vm.closeAction = { state in
+            print("\(statePickerView.rootView.selectedState)")
+            print("\(state)")
+            self.state = state
+        }
+        self.present(statePickerView, animated: true, completion: nil)
+
+    }
+    
+//    override func viewWillDisappear(_ animated: Bool) {
+////        super.viewWillDisappear(animated)
+////        if isBeingDismissed {
+////            self.state = self.statePickerView.rootView.selectedState
+////            print("self.state = \(self.state)")
+////        }
+//    }
+    
     
     // MARK: CLLocationManagerDelegate
     
@@ -371,6 +402,8 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
                     break
                 case .denied:
                     print("denied")
+                    presentPickerView()
+
                     // The user denied the use of location services for the app or they are disabled globally in Settings.
                     // Direct them to re-enable this.
                     break
