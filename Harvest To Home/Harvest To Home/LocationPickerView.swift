@@ -9,6 +9,7 @@
 import Foundation
 import SwiftUI
 
+// Close Action structure adapted from:  https://stackoverflow.com/questions/62415578/dismiss-button-in-swiftui-modal-called-from-uikit
 class ViewModel {
     var closeAction: (String) -> Void = {_ in }
 }

@@ -322,6 +322,8 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
         return currentMonth
     }
     
+    
+
     func presentPickerView() {
         let bridge = ViewModel()
         
@@ -329,6 +331,8 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
         statePickerView.rootView.vm.closeAction = { state in
             print("\(statePickerView.rootView.selectedState)")
             print("\(state)")
+            let defaults = UserDefaults.standard
+            defaults.set(state, forKey:"currentState")
             self.state = state
         }
         self.present(statePickerView, animated: true, completion: nil)
@@ -402,8 +406,12 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
                     break
                 case .denied:
                     print("denied")
-                    presentPickerView()
-
+                    let defaults = UserDefaults.standard
+                    if let state = defaults.string(forKey: "currentState") {
+                        self.state = state
+                    } else {
+                        presentPickerView()
+                    }
                     // The user denied the use of location services for the app or they are disabled globally in Settings.
                     // Direct them to re-enable this.
                     break
