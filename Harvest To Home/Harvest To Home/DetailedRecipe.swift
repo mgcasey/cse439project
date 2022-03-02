@@ -84,17 +84,11 @@ class DetailedRecipe: UIViewController {
                 
         var currentHeight: CGFloat = 0
         currentHeight = createSummary(currentObjectHeight: currentHeight, scrollView: scrollView)
-        print("HEIGHT: \(currentHeight)")
         currentHeight = createServingsAndTime(currentObjectHeight: currentHeight, scrollView: scrollView)
-        print("HEIGHT: \(currentHeight)")
         currentHeight = createLabel(labelText: "Ingredients:", currentObjectHeight: currentHeight, scrollView: scrollView)
-        print("HEIGHT: \(currentHeight)")
         currentHeight = createIngredientsList(currentObjectHeight: currentHeight, scrollView: scrollView)
-        print("HEIGHT: \(currentHeight)")
         currentHeight = createLabel(labelText: "Cooking Instructions:", currentObjectHeight: currentHeight, scrollView: scrollView)
-        print("HEIGHT: \(currentHeight)")
         currentHeight = createInstructionsSteps(currentObjectHeight: currentHeight, scrollView: scrollView)
-        print("HEIGHT: \(currentHeight)")
         
         scrollView.contentSize = CGSize(width: view.frame.width, height: currentObjectHeight + currentHeight)
         scrollView.isScrollEnabled = true
@@ -108,7 +102,6 @@ class DetailedRecipe: UIViewController {
             let textView = UITextView(frame: textFrame)
             textView.text = summary
             textView.font?.withSize(14)
-            textView.isScrollEnabled = true
             textView.isUserInteractionEnabled = false
             textView.isEditable = false
             textView.textContainer.lineBreakMode = .byWordWrapping
@@ -121,9 +114,14 @@ class DetailedRecipe: UIViewController {
     
     func createServingsAndTime(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
         let stack = UIStackView()
+        stack.axis = .horizontal
+        stack.alignment = .center
+        stack.distribution = .fillEqually
+        stack.translatesAutoresizingMaskIntoConstraints = true
+        
         var returnHeight: CGFloat = currentObjectHeight
         if let minutes = recipeDetailsData?.readyInMinutes {
-            let textFrame = CGRect(x: 10, y: currentObjectHeight, width: scrollView.frame.width - 20, height: 30)
+            let textFrame = CGRect(x: 10, y: currentObjectHeight, width: (scrollView.frame.width - 20)/2, height: 30)
             let textView = UITextView(frame: textFrame)
             textView.text = "\(minutes) minutes"
             textView.font?.withSize(14)
@@ -132,12 +130,12 @@ class DetailedRecipe: UIViewController {
             textView.isEditable = false
             textView.textContainer.lineBreakMode = .byWordWrapping
             textView.sizeToFit()
-            stack.addSubview(textView)
+            stack.addArrangedSubview(textView)
 //            stack.addSubview(textView)
             returnHeight += textView.frame.height
         }
         if let servings = recipeDetailsData?.servings {
-            let textFrame = CGRect(x: 10, y: currentObjectHeight, width: scrollView.frame.width - 20, height: 30)
+            let textFrame = CGRect(x: 10, y: currentObjectHeight, width: (scrollView.frame.width - 20)/2, height: 30)
             let textView = UITextView(frame: textFrame)
             textView.text = "\(servings) servings"
             textView.font?.withSize(14)
@@ -146,12 +144,12 @@ class DetailedRecipe: UIViewController {
             textView.isEditable = false
             textView.textContainer.lineBreakMode = .byWordWrapping
             textView.sizeToFit()
-            stack.addSubview(textView)
+            stack.addArrangedSubview(textView)
+//            stack.addSubview(textView)
             returnHeight += textView.frame.height
         }
         
-        stack.axis = .horizontal
-        stack.alignment = .center
+        
 //        stack. = scrollView.leadingAnchor
 //        stack.trailingAnchor = scrollView.trailingAnchor
         scrollView.addSubview(stack)
@@ -196,9 +194,7 @@ class DetailedRecipe: UIViewController {
                     textView.isEditable = false
 
                     scrollView.addSubview(textView)
-                    print(textView.frame.height)
                     stepHeight += textView.frame.height
-                    print(stepHeight)
                 }
             
             return stepHeight
