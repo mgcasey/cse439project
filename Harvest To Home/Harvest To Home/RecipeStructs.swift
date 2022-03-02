@@ -72,6 +72,7 @@ struct RecipeDetails: Decodable {
     let whole30: Bool?
     let weightWatcherSmartPoints: Int?
     let dishTypes: [String?]
+    let extendedIngredients: [Ingredient]?
 }
 
 struct Ingredient: Decodable {
@@ -86,6 +87,17 @@ struct Ingredient: Decodable {
     let unit: String?
     let unitLong: String?
     let unitShort: String?
+    let measures: measurement?
+}
+
+struct measurement: Decodable {
+    let us: measurementDetails 
+}
+
+struct measurementDetails: Decodable {
+    let amount: Float
+    let unitLong: String
+    let unitShort: String
 }
 
 struct AnalyzedInstructions: Decodable {
