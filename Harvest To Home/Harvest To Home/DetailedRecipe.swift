@@ -82,13 +82,12 @@ class DetailedRecipe: UIViewController {
     func setupDetailedRecipeInfo(currentObjectHeight: CGFloat) {
         let scrollFrame = CGRect(x: 10, y: currentObjectHeight + 10, width: view.frame.width - 20, height: view.frame.maxY - 100)
         let scrollView = UIScrollView(frame: scrollFrame)
-        
-        scrollView.backgroundColor = UIColor.blue
-        
-        var currentHeight = createIngredientLabel(currentObjectHeight: currentObjectHeight + 10, scrollView: scrollView)
+                
+        var currentHeight: CGFloat = 0
+        currentHeight = createLabel(labelText: "Ingredients:", currentObjectHeight: currentHeight, scrollView: scrollView)
         currentHeight = createIngredientsList(currentObjectHeight: currentHeight, scrollView: scrollView)
+        currentHeight = createLabel(labelText: "Instructions:", currentObjectHeight: currentHeight, scrollView: scrollView)
         currentHeight = createInstructionsSteps(currentObjectHeight: currentHeight, scrollView: scrollView)
-        
         
         scrollView.contentSize = CGSize(width: view.frame.width, height: currentObjectHeight + currentHeight)
         scrollView.isScrollEnabled = true
@@ -96,10 +95,11 @@ class DetailedRecipe: UIViewController {
         view.addSubview(scrollView)
     }
     
-    func createIngredientLabel(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
-        let labelFrame = CGRect(x: 10, y: 0, width: scrollView.frame.width - 20, height: 30)
+    func createLabel(labelText: String, currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
+        print("current height \(currentObjectHeight)")
+        let labelFrame = CGRect(x: 10, y: currentObjectHeight, width: scrollView.frame.width - 20, height: 30)
         let labelTextView = UITextView(frame: labelFrame)
-        labelTextView.text = "Instructions: "
+        labelTextView.text = labelText
         labelTextView.font = labelTextView.font?.withSize(16)
         labelTextView.isScrollEnabled = true
         labelTextView.isUserInteractionEnabled = true
