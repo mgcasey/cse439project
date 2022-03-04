@@ -289,6 +289,7 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
     
     // MARK: Location and Time Setter Methods
     
+
     func setState() {
         let locationManager = CLLocationManager()
         locationManager.delegate = self
@@ -315,6 +316,7 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
     func getState() -> String {
         return state
     }
+    
     
     /// This function is a simple getter method for the current month.
     /// - Returns: Int representing the current month.
@@ -388,6 +390,10 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
     
     
     // stub from https://sarunw.com/posts/how-to-request-user-location/
+    /// <#Description#>
+    /// - Parameters:
+    ///   - manager: <#manager description#>
+    ///   - status: <#status description#>
     func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
         switch status {
                 case .notDetermined:
