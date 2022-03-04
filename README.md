@@ -128,12 +128,12 @@ Utah:
 
 Vermont:
 
-Virginia:
+Virginia:https://farmflavor.com/virginia/virginia-farm-to-table/whats-season-virginia-produce-calendar/
 
-Washington:
+Washington:https://farmflavor.com/washington/washington-farm-to-table/whats-season-washington-produce-calendar/
 
-West Virginia:
+West Virginia:https://farmflavor.com/west-virginia/west-virginia-farm-to-table/whats-season-west-virginia-produce-calendar/
 
-Wisconsin:
+Wisconsin: https://farmflavor.com/wisconsin/wisconsin-farm-to-table/whats-season-wisconsin-produce-calendar/
 
 Wyoming: https://farmflavor.com/wyoming/wyoming-farm-to-table/whats-season-wyoming-produce-calendar/
