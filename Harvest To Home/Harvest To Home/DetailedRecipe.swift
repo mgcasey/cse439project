@@ -217,19 +217,18 @@ class DetailedRecipe: UIViewController {
                     let checkboxFrame = CGRect(x: 10, y: stepHeight + 10, width: 40, height: 20)
                     let checkBox = CheckBox(frame: checkboxFrame)
                     checkBox.addTarget(checkBox, action:#selector(CheckBox.buttonClicked(sender:)), for: UIControl.Event.touchUpInside)
-//                    checkBox.addTarget(self, action: #selector(CheckBox.buttonClicked(sender: checkBox)), forControlEvents: UIControl.Event.touchUpInside)
 
                     let ingredientStepFrame = CGRect(x: 50, y: stepHeight + 10, width: scrollView.frame.width - 60, height: 20)
                     
                     let textView = UITextView(frame: ingredientStepFrame)
                     if let amount = ingredient.amount {
                         if(amount == floor(amount)){
-                            textView.text = "- \(Int(amount)) \(ingredient.measures?.us.unitShort ?? emptyString) \(ingredient.name ?? emptyString)"
+                            textView.text = "\(Int(amount)) \(ingredient.measures?.us.unitShort ?? emptyString) \(ingredient.name ?? emptyString)"
                         } else {
-                            textView.text = "- \(amount) \(ingredient.measures?.us.unitShort ?? emptyString) \(ingredient.name ?? emptyString)"
+                            textView.text = "\(amount) \(ingredient.measures?.us.unitShort ?? emptyString) \(ingredient.name ?? emptyString)"
                         }
                     } else {
-                        textView.text = "- \(ingredient.name ?? emptyString)"
+                        textView.text = "\(ingredient.name ?? emptyString)"
                     }
                     
                     textView.font?.withSize(14)
