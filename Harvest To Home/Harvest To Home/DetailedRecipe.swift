@@ -34,7 +34,7 @@ class DetailedRecipe: UIViewController {
         DispatchQueue.global(qos: .userInitiated).async {
             self.fetchDetailedRecipeInfo()
             DispatchQueue.main.async {
-                let currentHeight = self.setupTitleAndImage()
+                let currentHeight = self.setupImage()
                 self.setupDetailedRecipeInfo(currentObjectHeight: currentHeight)
             }
         }
@@ -43,24 +43,17 @@ class DetailedRecipe: UIViewController {
     
     /// Sets up the title and image at the top of page
     /// - Returns: The height that the title and image take up so the area to place the next component can be determined
-    func setupTitleAndImage() -> CGFloat {
-        //add title
-        let theTextFrame = CGRect(x: 0, y: 100, width: view.frame.width, height: 30)
-        let textView = UILabel(frame: theTextFrame)
-        textView.text = name
-        textView.textAlignment = .center
-        textView.font = textView.font.withSize(20)
-        view.addSubview(textView)
-        
+    func setupImage() -> CGFloat {
         //add recipe image
-        let theImageFrame = CGRect(x: view.frame.midX - (view.frame.maxX - 40)/2, y: 100 + theTextFrame.height, width: view.frame.maxX - 40, height: view.frame.maxY/4)
+        let theImageFrame = CGRect(x: view.frame.midX - (view.frame.maxX)/2, y: view.frame.minY, width: view.frame.maxX, height: view.frame.maxY/2)
 
         let imageView = UIImageView(frame: theImageFrame)
         imageView.contentMode = .scaleAspectFit
         imageView.image = image
         
         view.addSubview(imageView)
-        return 20 + theTextFrame.height + theImageFrame.height
+        self.view.sendSubviewToBack(imageView)
+        return 20 + theImageFrame.height
     }
     
     
@@ -87,10 +80,15 @@ class DetailedRecipe: UIViewController {
     /// Method calls helper methods to set up all other components on the detailed view page
     /// - Parameter currentObjectHeight: The height that the title and image take up so the area to place the next component can be determined
     func setupDetailedRecipeInfo(currentObjectHeight: CGFloat) {
-        let scrollFrame = CGRect(x: 10, y: currentObjectHeight + 10, width: view.frame.width - 20, height: view.frame.maxY - 100)
+        let scrollFrame = CGRect(x: 0, y: currentObjectHeight - 150, width: view.frame.width, height: view.frame.maxY - 100)
         let scrollView = UIScrollView(frame: scrollFrame)
-                
+        scrollView.layer.cornerRadius = 30
+        scrollView.backgroundColor = .systemBackground
+//        scrollView.setContentOffset(CGPoint(x: view.frame.midX, y: currentObjectHeight - 100), animated: true)
+
+        
         var currentHeight: CGFloat = 0
+        currentHeight = setupTitle(currentObjectHeight: currentHeight, scrollView: scrollView)
         currentHeight = createSummary(currentObjectHeight: currentHeight, scrollView: scrollView)
         currentHeight = createServingsAndTime(currentObjectHeight: currentHeight, scrollView: scrollView)
         currentHeight = createLabel(labelText: "Ingredients:", currentObjectHeight: currentHeight, scrollView: scrollView)
@@ -102,6 +100,18 @@ class DetailedRecipe: UIViewController {
         scrollView.isScrollEnabled = true
 
         view.addSubview(scrollView)
+        self.view.bringSubviewToFront(scrollView)
+
+    }
+    
+    func setupTitle(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
+        let theTextFrame = CGRect(x: 0, y: currentObjectHeight, width: view.frame.width, height: 30)
+        let textView = UILabel(frame: theTextFrame)
+        textView.text = name
+        textView.textAlignment = .center
+        textView.font = textView.font.withSize(20)
+        scrollView.addSubview(textView)
+        return currentObjectHeight + textView.frame.height
     }
     
     
