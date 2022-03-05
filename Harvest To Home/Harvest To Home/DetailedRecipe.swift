@@ -114,8 +114,8 @@ class DetailedRecipe: UIViewController {
         if let summary = recipeDetailsData?.summary {
             let textFrame = CGRect(x: 10, y: currentObjectHeight, width: scrollView.frame.width - 20, height: 30)
             let textView = UITextView(frame: textFrame)
-            textView.text = summary
-            textView.font?.withSize(14)
+            textView.text = filterSummaryText(summaryText: summary)
+            textView.font?.withSize(16)
             textView.isUserInteractionEnabled = false
             textView.isEditable = false
             textView.textContainer.lineBreakMode = .byWordWrapping
@@ -124,6 +124,12 @@ class DetailedRecipe: UIViewController {
             return currentObjectHeight + textView.frame.height
         }
         return currentObjectHeight
+    }
+    
+    func filterSummaryText(summaryText: String) -> String {
+        var summary = summaryText.replacingOccurrences(of: "<b>", with: "")
+        summary = summary.replacingOccurrences(of: "</b>", with: "")
+        return summary
     }
     
     
@@ -289,25 +295,6 @@ class DetailedRecipe: UIViewController {
         }
         return currentObjectHeight
     }
-//    struct ContentView: View {
-//        @Binding var recipeDetailsData: RecipeDetails
-//        init(recipeDetailsData: Binding<RecipeDetails>) {
-//            self.recipeDetailsData = recipeDetailsData
-//        }
-//        var body: some View {
-//            Text("Instruction:")
-//            VStack{
-//                if let analyzedInstructions = $recipeDetailsData.analyzedInstructions {
-//                     if let steps = analyzedInstructions[0].steps {
-//                        ForEach(steps) { step in
-//                            Text(step.step)
-//                                .font(.system(size: 14, weight: .light, design: .serif))
-//                        }
-//                    }
-//                }
-//            }
-//        }
-//    }
 }
 
 
