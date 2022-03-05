@@ -214,7 +214,12 @@ class DetailedRecipe: UIViewController {
             var stepHeight = currentObjectHeight + 10
             let emptyString = ""
                 for ingredient in extendedIngredients {
-                    let ingredientStepFrame = CGRect(x: 10, y: stepHeight + 10, width: scrollView.frame.width - 20, height: 20)
+                    let checkboxFrame = CGRect(x: 10, y: stepHeight + 10, width: 40, height: 20)
+                    let checkBox = CheckBox(frame: checkboxFrame)
+                    checkBox.addTarget(checkBox, action:#selector(CheckBox.buttonClicked(sender:)), for: UIControl.Event.touchUpInside)
+//                    checkBox.addTarget(self, action: #selector(CheckBox.buttonClicked(sender: checkBox)), forControlEvents: UIControl.Event.touchUpInside)
+
+                    let ingredientStepFrame = CGRect(x: 50, y: stepHeight + 10, width: scrollView.frame.width - 60, height: 20)
                     
                     let textView = UITextView(frame: ingredientStepFrame)
                     if let amount = ingredient.amount {
@@ -232,7 +237,8 @@ class DetailedRecipe: UIViewController {
                     textView.sizeToFit()
                     textView.isScrollEnabled = false
                     textView.isEditable = false
-
+                    
+                    scrollView.addSubview(checkBox)
                     scrollView.addSubview(textView)
                     stepHeight += textView.frame.height
                 }
