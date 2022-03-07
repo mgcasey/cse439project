@@ -50,7 +50,6 @@ struct LocationPickerView: View {
         }
         .font(.title)
         .padding()
-        .background(Color.black)
             
     }
 }

@@ -6,6 +6,7 @@
 //
 
 import XCTest
+import Firebase
 
 @testable import Harvest_To_Home
 
@@ -35,7 +36,7 @@ class Harvest_To_HomeTests: XCTestCase {
         
         let expectation = self.expectation(description: "Getting foods in season from Firebase")
         
-        let foodsInSeason = ["asparagus", "spnach", "green onions", "green peas", "lettuce", "beets", "brocooli", "brussels sprouts", "cabbage", "cauliflower", "cherries", "cucumbers", "dry onions", "gooseberries", "greens", "kohlrabi", "leeks", "radishes", "rhubarb", "strawberries", "summer squash", "tomatoes", "turnips"]
+        let foodsInSeason = ["Asparagus", "Spinach", "Green Onions", "Green Peas", "Lettuce", "Beets", "Broccoli", "Brussels Sprouts", "Cabbage", "Cauliflower", "Cherries", "Cucumbers", "Dry Onions", "Gooseberries", "Greens", "Kohlrabi", "Leeks", "Radishes", "Rhubarb", "Strawberries", "Summer Squash", "Tomatoes", "Turnips"]
         
         let vc = ViewController()
         
@@ -55,7 +56,53 @@ class Harvest_To_HomeTests: XCTestCase {
     
     func testGetUserTime() throws {
         let vc = ViewController()
-        XCTAssertEqual(2, vc.getCurrentMonth())
+        
+        let date = Date() // gets current date
+        let calendar = Calendar.current
+        let currentMonth = calendar.component(.month, from: date)
+        
+        vc.setCurrentMonth()
+        
+        XCTAssertEqual(currentMonth, vc.getCurrentMonth())
+    }
+    
+    func testLongStateNameBadInput() throws {
+        let oneLetter = "A"
+        XCTAssertEqual(oneLetter, oneLetter.longStateName())
+        
+        let longerThanTwoLetters = "ABC"
+        XCTAssertEqual(longerThanTwoLetters, longerThanTwoLetters.longStateName())
+
+        let notValidStateCode = "AB"
+        XCTAssertEqual(notValidStateCode, notValidStateCode.longStateName())
+
+    }
+    
+    func testLongStateNameGoodInput() throws {
+        let lowercase = "ca"
+        XCTAssertEqual("California", lowercase.longStateName())
+        
+        let mixCase = "Wa"
+        XCTAssertEqual("Washington", mixCase.longStateName())
+        
+        let locationInput = "MO"
+        XCTAssertEqual("Missouri", locationInput.longStateName())
+
+    }
+    
+    func testFirebaseConnection() throws {
+        let db = Firestore.firestore()
+        db.collection("States").document("Missouri").collection("May").getDocuments() { (querySnapshot, err) in
+            if let err = err {
+                XCTFail("Error getting documents from Firebase: \(err.localizedDescription)")
+            } else {
+                for document in querySnapshot!.documents {
+                    XCTAssertNotNil(document.documentID)
+                    XCTAssertNotNil(document.data())
+                }
+            }
+            
+        }
     }
 
 }

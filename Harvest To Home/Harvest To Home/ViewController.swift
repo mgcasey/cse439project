@@ -68,9 +68,6 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
 
     }
     
-    fileprivate func setUpConstraints() {
-    }
-    
     
     
 // MARK: Firebase Methods
@@ -90,13 +87,22 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
                 print("Error getting documents: \(err)")
             } else {
                 for document in querySnapshot!.documents {
-                    if let data = try?  JSONSerialization.data(withJSONObject: document.data(), options: []) {
-                        if let food = try? JSONDecoder().decode(FBSeasonalFood.self, from: data) {
-                            if food.end > currentMonth {
-                                foodsInSeason.append(food.name)
-                            }
-                        }
+                    
+                    guard let data = try?  JSONSerialization.data(withJSONObject: document.data(), options: []) else { return }
+                    
+                    guard let food = try? JSONDecoder().decode(FBSeasonalFood.self, from: data) else { return }
+                    
+                    if food.end > currentMonth {
+                        foodsInSeason.append(food.name)
                     }
+                    
+//                    if let data = try?  JSONSerialization.data(withJSONObject: document.data(), options: []) {
+//                        if let food = try? JSONDecoder().decode(FBSeasonalFood.self, from: data) {
+//                            if food.end > currentMonth {
+//                                foodsInSeason.append(food.name)
+//                            }
+//                        }
+//                    }
                 }
 //                self.foodsInSeason = foodsInSeason
                 // Is there any better way to do this?
@@ -105,21 +111,6 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
         }
     }
     
-    
-    /// firebaseCall() is a function to test the connection to Firebase. Mostly used in configuration and debugging.
-    func firebaseCall() {
-        db.collection("States").document("Missouri").collection("May").getDocuments() { (querySnapshot, err) in
-            if let err = err {
-                print("Error getting documents: \(err)")
-            } else {
-                for document in querySnapshot!.documents {
-                    print("\(document.documentID) => \(document.data())")
-                }
-            }
-            
-        }
-        
-    }
     
     
     /// This function writes data to the Firebase database, specifically foods and the beginning and end months to their seasons
@@ -346,6 +337,12 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
     // MARK: CLLocationManagerDelegate
     
     // Location manager function stubs taken from: https://www.advancedswift.com/user-location-in-swift/
+    
+    
+    /// This function is part of the `CLLocationManagerDelegate` and it is used to reverse geocode the location returned from the request. This allows us to set the view controller's state variable as an understandable and printable String instead of a coordinate of latitude and longitude.
+    /// - Parameters:
+    ///   - manager: CLLocationManager
+    ///   - locations: [CLLocation]
     func locationManager(
         _ manager: CLLocationManager,
         didUpdateLocations locations: [CLLocation]
@@ -390,10 +387,10 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
     
     
     // stub from https://sarunw.com/posts/how-to-request-user-location/
-    /// <#Description#>
+    /// This function checks the user's location settings for the app. If the location has not been determined, the user is prompted for their preference with Apple's built-in dialog box. If the location has been denied, a picker view will pop up and have the user input their state, which will be stored in User Defaults. If the location has been granted, the backend automatically requests the user's location and updates the `state` field.
     /// - Parameters:
-    ///   - manager: <#manager description#>
-    ///   - status: <#status description#>
+    ///   - manager: CLLocationManager
+    ///   - status: CLAuthorizationStatus representing the user's settings for location access
     func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
         switch status {
                 case .notDetermined:
@@ -406,9 +403,9 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
                 case .denied:
                     print("denied")
             
-                    // maybe add pop up dialog saying "since you denied location, use this picker"
                     let defaults = UserDefaults.standard
                     if let state = defaults.string(forKey: "currentState") {
+                        print("current state: \(state)")
                         self.state = state
                     } else {
                         presentPickerView()
@@ -418,7 +415,7 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
                     print("authorized")
                     manager.requestLocation()
         @unknown default:
-            // handle other cases?!
+            // handle other cases
             self.state = "Missouri"
         }
     }
