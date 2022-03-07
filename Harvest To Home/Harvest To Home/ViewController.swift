@@ -17,13 +17,10 @@ class ViewController: UIViewController {
     private var db = Firestore.firestore()
     private var recipeAPIKey = "a5c5ba3605644bdda0cdd175fcd4416f"
     private var nutritionAPIKey = "cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy"
-<<<<<<< HEAD
     var state: String = "California"
     var currentMonth: Int = 5
-=======
-    var state: String = "Missouri"
-    var currentMonth: Int = 2
->>>>>>> 7d8071a683a267765a1d556db4226a6f1b2289ac
+//    var state: String = "Missouri"
+//    var currentMonth: Int = 2
     var foodsInSeason: [String] = []
 
     override func viewDidLoad() {
