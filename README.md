@@ -66,7 +66,7 @@ Illinois:
 
 Indiana:
 
-Iowa:
+Iowa: https://farmflavor.com/iowa/iowa-farm-to-table/whats-growing-iowa-produce-calendar/
 
 Kansas:
 
