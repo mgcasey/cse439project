@@ -9,6 +9,9 @@
 /* Begin PBXBuildFile section */
 		2439EBAE27B9D4B200C4DB4E /* RecipeListVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2439EBAD27B9D4B200C4DB4E /* RecipeListVC.swift */; };
 		2439EBB027B9D9BE00C4DB4E /* RecipeCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2439EBAF27B9D9BE00C4DB4E /* RecipeCell.swift */; };
+		4738B2E427D6500200E1963A /* DetailedFood.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4738B2E327D6500200E1963A /* DetailedFood.swift */; };
+		47A5FD1A27C6C95E008F1FB4 /* FoodListVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47A5FD1927C6C95D008F1FB4 /* FoodListVC.swift */; };
+		47A5FD2027C6CCAE008F1FB4 /* FoodCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47A5FD1F27C6CCAE008F1FB4 /* FoodCell.swift */; };
 		7FDC669F27C4852E00307C04 /* FirebaseStructs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FDC669E27C4852E00307C04 /* FirebaseStructs.swift */; };
 		94D3D9AC27AB2E8C005BA0FC /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D3D9AB27AB2E8C005BA0FC /* AppDelegate.swift */; };
 		94D3D9AE27AB2E8C005BA0FC /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D3D9AD27AB2E8C005BA0FC /* SceneDelegate.swift */; };
@@ -46,6 +49,9 @@
 /* Begin PBXFileReference section */
 		2439EBAD27B9D4B200C4DB4E /* RecipeListVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeListVC.swift; sourceTree = "<group>"; };
 		2439EBAF27B9D9BE00C4DB4E /* RecipeCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeCell.swift; sourceTree = "<group>"; };
+		4738B2E327D6500200E1963A /* DetailedFood.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailedFood.swift; sourceTree = "<group>"; };
+		47A5FD1927C6C95D008F1FB4 /* FoodListVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodListVC.swift; sourceTree = "<group>"; };
+		47A5FD1F27C6CCAE008F1FB4 /* FoodCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodCell.swift; sourceTree = "<group>"; };
 		7FDC669E27C4852E00307C04 /* FirebaseStructs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseStructs.swift; sourceTree = "<group>"; };
 		94D3D9A827AB2E8C005BA0FC /* Harvest To Home.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Harvest To Home.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		94D3D9AB27AB2E8C005BA0FC /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -94,6 +100,27 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		47A5FD2327C71675008F1FB4 /* Food Files */ = {
+			isa = PBXGroup;
+			children = (
+				47A5FD1927C6C95D008F1FB4 /* FoodListVC.swift */,
+				4738B2E327D6500200E1963A /* DetailedFood.swift */,
+				94D3D9DB27ACE02F005BA0FC /* NutritionStructs.swift */,
+				47A5FD1F27C6CCAE008F1FB4 /* FoodCell.swift */,
+			);
+			name = "Food Files";
+			sourceTree = "<group>";
+		};
+		47A5FD2427C716C2008F1FB4 /* Recipe Files */ = {
+			isa = PBXGroup;
+			children = (
+				2439EBAD27B9D4B200C4DB4E /* RecipeListVC.swift */,
+				94D3D9DD27ACE05E005BA0FC /* RecipeStructs.swift */,
+				2439EBAF27B9D9BE00C4DB4E /* RecipeCell.swift */,
+			);
+			name = "Recipe Files";
+			sourceTree = "<group>";
+		};
 		94D3D99F27AB2E8C005BA0FC = {
 			isa = PBXGroup;
 			children = (
@@ -121,15 +148,13 @@
 				94D3D9AB27AB2E8C005BA0FC /* AppDelegate.swift */,
 				94D3D9AD27AB2E8C005BA0FC /* SceneDelegate.swift */,
 				94D3D9AF27AB2E8C005BA0FC /* ViewController.swift */,
-				7FDC669E27C4852E00307C04 /* FirebaseStructs.swift */,
 				94D3D9B127AB2E8C005BA0FC /* Main.storyboard */,
+				7FDC669E27C4852E00307C04 /* FirebaseStructs.swift */,
+				47A5FD2427C716C2008F1FB4 /* Recipe Files */,
+				47A5FD2327C71675008F1FB4 /* Food Files */,
 				94D3D9B427AB2E8D005BA0FC /* Assets.xcassets */,
 				94D3D9B627AB2E8D005BA0FC /* LaunchScreen.storyboard */,
-				94D3D9DD27ACE05E005BA0FC /* RecipeStructs.swift */,
-				2439EBAD27B9D4B200C4DB4E /* RecipeListVC.swift */,
-				2439EBAF27B9D9BE00C4DB4E /* RecipeCell.swift */,
 				94D3D9B927AB2E8D005BA0FC /* Info.plist */,
-				94D3D9DB27ACE02F005BA0FC /* NutritionStructs.swift */,
 			);
 			path = "Harvest To Home";
 			sourceTree = "<group>";
@@ -294,9 +319,12 @@
 				2439EBAE27B9D4B200C4DB4E /* RecipeListVC.swift in Sources */,
 				7FDC669F27C4852E00307C04 /* FirebaseStructs.swift in Sources */,
 				94D3D9DE27ACE05E005BA0FC /* RecipeStructs.swift in Sources */,
+				4738B2E427D6500200E1963A /* DetailedFood.swift in Sources */,
 				94D3D9B027AB2E8C005BA0FC /* ViewController.swift in Sources */,
 				2439EBB027B9D9BE00C4DB4E /* RecipeCell.swift in Sources */,
 				94D3D9DC27ACE02F005BA0FC /* NutritionStructs.swift in Sources */,
+				47A5FD1A27C6C95E008F1FB4 /* FoodListVC.swift in Sources */,
+				47A5FD2027C6CCAE008F1FB4 /* FoodCell.swift in Sources */,
 				94D3D9AC27AB2E8C005BA0FC /* AppDelegate.swift in Sources */,
 				94D3D9AE27AB2E8C005BA0FC /* SceneDelegate.swift in Sources */,
 			);
