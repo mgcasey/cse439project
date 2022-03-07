@@ -4,6 +4,10 @@
 * Ashley Lin    464169
 * Katie Steinmeyer 464398
 
+Project Firebase: https://console.firebase.google.com/project/harvesttohome-7544f/overview
+
+Project Figma: https://www.figma.com/file/rIEWWvD5eQfpgwedpYKGsW/Harvest-to-Home?node-id=0%3A1
+
 
 Git commands:
 
@@ -23,61 +27,113 @@ git pull origin main -> pull from main branch onto local branch
 
 Sources:
 
-Firebase setup:
-https://console.firebase.google.com/project/harvesttohome-7544f/overview
+Firebase setup: https://firebase.google.com/docs/ios/setup
 
 Used Katie Steinmeyer's 438 project 4 for reference, student id 464398
+
+https://stackoverflow.com/questions/38714272/how-to-make-uitextview-height-dynamic-according-to-text-length
+https://developer.apple.com/forums/thread/108049
+
 
 
 States:
 
-Alabama
-Alaska
-Arizona
-Arkansas
-California
-Colorado
-Connecticut
-Delaware
-Florida
-Georgia
-Hawaii
-Idaho
-Illinois
-Indiana
-Iowa
-Kansas
-Kentucky
-Louisiana
-Maine
-Maryland
-Massachusetts
-Michigan
-Minnesota
-Mississippi
-Missouri
-Montana
-Nebraska
-Nevada
-New Hampshire
-New Jersey
-New Mexico
-New York
-North Carolina
-North Dakota
-Ohio
-Oklahoma
-Oregon
-Pennsylvania
-Rhode Island
-South Carolina
-South Dakota
-Tennessee
-Texas
-Utah
-Vermont
-Virginia
-Washington
-West Virginia
-Wisconsin
-Wyoming
+Alabama: https://farmflavor.com/alabama/whats-growing-alabama-produce-calendar/
+
+Alaska: https://farmflavor.com/alaska/whats-growing-alaska/
+
+Arizona: https://farmflavor.com/arizona/arizona-produce-calendar/
+
+Arkansas: https://farmflavor.com/arkansas/arkansas-farm-to-table/whats-season-arkansas-produce-calendar/
+
+California: https://farmflavor.com/california/whats-growing-california-produce-calendar/
+
+Colorado: 
+
+Connecticut: 
+
+Delaware:
+
+Florida:
+
+Georgia:
+
+Hawaii:
+
+Idaho:
+
+Illinois:
+
+Indiana:
+
+Iowa: https://farmflavor.com/iowa/iowa-farm-to-table/whats-growing-iowa-produce-calendar/
+
+Kansas: https://farmflavor.com/kansas/kansas-farm-to-table/whats-growing-kansas-produce-calendar/
+
+Kentucky: https://farmflavor.com/kentucky/kentucky-farm-to-table/whats-season-kentucky-produce-calendar/
+
+Louisiana:
+
+Maine:
+
+Maryland:
+
+Massachusetts:
+
+Michigan:
+
+Minnesota:
+
+Mississippi:
+
+Missouri: http://agebb.missouri.edu/fmktdir/harvest.htm
+
+Montana:
+
+Nebraska:
+
+Nevada:
+
+New Hampshire:
+
+New Jersey:
+
+New Mexico:
+
+New York:
+
+North Carolina:
+
+North Dakota:
+
+Ohio:
+
+Oklahoma:
+
+Oregon:
+
+Pennsylvania:
+
+Rhode Island:
+
+South Carolina:
+
+South Dakota:
+
+Tennessee:
+
+Texas:
+
+Utah:
+
+Vermont:
+
+Virginia:https://farmflavor.com/virginia/virginia-farm-to-table/whats-season-virginia-produce-calendar/
+
+Washington:https://farmflavor.com/washington/washington-farm-to-table/whats-season-washington-produce-calendar/
+
+West Virginia:https://farmflavor.com/west-virginia/west-virginia-farm-to-table/whats-season-west-virginia-produce-calendar/
+
+Wisconsin: https://farmflavor.com/wisconsin/wisconsin-farm-to-table/whats-season-wisconsin-produce-calendar/
+
+Wyoming: https://farmflavor.com/wyoming/wyoming-farm-to-table/whats-season-wyoming-produce-calendar/
