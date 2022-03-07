@@ -22,6 +22,7 @@ class DetailedRecipe: UIViewController {
     var recipeId: Int = 0
     let apiKey = "a5c5ba3605644bdda0cdd175fcd4416f"
     var recipeDetailsData: RecipeDetails?
+    let stack = UIStackView()
     
     @IBOutlet weak var recipeTitle: UILabel!
     @IBOutlet weak var recipeImage: UIImageView!
@@ -86,7 +87,7 @@ class DetailedRecipe: UIViewController {
         scrollView.backgroundColor = .systemBackground
 //        scrollView.setContentOffset(CGPoint(x: view.frame.midX, y: currentObjectHeight - 100), animated: true)
 
-        
+
         var currentHeight: CGFloat = 0
         currentHeight = setupTitle(currentObjectHeight: currentHeight, scrollView: scrollView)
         currentHeight = createSummary(currentObjectHeight: currentHeight, scrollView: scrollView)
@@ -98,8 +99,10 @@ class DetailedRecipe: UIViewController {
         
         scrollView.contentSize = CGSize(width: view.frame.width, height: currentObjectHeight + currentHeight)
         scrollView.isScrollEnabled = true
-
         view.addSubview(scrollView)
+//        view.addConstraint(stack.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor))
+//        view.addConstraint(stack.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor))
+//        view.addConstraint(stack.widthAnchor.constraint(equalTo: scrollView.widthAnchor))
         self.view.bringSubviewToFront(scrollView)
 
     }
@@ -149,13 +152,12 @@ class DetailedRecipe: UIViewController {
     ///   - scrollView: the scrollable container to put the stack in
     /// - Returns: The new height that the current components take up so the place to put the next component can be determined
     func createServingsAndTime(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
-        let stack = UIStackView()
+        
         stack.axis = .horizontal
         stack.alignment = .center
         stack.distribution = .fillEqually
         stack.translatesAutoresizingMaskIntoConstraints = true
-//        stack.addConstraint(stack.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor))
-//        stack.addConstraint(stack.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor))
+        
 
         stack.backgroundColor = UIColor.blue
         
@@ -165,7 +167,6 @@ class DetailedRecipe: UIViewController {
             let textView = UITextView(frame: textFrame)
             textView.text = "\(minutes) minutes"
             textView.font?.withSize(14)
-            textView.isScrollEnabled = true
             textView.isUserInteractionEnabled = false
             textView.isEditable = false
             textView.textContainer.lineBreakMode = .byWordWrapping
@@ -180,7 +181,6 @@ class DetailedRecipe: UIViewController {
             let textView = UITextView(frame: textFrame)
             textView.text = "\(servings) servings"
             textView.font?.withSize(14)
-            textView.isScrollEnabled = true
             textView.isUserInteractionEnabled = false
             textView.isEditable = false
             textView.textContainer.lineBreakMode = .byWordWrapping
@@ -196,6 +196,7 @@ class DetailedRecipe: UIViewController {
 //        stack. = scrollView.leadingAnchor
 //        stack.trailingAnchor = scrollView.trailingAnchor
         scrollView.addSubview(stack)
+        
         return returnHeight
     }
     
