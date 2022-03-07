@@ -34,6 +34,8 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
     
     }
     
+    
+    /// Fetches the general recipe data for all recipes that match some of the seasonal ingredients passed in
     func fetchRecipesData() {
         let julySeasonal = "apples,+beans,+blackberries,+cantaloupes,+cucumbers,+eggplant,+herbs,+nectarines,+peaches,+peppers,+potatoes,+raspberries,+squash,+tomatoes"
         let numberOfFoods = "14"
@@ -60,6 +62,12 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         return self.recipesData?.count ?? 0
     }
     
+    
+    /// When generating a table cell program hits this method and sets the image and title of cell
+    /// - Parameters:
+    ///   - tableView: tableview
+    ///   - indexPath: indexpath
+    /// - Returns: generated table cell
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let recipe = recipeTableView.dequeueReusableCell(withIdentifier: "Recipe", for: indexPath) as! RecipeCell
         if let recipesData = self.recipesData {
@@ -70,6 +78,11 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         return recipe
     }
     
+    
+    /// When a row is clicked then generate the recipe details page
+    /// - Parameters:
+    ///   - tableView: tableview
+    ///   - indexPath: index path
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         
         if let recipesData = self.recipesData {
@@ -81,6 +94,9 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         }
     }
     
+    
+    
+    /// Caches images so they don't need to be queried each time. If there is no image available it should load a plain black image
     func cacheRecipeImages() {
         if let recipesData = recipesData {
             recipeImageCache.removeAll()
