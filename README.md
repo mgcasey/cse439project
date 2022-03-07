@@ -70,7 +70,7 @@ Iowa: https://farmflavor.com/iowa/iowa-farm-to-table/whats-growing-iowa-produce-
 
 Kansas: https://farmflavor.com/kansas/kansas-farm-to-table/whats-growing-kansas-produce-calendar/
 
-Kentucky:
+Kentucky: https://farmflavor.com/kentucky/kentucky-farm-to-table/whats-season-kentucky-produce-calendar/
 
 Louisiana:
 
