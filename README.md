@@ -118,15 +118,15 @@ Rhode Island:
 
 South Carolina:
 
-South Dakota:
+South Dakota: https://farmflavor.com/south-dakota/south-dakota-farm-to-table/whats-season-south-dakota-produce-calendar/
 
-Tennessee:
+Tennessee: https://farmflavor.com/tennessee/tennessee-farm-to-table/whats-growing-tennessee-produce-calendar/
 
-Texas:
+Texas: https://farmflavor.com/texas/texas-farm-to-table/texas-produce-calendar/
 
-Utah:
+Utah: https://farmflavor.com/utah/utah-farm-to-table/whats-growing-utah/
 
-Vermont:
+Vermont: https://farmflavor.com/vermont/vermont-farm-to-table/whats-season-vermont-produce-calendar/
 
 Virginia:https://farmflavor.com/virginia/virginia-farm-to-table/whats-season-virginia-produce-calendar/
 
