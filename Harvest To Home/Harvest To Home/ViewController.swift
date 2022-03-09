@@ -189,26 +189,31 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
     func getNutrientData(withFdcID fdcId: Int) -> LabelNutrients {
 //        let fdcId = "2015943"
         let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/food/\(fdcId)?api_key=\(nutritionAPIKey)")
-        var nutrients: LabelNutrients
+        var nutrients: LabelNutrients = LabelNutrients(fat: nil, saturatedFat: nil, transFat: nil, cholesterol: nil, sodium: nil, carbohydrates: nil, fiber: nil, sugars: nil, protein: nil, calcium: nil, iron: nil, potassium: nil, calories: nil)
         
         do {
             let data = try Data(contentsOf: requestUrl!)
             print(data)
             let theData = try JSONDecoder().decode(NutritionAPIFDCIdResults.self, from:data)
             nutrients = theData.labelNutrients
+            return nutrients
         }
-        catch DecodingError.keyNotFound( _ , let context) {
-                   fatalError("Failed to decode file from bundle due to missing key not found – \(context.debugDescription)")
-               } catch DecodingError.typeMismatch(_, let context) {
-                   fatalError("Failed to decode file from bundle due to type mismatch – \(context.debugDescription)")
-               } catch DecodingError.valueNotFound(let type, let context) {
-                   fatalError("Failed to decode file from bundle due to missing \(type) value – \(context.debugDescription)")
-               } catch DecodingError.dataCorrupted(_) {
-                   fatalError("Failed to decode file from bundle because it appears to be invalid JSON")
-               } catch {
-                   fatalError("Failed to decode file from bundle: \(error.localizedDescription)")
-               }
+        catch let DecodingError.dataCorrupted(context) {
+                print(context)
+            } catch let DecodingError.keyNotFound(key, context) {
+                print("Key '\(key)' not found:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch let DecodingError.valueNotFound(value, context) {
+                print("Value '\(value)' not found:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch let DecodingError.typeMismatch(type, context)  {
+                print("Type '\(type)' mismatch:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch {
+                print("error: ", error)
+            }
         
+        // catch block from: https://stackoverflow.com/questions/55389926/error-handling-using-jsondecoder-in-swift
         return nutrients
 
     }
@@ -359,7 +364,6 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
                 if let error = error {
                     print("Unable to reverse geocode location.")
                     print("\(error.localizedDescription)")
-                    // probably would want to show another way to get location?
                 } else {
                     if let placemarks = placemarks {
                         let placemark = placemarks.first
@@ -367,10 +371,8 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
                             // set state
                             self.state = state.longStateName()
                             
-                            print("current state: \(self.state)")
-                            
                         } else {
-                            // show other state thing?
+                            couldNotFindLocationError(view:self)
                         }
     
                     }
@@ -385,9 +387,9 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
         didFailWithError error: Error
     ) {
         // Handle failure to get a user’s location
+        couldNotFindLocationError(view: self)
         print("\(error.localizedDescription)")
         
-        // show a dial to select state instead?
     }
     
     
@@ -421,7 +423,7 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
                     manager.requestLocation()
         @unknown default:
             // handle other cases
-            self.state = "Missouri"
+            couldNotFindLocationError(view: self)
         }
     }
 

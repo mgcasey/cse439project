@@ -11,6 +11,9 @@ import Firebase
 @testable import Harvest_To_Home
 
 class Harvest_To_HomeTests: XCTestCase {
+    
+    private let recipeAPIKey = "a5c5ba3605644bdda0cdd175fcd4416f"
+    private let nutritionAPIKey = "cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy"
 
     override func setUpWithError() throws {
         // Put setup code here. This method is called before the invocation of each test method in the class.
@@ -32,6 +35,23 @@ class Harvest_To_HomeTests: XCTestCase {
         }
     }
     
+    // MARK: Firebase Tests
+    
+    func testFirebaseConnection() throws {
+        let db = Firestore.firestore()
+        db.collection("States").document("Missouri").collection("May").getDocuments() { (querySnapshot, err) in
+            if let err = err {
+                XCTFail("Error getting documents from Firebase: \(err.localizedDescription)")
+            } else {
+                for document in querySnapshot!.documents {
+                    XCTAssertNotNil(document.documentID)
+                    XCTAssertNotNil(document.data())
+                }
+            }
+            
+        }
+    }
+    
     func testGetFoodsInSeason() throws {
         
         let expectation = self.expectation(description: "Getting foods in season from Firebase")
@@ -49,6 +69,8 @@ class Harvest_To_HomeTests: XCTestCase {
         waitForExpectations(timeout: 3.0, handler: nil)
     }
     
+    // MARK: Location and Time Tests
+    
     func testGetUserLocation() throws {
         let vc = ViewController()
         XCTAssertEqual("Missouri", vc.getState())
@@ -65,6 +87,8 @@ class Harvest_To_HomeTests: XCTestCase {
         
         XCTAssertEqual(currentMonth, vc.getCurrentMonth())
     }
+    
+    // MARK: Long State Name Tests
     
     func testLongStateNameBadInput() throws {
         let oneLetter = "A"
@@ -90,19 +114,42 @@ class Harvest_To_HomeTests: XCTestCase {
 
     }
     
-    func testFirebaseConnection() throws {
-        let db = Firestore.firestore()
-        db.collection("States").document("Missouri").collection("May").getDocuments() { (querySnapshot, err) in
-            if let err = err {
-                XCTFail("Error getting documents from Firebase: \(err.localizedDescription)")
-            } else {
-                for document in querySnapshot!.documents {
-                    XCTAssertNotNil(document.documentID)
-                    XCTAssertNotNil(document.data())
-                }
-            }
-            
+    
+    func testSuccessGetNutrientDataWithFdcId() throws {
+        let fdcId = 577833
+        let vc = ViewController()
+        
+        XCTAssertNotNil(vc.getNutrientData(withFdcID:fdcId))
+        
+        let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/food/\(fdcId)?api_key=\(nutritionAPIKey)")
+        var nutrients: LabelNutrients
+
+        do {
+            let data = try Data(contentsOf: requestUrl!)
+            print(data)
+            let theData = try JSONDecoder().decode(NutritionAPIFDCIdResults.self, from:data)
+            nutrients = theData.labelNutrients
+            XCTAssertEqual(nutrients, vc.getNutrientData(withFdcID: fdcId))
+        } catch {
+            XCTFail("Could not get nutrient data with fdcId: \(fdcId) and requestUrl: \(String(describing: requestUrl))")
         }
     }
+    
+    func testFailGetNutrientDataWithFdcId() throws {
+        let fdcId = 0
+        let vc = ViewController()
+        let nutrients = LabelNutrients(fat: nil, saturatedFat: nil, transFat: nil, cholesterol: nil, sodium: nil, carbohydrates: nil, fiber: nil, sugars: nil, protein: nil, calcium: nil, iron: nil, potassium: nil, calories: nil)
+        
+        let nutrientData = vc.getNutrientData(withFdcID: fdcId)
+        XCTAssertEqual(nutrients, nutrientData)
+        
+        let notNutrients = LabelNutrients(fat: nil, saturatedFat: nil, transFat: nil, cholesterol: nil, sodium: nil, carbohydrates: nil, fiber: nil, sugars: nil, protein: nil, calcium: nil, iron: nil, potassium: nil, calories: NutrientValue(value: 10))
+        
+        XCTAssertNotEqual(notNutrients, nutrientData)
+
+                
+    }
+    
+
 
 }

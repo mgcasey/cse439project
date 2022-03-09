@@ -93,7 +93,7 @@ struct FoodNutrientDerivation: Decodable {
 //    let notaSignificantSourceOf: String?
 //}
 
-struct LabelNutrients: Decodable {
+struct LabelNutrients: Decodable, Equatable {
     let fat: NutrientValue?
     let saturatedFat: NutrientValue?
     let transFat: NutrientValue?
@@ -107,6 +107,10 @@ struct LabelNutrients: Decodable {
     let iron:NutrientValue?
     let potassium: NutrientValue?
     let calories: NutrientValue?
+    
+    static func ==(lhs: LabelNutrients, rhs: LabelNutrients)-> Bool {
+        return lhs.calories?.value == rhs.calories?.value
+    }
     
 }
 
