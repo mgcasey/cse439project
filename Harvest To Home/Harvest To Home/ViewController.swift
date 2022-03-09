@@ -232,21 +232,29 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
         do {
             let data = try Data(contentsOf: requestUrl!)
             let theData = try JSONDecoder().decode(NutritionAPIFoodSearchResults.self, from:data)
+            if theData.foods.isEmpty {
+                // NEED TO HANDLE ERROR
+                return nutrientList
+            }
+            
             if let nutrientData = theData.foods[0].foodNutrients {
                 nutrientList = nutrientData
             }
         }
-        catch DecodingError.keyNotFound( _ , let context) {
-                   fatalError("Failed to decode file from bundle due to missing key not found – \(context.debugDescription)")
-               } catch DecodingError.typeMismatch(_, let context) {
-                   fatalError("Failed to decode file from bundle due to type mismatch – \(context.debugDescription)")
-               } catch DecodingError.valueNotFound(let type, let context) {
-                   fatalError("Failed to decode file from bundle due to missing \(type) value – \(context.debugDescription)")
-               } catch DecodingError.dataCorrupted(_) {
-                   fatalError("Failed to decode file from bundle because it appears to be invalid JSON")
-               } catch {
-                   fatalError("Failed to decode file from bundle: \(error.localizedDescription)")
-               }
+        catch let DecodingError.dataCorrupted(context) {
+                print(context)
+            } catch let DecodingError.keyNotFound(key, context) {
+                print("Key '\(key)' not found:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch let DecodingError.valueNotFound(value, context) {
+                print("Value '\(value)' not found:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch let DecodingError.typeMismatch(type, context)  {
+                print("Type '\(type)' mismatch:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch {
+                print("error: ", error)
+            }
         
         return nutrientList
     }

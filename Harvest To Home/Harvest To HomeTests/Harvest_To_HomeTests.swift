@@ -115,11 +115,14 @@ class Harvest_To_HomeTests: XCTestCase {
     }
     
     
-    func testSuccessGetNutrientDataWithFdcId() throws {
+    // MARK: Nutrition API Tests
+    func testGetNutrientDataWithFdcIdSuccess() throws {
         let fdcId = 577833
         let vc = ViewController()
         
-        XCTAssertNotNil(vc.getNutrientData(withFdcID:fdcId))
+        
+        let result = vc.getNutrientData(withFdcID: fdcId)
+        XCTAssertNotNil(result)
         
         let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/food/\(fdcId)?api_key=\(nutritionAPIKey)")
         var nutrients: LabelNutrients
@@ -129,13 +132,13 @@ class Harvest_To_HomeTests: XCTestCase {
             print(data)
             let theData = try JSONDecoder().decode(NutritionAPIFDCIdResults.self, from:data)
             nutrients = theData.labelNutrients
-            XCTAssertEqual(nutrients, vc.getNutrientData(withFdcID: fdcId))
+            XCTAssertEqual(nutrients, result)
         } catch {
             XCTFail("Could not get nutrient data with fdcId: \(fdcId) and requestUrl: \(String(describing: requestUrl))")
         }
     }
     
-    func testFailGetNutrientDataWithFdcId() throws {
+    func testGetNutrientDataWithFdcIdFail() throws {
         let fdcId = 0
         let vc = ViewController()
         let nutrients = LabelNutrients(fat: nil, saturatedFat: nil, transFat: nil, cholesterol: nil, sodium: nil, carbohydrates: nil, fiber: nil, sugars: nil, protein: nil, calcium: nil, iron: nil, potassium: nil, calories: nil)
@@ -146,6 +149,51 @@ class Harvest_To_HomeTests: XCTestCase {
         let notNutrients = LabelNutrients(fat: nil, saturatedFat: nil, transFat: nil, cholesterol: nil, sodium: nil, carbohydrates: nil, fiber: nil, sugars: nil, protein: nil, calcium: nil, iron: nil, potassium: nil, calories: NutrientValue(value: 10))
         
         XCTAssertNotEqual(notNutrients, nutrientData)
+
+                
+    }
+    
+    func testGetFoodNutrientDataSuccess() throws {
+        let food = "green apples"
+        let vc = ViewController()
+        
+        let result = vc.getFoodNutrientData(forFood: food)
+        XCTAssertNotNil(result)
+        XCTAssertGreaterThan(result.count,0)
+        
+        let foodNameNoSpaces = food.replacingOccurrences(of: " ", with: "%20")
+        let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/foods/search?api_key=\(nutritionAPIKey)&query=\(foodNameNoSpaces)&pageSize=1")
+        
+        var nutrientList = [SearchNutrient]()
+
+        do {
+            let data = try Data(contentsOf: requestUrl!)
+            let theData = try JSONDecoder().decode(NutritionAPIFoodSearchResults.self, from:data)
+            if let nutrientData = theData.foods[0].foodNutrients {
+                nutrientList = nutrientData
+            }
+            
+            XCTAssertEqual(result, nutrientList)
+            
+        } catch {
+            XCTFail("Could not get nutrient data for food: \(food) and requestUrl: \(String(describing: requestUrl))")
+        }
+        
+     
+    }
+    
+    func testGetFoodNutrientDataFail() throws {
+        let food = "qwerdfghjkl"
+        let vc = ViewController()
+        var nutrients = [SearchNutrient]()
+        
+        let nutrientData = vc.getFoodNutrientData(forFood: food)
+        XCTAssertEqual(nutrients.count, nutrientData.count)
+        
+        nutrients.append(SearchNutrient(nutrientId: 0, nutrientName: "Example", nutrientNumber: nil, unitName: "g", value: 10.0, rank: nil, foodNutrientId: nil))
+        let fakeNutrients = nutrients
+        
+        XCTAssertNotEqual(fakeNutrients, nutrientData)
 
                 
     }

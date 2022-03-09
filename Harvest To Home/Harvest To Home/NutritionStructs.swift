@@ -160,7 +160,7 @@ struct Food: Decodable {
 
 }
 
-struct SearchNutrient: Decodable {
+struct SearchNutrient: Decodable, Equatable {
     let nutrientId: Int
     let nutrientName: String
     let nutrientNumber: String?
@@ -168,6 +168,10 @@ struct SearchNutrient: Decodable {
     let value: Float
     let rank: Int?
     let foodNutrientId: Int?
+    
+    static func ==(lhs: SearchNutrient, rhs: SearchNutrient)-> Bool {
+        return lhs.nutrientId == rhs.nutrientId && lhs.value == rhs.value
+    }
 }
 
 struct FinalFoodInputFood : Decodable {
