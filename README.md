@@ -72,7 +72,7 @@ Kansas: https://farmflavor.com/kansas/kansas-farm-to-table/whats-growing-kansas-
 
 Kentucky: https://farmflavor.com/kentucky/kentucky-farm-to-table/whats-season-kentucky-produce-calendar/
 
-Louisiana:
+Louisiana: https://farmflavor.com/louisiana/louisiana-farm-to-table/whats-growing-louisiana-produce-calendar/
 
 Maine:
 
