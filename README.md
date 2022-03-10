@@ -74,7 +74,7 @@ Kentucky: https://farmflavor.com/kentucky/kentucky-farm-to-table/whats-season-ke
 
 Louisiana: https://farmflavor.com/louisiana/louisiana-farm-to-table/whats-growing-louisiana-produce-calendar/
 
-Maine:
+Maine: https://farmflavor.com/maine/maine-farm-to-table/whats-growing-maine-produce-calendar/
 
 Maryland:
 
