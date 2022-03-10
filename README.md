@@ -82,7 +82,7 @@ Massachusetts: https://farmflavor.com/massachusetts/massachusetts-farm-to-table/
 
 Michigan: https://farmflavor.com/michigan/michigan-farm-to-table/whats-growing-michigan-produce-calendar/
 
-Minnesota:
+Minnesota: https://farmflavor.com/minnesota/minnesota-farm-to-table/whats-growing-minnesota/
 
 Mississippi:
 
