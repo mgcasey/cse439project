@@ -90,7 +90,7 @@ Missouri: http://agebb.missouri.edu/fmktdir/harvest.htm
 
 Montana: https://farmflavor.com/montana/montana-farm-to-table/whats-season-montana-produce-calendar/
 
-Nebraska:
+Nebraska: https://farmflavor.com/nebraska/nebraska-farm-to-table/whats-growing-nebraska-produce-calendar/
 
 Nevada:
 
