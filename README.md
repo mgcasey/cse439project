@@ -78,7 +78,7 @@ Maine: https://farmflavor.com/maine/maine-farm-to-table/whats-growing-maine-prod
 
 Maryland: https://farmflavor.com/maryland/maryland-farm-to-table/whats-growing-maryland-produce-calendar/
 
-Massachusetts:
+Massachusetts: https://farmflavor.com/massachusetts/massachusetts-farm-to-table/whats-growing-massachusetts-produce-calendar/
 
 Michigan:
 
