@@ -76,7 +76,7 @@ Louisiana: https://farmflavor.com/louisiana/louisiana-farm-to-table/whats-growin
 
 Maine: https://farmflavor.com/maine/maine-farm-to-table/whats-growing-maine-produce-calendar/
 
-Maryland:
+Maryland: https://farmflavor.com/maryland/maryland-farm-to-table/whats-growing-maryland-produce-calendar/
 
 Massachusetts:
 
