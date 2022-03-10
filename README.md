@@ -80,7 +80,7 @@ Maryland: https://farmflavor.com/maryland/maryland-farm-to-table/whats-growing-m
 
 Massachusetts: https://farmflavor.com/massachusetts/massachusetts-farm-to-table/whats-growing-massachusetts-produce-calendar/
 
-Michigan:
+Michigan: https://farmflavor.com/michigan/michigan-farm-to-table/whats-growing-michigan-produce-calendar/
 
 Minnesota:
 
