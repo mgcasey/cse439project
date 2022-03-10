@@ -84,7 +84,7 @@ Michigan: https://farmflavor.com/michigan/michigan-farm-to-table/whats-growing-m
 
 Minnesota: https://farmflavor.com/minnesota/minnesota-farm-to-table/whats-growing-minnesota/
 
-Mississippi:
+Mississippi: https://farmflavor.com/mississippi/mississippi-farm-to-table/whats-season-mississippi-produce-calendar/
 
 Missouri: http://agebb.missouri.edu/fmktdir/harvest.htm
 
