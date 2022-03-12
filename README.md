@@ -112,7 +112,7 @@ Oklahoma: https://farmflavor.com/oklahoma/oklahoma-farm-to-table/whats-growing-o
 
 Oregon: https://farmflavor.com/oregon/oregon-farm-to-table/whats-season-oregon-produce-calendar/
 
-Pennsylvania:
+Pennsylvania: https://farmflavor.com/pennsylvania/pennsylvania-farm-to-table/whats-season-pennsylvania-produce-calendar/
 
 Rhode Island:
 
