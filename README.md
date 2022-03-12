@@ -116,7 +116,7 @@ Pennsylvania: https://farmflavor.com/pennsylvania/pennsylvania-farm-to-table/wha
 
 Rhode Island: https://farmflavor.com/rhode-island/rhode-island-farm-to-table/whats-season-rhode-island-produce-calendar/
 
-South Carolina:
+South Carolina: https://farmflavor.com/south-carolina/south-carolina-farm-to-table/whats-growing-in-south-carolina/
 
 South Dakota: https://farmflavor.com/south-dakota/south-dakota-farm-to-table/whats-season-south-dakota-produce-calendar/
 
