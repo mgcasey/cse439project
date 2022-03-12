@@ -110,7 +110,7 @@ Ohio: https://farmflavor.com/wp-content/uploads/2020/05/Ohio-scaled.jpg
 
 Oklahoma: https://farmflavor.com/oklahoma/oklahoma-farm-to-table/whats-growing-oklahoma-produce-calendar/
 
-Oregon:
+Oregon: https://farmflavor.com/oregon/oregon-farm-to-table/whats-season-oregon-produce-calendar/
 
 Pennsylvania:
 
