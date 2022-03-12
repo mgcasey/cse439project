@@ -106,7 +106,7 @@ North Carolina: https://farmflavor.com/north-carolina/whats-growing-north-caroli
 
 North Dakota: https://farmflavor.com/north-dakota/north-dakota-farm-to-table/whats-season-north-dakota-produce-calendar/
 
-Ohio:
+Ohio: https://farmflavor.com/wp-content/uploads/2020/05/Ohio-scaled.jpg
 
 Oklahoma:
 
