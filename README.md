@@ -114,7 +114,7 @@ Oregon: https://farmflavor.com/oregon/oregon-farm-to-table/whats-season-oregon-p
 
 Pennsylvania: https://farmflavor.com/pennsylvania/pennsylvania-farm-to-table/whats-season-pennsylvania-produce-calendar/
 
-Rhode Island:
+Rhode Island: https://farmflavor.com/rhode-island/rhode-island-farm-to-table/whats-season-rhode-island-produce-calendar/
 
 South Carolina:
 
