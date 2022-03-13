@@ -58,7 +58,7 @@ Florida: https://farmflavor.com/florida/whats-season-florida-produce-calendar/
 
 Georgia: https://farmflavor.com/georgia/georgia-farm-to-table/whats-growing-georgia-produce-calendar/
 
-Hawaii:
+Hawaii: https://farmflavor.com/hawaii/hawaii-farm-to-table/see-whats-growing-hawaii-produce-calendar/
 
 Idaho:
 
