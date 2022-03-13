@@ -48,7 +48,7 @@ Arkansas: https://farmflavor.com/arkansas/arkansas-farm-to-table/whats-season-ar
 
 California: https://farmflavor.com/california/whats-growing-california-produce-calendar/
 
-Colorado: 
+Colorado: https://farmflavor.com/colorado/colorado-farm-to-table/whats-growing-colorado-produce-calendar/
 
 Connecticut: 
 
