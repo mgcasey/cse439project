@@ -60,7 +60,7 @@ Georgia: https://farmflavor.com/georgia/georgia-farm-to-table/whats-growing-geor
 
 Hawaii: https://farmflavor.com/hawaii/hawaii-farm-to-table/see-whats-growing-hawaii-produce-calendar/
 
-Idaho:
+Idaho: https://farmflavor.com/idaho/idaho-farm-to-table/discover-whats-season-idaho-produce-calendar/
 
 Illinois:
 
