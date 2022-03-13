@@ -50,7 +50,7 @@ California: https://farmflavor.com/california/whats-growing-california-produce-c
 
 Colorado: https://farmflavor.com/colorado/colorado-farm-to-table/whats-growing-colorado-produce-calendar/
 
-Connecticut: 
+Connecticut: https://farmflavor.com/connecticut/whats-season-connecticut-produce-calendar/
 
 Delaware:
 
