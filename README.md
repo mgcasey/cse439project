@@ -64,7 +64,7 @@ Idaho: https://farmflavor.com/idaho/idaho-farm-to-table/discover-whats-season-id
 
 Illinois: https://farmflavor.com/illinois/illinois-farm-to-table/whats-season-illinois-produce-calendar/
 
-Indiana:
+Indiana: https://farmflavor.com/indiana/indiana-farm-to-table/whats-growing-indiana-produce-calendar/
 
 Iowa: https://farmflavor.com/iowa/iowa-farm-to-table/whats-growing-iowa-produce-calendar/
 
