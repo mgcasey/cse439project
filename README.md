@@ -54,7 +54,7 @@ Connecticut: https://farmflavor.com/connecticut/whats-season-connecticut-produce
 
 Delaware: https://farmflavor.com/delaware/see-whats-season-delaware-produce-calendar/
 
-Florida:
+Florida: https://farmflavor.com/florida/whats-season-florida-produce-calendar/
 
 Georgia:
 
