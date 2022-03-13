@@ -52,7 +52,7 @@ Colorado: https://farmflavor.com/colorado/colorado-farm-to-table/whats-growing-c
 
 Connecticut: https://farmflavor.com/connecticut/whats-season-connecticut-produce-calendar/
 
-Delaware:
+Delaware: https://farmflavor.com/delaware/see-whats-season-delaware-produce-calendar/
 
 Florida:
 
