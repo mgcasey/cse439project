@@ -56,7 +56,7 @@ Delaware: https://farmflavor.com/delaware/see-whats-season-delaware-produce-cale
 
 Florida: https://farmflavor.com/florida/whats-season-florida-produce-calendar/
 
-Georgia:
+Georgia: https://farmflavor.com/georgia/georgia-farm-to-table/whats-growing-georgia-produce-calendar/
 
 Hawaii:
 
