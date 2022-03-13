@@ -62,7 +62,7 @@ Hawaii: https://farmflavor.com/hawaii/hawaii-farm-to-table/see-whats-growing-haw
 
 Idaho: https://farmflavor.com/idaho/idaho-farm-to-table/discover-whats-season-idaho-produce-calendar/
 
-Illinois:
+Illinois: https://farmflavor.com/illinois/illinois-farm-to-table/whats-season-illinois-produce-calendar/
 
 Indiana:
 
