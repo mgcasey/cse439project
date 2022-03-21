@@ -42,6 +42,7 @@ struct RecipeDetails: Decodable {
     let title: String
     let image: String
     let imageType: String
+    let summary: String?
     let servings: Int
     let readyInMinutes: Int
     let license: String
@@ -52,7 +53,7 @@ struct RecipeDetails: Decodable {
     let healthScore: Double
     let spoonacularScore: Double
     let pricePerServing: Double
-//    let analyzedInstructions: [String?]
+    let analyzedInstructions: [AnalyzedInstructions]?
     let cheap: Bool
     let creditsText: String
     let cuisines: [String?]
@@ -72,37 +73,57 @@ struct RecipeDetails: Decodable {
     let whole30: Bool?
     let weightWatcherSmartPoints: Int?
     let dishTypes: [String?]
+    let extendedIngredients: [Ingredient]?
 }
 
-//"title": "Apple Or Peach Strudel",
-//"unusedIngredients": [],
-//"usedIngredientCount": 1,
-//"usedIngredients": [
-//    {
-//        "aisle": "Produce",
-//        "amount": 6.0,
-//        "id": 9003,
-//        "image": "https://spoonacular.com/cdn/ingredients_100x100/apple.jpg",
-//        "meta": [],
-//        "name": "apples",
-//        "original": "6 large baking apples",
-//        "originalName": "baking apples",
-//        "unit": "large",
-//        "unitLong": "larges",
-//        "unitShort": "large"
-//    }
-//]
-
 struct Ingredient: Decodable {
-    let aisle: String
-    let amount: Float
+    let aisle: String?
+    let amount: Float?
     let id: Int
+    let name: String?
     let image: String?
 //    let meta: []
     let original: String?
     let originalName: String?
-    let unit: String
+    let unit: String?
     let unitLong: String?
     let unitShort: String?
+    let measures: measurement?
 }
+
+struct measurement: Decodable {
+    let us: measurementDetails 
+}
+
+struct measurementDetails: Decodable {
+    let amount: Float
+    let unitLong: String
+    let unitShort: String
+}
+
+struct AnalyzedInstructions: Decodable {
+    let name: String
+    let steps: [InstructionStep]?
+}
+
+struct InstructionStep: Decodable {
+    let equipment: [Equipment]?
+    let ingredients: [Ingredient]?
+    let number: Int
+    let step: String
+}
+
+struct Equipment: Decodable {
+    let id: Int
+    let image: String?
+    let name: String
+    let temperature: Temperature?
+}
+
+struct Temperature: Decodable {
+    let number: Double
+    let unit: String
+}
+
+
 
