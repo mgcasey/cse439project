@@ -156,7 +156,7 @@ struct Food: Decodable {
 
 }
 
-struct SearchNutrient: Decodable {
+public struct SearchNutrient: Decodable {
     let nutrientId: Int
     let nutrientName: String
     let nutrientNumber: String?

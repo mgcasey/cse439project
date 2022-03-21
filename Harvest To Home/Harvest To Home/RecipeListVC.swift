@@ -62,6 +62,8 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
                 return
             }
             self.recipesData = tempRecipesData
+            //print("-----------recipes-------------")
+            print("recipe data is here: \(self.recipesData)")
         }
     }
     
@@ -78,6 +80,8 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         
         return recipe
     }
+    
+
     
     func cacheRecipeImages() {
         if let recipesData = recipesData {
