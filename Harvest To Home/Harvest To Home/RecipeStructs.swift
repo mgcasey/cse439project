@@ -37,7 +37,7 @@ struct Recipe: Decodable {
     let usedIngredientCount: Int
 }
 
-struct RecipeDetails: Decodable {
+struct RecipeDetails: Decodable, Equatable {
     let id: Int
     let title: String
     let image: String
@@ -74,6 +74,10 @@ struct RecipeDetails: Decodable {
     let weightWatcherSmartPoints: Int?
     let dishTypes: [String?]
     let extendedIngredients: [Ingredient]?
+    
+    static func ==(lhs: RecipeDetails, rhs: RecipeDetails)-> Bool {
+        return lhs.id == rhs.id && lhs.title == rhs.title && lhs.image == rhs.image
+    }
 }
 
 struct Ingredient: Decodable {

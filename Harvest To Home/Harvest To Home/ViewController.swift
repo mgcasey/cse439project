@@ -150,12 +150,39 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
     
     /// This function gets the recipe details for a given recipe ID.
     /// - Parameter recipeId: A unique identifier for the recipe in Spoonacular's API.
-    func getRecipeDetails(forRecipeId recipeId: Int) {
+    func getRecipeDetails(forRecipeId recipeId: Int) -> RecipeDetails {
         let requestUrl = URL(string:"https://api.spoonacular.com/recipes/\(recipeId)/information?apiKey=\(recipeAPIKey)&includeNutrition=false")
         
-        let data = try! Data(contentsOf: requestUrl!)
-        let theData = try! JSONDecoder().decode(RecipeDetails.self, from:data)
-        print(theData)
+        
+        let recipeDetails = RecipeDetails(id: 0, title: "", image: "", imageType: "", summary: nil, servings: 0, readyInMinutes: 0, license: "", sourceName: "", sourceUrl: "", spoonacularSourceUrl: "", aggregateLikes: 0, healthScore: 0.0, spoonacularScore: 0.0, pricePerServing: 0.0, analyzedInstructions: nil, cheap: false, creditsText: "", cuisines: [nil], dairyFree: true, diets: [nil], gaps: "", glutenFree: nil, instructions: nil, ketogenic: nil, lowFodmap: nil, occasions: [nil], sustainable: nil, vegan: nil, vegetarian: nil, veryHealthy: nil, veryPopular: nil, whole30: nil, weightWatcherSmartPoints: nil, dishTypes: [nil], extendedIngredients: nil)
+        
+        do {
+            let data = try Data(contentsOf: requestUrl!)
+            let theData = try JSONDecoder().decode(RecipeDetails.self, from:data)
+            return theData
+        }
+        catch let DecodingError.dataCorrupted(context) {
+                print(context)
+            } catch let DecodingError.keyNotFound(key, context) {
+                print("Key '\(key)' not found:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch let DecodingError.valueNotFound(value, context) {
+                print("Value '\(value)' not found:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch let DecodingError.typeMismatch(type, context)  {
+                print("Type '\(type)' mismatch:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch {
+                print("error: ", error)
+            }
+        
+//        let data = try! Data(contentsOf: requestUrl!)
+//        let theData = try! JSONDecoder().decode(RecipeDetails.self, from:data)
+//        print(theData)
+//        return theData
+                                          
+        return recipeDetails
+        
     }
     
     
@@ -173,7 +200,7 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
         let data = try! Data(contentsOf: requestUrl!)
         let theData = try! JSONDecoder().decode([RecipeAPIResults].self, from:data)
         print(theData[1])
-        getRecipeDetails(forRecipeId: theData[1].id)
+        print(getRecipeDetails(forRecipeId: theData[1].id))
     }
     
     
@@ -378,14 +405,14 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
                         if let state = placemark?.administrativeArea {
                             // set state
                             self.state = state.longStateName()
+                            return
                             
-                        } else {
-                            couldNotFindLocationError(view:self)
                         }
     
                     }
                 }
-                
+                couldNotFindLocationError(view:self)
+
             })
         }
     }
@@ -394,9 +421,20 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
         _ manager: CLLocationManager,
         didFailWithError error: Error
     ) {
+        guard let err = error as? CLError else { return }
+        
+        if err.code == CLError.locationUnknown {
+            print("error: \(err.localizedDescription)")
+        } else if err.code == CLError.headingFailure {
+            couldNotFindLocationError(view:self)
+        } else if err.code == CLError.denied {
+            couldNotFindLocationError(view:self)
+        }
+
+    
+        
         // Handle failure to get a user’s location
-        couldNotFindLocationError(view: self)
-        print("\(error.localizedDescription)")
+//        couldNotFindLocationError(view: self)
         
     }
     
@@ -431,7 +469,8 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
                     manager.requestLocation()
         @unknown default:
             // handle other cases
-            couldNotFindLocationError(view: self)
+            self.state = "Missouri"
+//            couldNotFindLocationError(view: self)
         }
     }
 

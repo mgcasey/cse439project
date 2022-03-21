@@ -27,7 +27,7 @@ struct LocationPickerView: View {
     var body: some View {
         
         
-        Text("Choose your state:").foregroundColor(Color.black)
+        Text("Choose your state:").font(.title).foregroundColor(Color.black)
         
         
         Picker("State Selector", selection: $selectedState) {
@@ -38,13 +38,13 @@ struct LocationPickerView: View {
         }
         .pickerStyle(.wheel)
         
-        Text("Current state: \(selectedState)").foregroundColor(Color.black)
+        Text("Current state: **\(selectedState)**").font(.system(size: 30)).foregroundColor(Color.black)
         
 //        state = selectedState
         
 //        Text("Swipe down when you're done!").foregroundColor(Color.black)
         
-        Button("Press to dismiss") {
+        Button("Press to confirm") {
             vm.self.closeAction(selectedState)
             presentationMode.wrappedValue.dismiss()
         }

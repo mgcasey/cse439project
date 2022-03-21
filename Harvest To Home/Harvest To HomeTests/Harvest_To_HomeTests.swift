@@ -129,7 +129,6 @@ class Harvest_To_HomeTests: XCTestCase {
 
         do {
             let data = try Data(contentsOf: requestUrl!)
-            print(data)
             let theData = try JSONDecoder().decode(NutritionAPIFDCIdResults.self, from:data)
             nutrients = theData.labelNutrients
             XCTAssertEqual(nutrients, result)
@@ -198,6 +197,45 @@ class Harvest_To_HomeTests: XCTestCase {
                 
     }
     
+    //MARK: Recipe API Tests
+    func testRecipeAPICall() throws {
+        let vc = ViewController()
+        XCTAssertNotNil(vc.recipeAPICall())
+    }
+    
+    
+    func testGetRecipeDetailsSuccess() throws {
+        let recipeId = 664689
+        let vc = ViewController()
+        
+        
+        let result = vc.getRecipeDetails(forRecipeId: recipeId)
+        XCTAssertNotNil(result)
+        
+        let requestUrl = URL(string:"https://api.spoonacular.com/recipes/\(recipeId)/information?apiKey=\(recipeAPIKey)&includeNutrition=false")
+        
+        var recipeDetails: RecipeDetails
+
+        do {
+            let data = try Data(contentsOf: requestUrl!)
+            let theData = try JSONDecoder().decode(RecipeDetails.self, from:data)
+            recipeDetails = theData
+            XCTAssertEqual(recipeDetails, result)
+        } catch {
+            XCTFail("Could not get nutrient data with fdcId: \(recipeId) and requestUrl: \(String(describing: requestUrl))")
+        }
+    }
+    
+    func testGetRecipeDetailsFail() throws {
+        let recipeId = -1
+        let vc = ViewController()
+        let recipeDetails = RecipeDetails(id: 0, title: "", image: "", imageType: "", summary: nil, servings: 0, readyInMinutes: 0, license: "", sourceName: "", sourceUrl: "", spoonacularSourceUrl: "", aggregateLikes: 0, healthScore: 0.0, spoonacularScore: 0.0, pricePerServing: 0.0, analyzedInstructions: nil, cheap: false, creditsText: "", cuisines: [nil], dairyFree: true, diets: [nil], gaps: "", glutenFree: nil, instructions: nil, ketogenic: nil, lowFodmap: nil, occasions: [nil], sustainable: nil, vegan: nil, vegetarian: nil, veryHealthy: nil, veryPopular: nil, whole30: nil, weightWatcherSmartPoints: nil, dishTypes: [nil], extendedIngredients: nil)
+        
+        XCTAssertEqual(vc.getRecipeDetails(forRecipeId: recipeId), recipeDetails)
+        
+
+                
+    }
 
 
 }
