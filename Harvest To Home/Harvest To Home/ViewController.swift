@@ -222,12 +222,39 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
     
     /// This function gets the recipe details for a given recipe ID.
     /// - Parameter recipeId: A unique identifier for the recipe in Spoonacular's API.
-    func getRecipeDetails(forRecipeId recipeId: Int) {
+    func getRecipeDetails(forRecipeId recipeId: Int) -> RecipeDetails {
         let requestUrl = URL(string:"https://api.spoonacular.com/recipes/\(recipeId)/information?apiKey=\(recipeAPIKey)&includeNutrition=false")
         
-        let data = try! Data(contentsOf: requestUrl!)
-        let theData = try! JSONDecoder().decode(RecipeDetails.self, from:data)
-        print(theData)
+        
+        let recipeDetails = RecipeDetails(id: 0, title: "", image: "", imageType: "", summary: nil, servings: 0, readyInMinutes: 0, license: "", sourceName: "", sourceUrl: "", spoonacularSourceUrl: "", aggregateLikes: 0, healthScore: 0.0, spoonacularScore: 0.0, pricePerServing: 0.0, analyzedInstructions: nil, cheap: false, creditsText: "", cuisines: [nil], dairyFree: true, diets: [nil], gaps: "", glutenFree: nil, instructions: nil, ketogenic: nil, lowFodmap: nil, occasions: [nil], sustainable: nil, vegan: nil, vegetarian: nil, veryHealthy: nil, veryPopular: nil, whole30: nil, weightWatcherSmartPoints: nil, dishTypes: [nil], extendedIngredients: nil)
+        
+        do {
+            let data = try Data(contentsOf: requestUrl!)
+            let theData = try JSONDecoder().decode(RecipeDetails.self, from:data)
+            return theData
+        }
+        catch let DecodingError.dataCorrupted(context) {
+                print(context)
+            } catch let DecodingError.keyNotFound(key, context) {
+                print("Key '\(key)' not found:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch let DecodingError.valueNotFound(value, context) {
+                print("Value '\(value)' not found:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch let DecodingError.typeMismatch(type, context)  {
+                print("Type '\(type)' mismatch:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch {
+                print("error: ", error)
+            }
+        
+//        let data = try! Data(contentsOf: requestUrl!)
+//        let theData = try! JSONDecoder().decode(RecipeDetails.self, from:data)
+//        print(theData)
+//        return theData
+                                          
+        return recipeDetails
+        
     }
     
     
@@ -245,7 +272,7 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
         let data = try! Data(contentsOf: requestUrl!)
         let theData = try! JSONDecoder().decode([RecipeAPIResults].self, from:data)
         print(theData[1])
-        getRecipeDetails(forRecipeId: theData[1].id)
+        print(getRecipeDetails(forRecipeId: theData[1].id))
     }
     
     
@@ -261,26 +288,31 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
     func getNutrientData(withFdcID fdcId: Int) -> LabelNutrients {
 //        let fdcId = "2015943"
         let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/food/\(fdcId)?api_key=\(nutritionAPIKey)")
-        var nutrients: LabelNutrients
+        var nutrients: LabelNutrients = LabelNutrients(fat: nil, saturatedFat: nil, transFat: nil, cholesterol: nil, sodium: nil, carbohydrates: nil, fiber: nil, sugars: nil, protein: nil, calcium: nil, iron: nil, potassium: nil, calories: nil)
         
         do {
             let data = try Data(contentsOf: requestUrl!)
             print(data)
             let theData = try JSONDecoder().decode(NutritionAPIFDCIdResults.self, from:data)
             nutrients = theData.labelNutrients
+            return nutrients
         }
-        catch DecodingError.keyNotFound( _ , let context) {
-                   fatalError("Failed to decode file from bundle due to missing key not found – \(context.debugDescription)")
-               } catch DecodingError.typeMismatch(_, let context) {
-                   fatalError("Failed to decode file from bundle due to type mismatch – \(context.debugDescription)")
-               } catch DecodingError.valueNotFound(let type, let context) {
-                   fatalError("Failed to decode file from bundle due to missing \(type) value – \(context.debugDescription)")
-               } catch DecodingError.dataCorrupted(_) {
-                   fatalError("Failed to decode file from bundle because it appears to be invalid JSON")
-               } catch {
-                   fatalError("Failed to decode file from bundle: \(error.localizedDescription)")
-               }
+        catch let DecodingError.dataCorrupted(context) {
+                print(context)
+            } catch let DecodingError.keyNotFound(key, context) {
+                print("Key '\(key)' not found:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch let DecodingError.valueNotFound(value, context) {
+                print("Value '\(value)' not found:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch let DecodingError.typeMismatch(type, context)  {
+                print("Type '\(type)' mismatch:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch {
+                print("error: ", error)
+            }
         
+        // catch block from: https://stackoverflow.com/questions/55389926/error-handling-using-jsondecoder-in-swift
         return nutrients
 
     }
@@ -299,21 +331,29 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
         do {
             let data = try Data(contentsOf: requestUrl!)
             let theData = try JSONDecoder().decode(NutritionAPIFoodSearchResults.self, from:data)
+            if theData.foods.isEmpty {
+                // NEED TO HANDLE ERROR
+                return nutrientList
+            }
+            
             if let nutrientData = theData.foods[0].foodNutrients {
                 nutrientList = nutrientData
             }
         }
-        catch DecodingError.keyNotFound( _ , let context) {
-                   fatalError("Failed to decode file from bundle due to missing key not found – \(context.debugDescription)")
-               } catch DecodingError.typeMismatch(_, let context) {
-                   fatalError("Failed to decode file from bundle due to type mismatch – \(context.debugDescription)")
-               } catch DecodingError.valueNotFound(let type, let context) {
-                   fatalError("Failed to decode file from bundle due to missing \(type) value – \(context.debugDescription)")
-               } catch DecodingError.dataCorrupted(_) {
-                   fatalError("Failed to decode file from bundle because it appears to be invalid JSON")
-               } catch {
-                   fatalError("Failed to decode file from bundle: \(error.localizedDescription)")
-               }
+        catch let DecodingError.dataCorrupted(context) {
+                print(context)
+            } catch let DecodingError.keyNotFound(key, context) {
+                print("Key '\(key)' not found:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch let DecodingError.valueNotFound(value, context) {
+                print("Value '\(value)' not found:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch let DecodingError.typeMismatch(type, context)  {
+                print("Type '\(type)' mismatch:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch {
+                print("error: ", error)
+            }
         
         return nutrientList
     }
@@ -431,23 +471,20 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
                 if let error = error {
                     print("Unable to reverse geocode location.")
                     print("\(error.localizedDescription)")
-                    // probably would want to show another way to get location?
                 } else {
                     if let placemarks = placemarks {
                         let placemark = placemarks.first
                         if let state = placemark?.administrativeArea {
                             // set state
                             self.state = state.longStateName()
+                            return
                             
-                            print("current state: \(self.state)")
-                            
-                        } else {
-                            // show other state thing?
                         }
     
                     }
                 }
-                
+                couldNotFindLocationError(view:self)
+
             })
         }
     }
@@ -456,10 +493,21 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
         _ manager: CLLocationManager,
         didFailWithError error: Error
     ) {
-        // Handle failure to get a user’s location
-        print("\(error.localizedDescription)")
+        guard let err = error as? CLError else { return }
         
-        // show a dial to select state instead?
+        if err.code == CLError.locationUnknown {
+            print("error: \(err.localizedDescription)")
+        } else if err.code == CLError.headingFailure {
+            couldNotFindLocationError(view:self)
+        } else if err.code == CLError.denied {
+            couldNotFindLocationError(view:self)
+        }
+
+    
+        
+        // Handle failure to get a user’s location
+//        couldNotFindLocationError(view: self)
+        
     }
     
     
@@ -494,6 +542,7 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
         @unknown default:
             // handle other cases
             self.state = "Missouri"
+//            couldNotFindLocationError(view: self)
         }
     }
 
