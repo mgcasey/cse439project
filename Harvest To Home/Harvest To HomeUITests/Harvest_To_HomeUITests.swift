@@ -6,6 +6,7 @@
 //
 
 import XCTest
+import CoreLocation
 
 class Harvest_To_HomeUITests: XCTestCase {
 
@@ -26,9 +27,44 @@ class Harvest_To_HomeUITests: XCTestCase {
         // UI tests must launch the application that they test.
         let app = XCUIApplication()
         app.launch()
+        
+        let defaults = UserDefaults.standard
 
+        if let state = defaults.string(forKey: "currentState") {
+            XCTAssertNotNil(state)
+            
+        } else {
+            XCUIApplication().alerts["Allow “Harvest To Home” to use your location?"].scrollViews.otherElements.buttons["Allow While Using App"].tap()
+            
+            
+        }
+        
+        
+        
+        
+        
+        
+        
+                
         // Use recording to get started writing UI tests.
         // Use XCTAssert and related functions to verify your tests produce the correct results.
+    }
+    
+    func testPickerView() throws {
+        let app = XCUIApplication()
+        app.launch()
+        
+                
+//        XCUIApplication().alerts["Allow “Harvest To Home” to use your location?"].scrollViews.otherElements.buttons["Don’t Allow"].tap()
+        
+    
+                
+//        if let state = defaults.string(forKey: "currentState") {
+//            XCTAssertNotNil(state)
+//
+//        }
+        
+        
     }
 
     func testLaunchPerformance() throws {
@@ -39,4 +75,6 @@ class Harvest_To_HomeUITests: XCTestCase {
             }
         }
     }
+    
+    
 }

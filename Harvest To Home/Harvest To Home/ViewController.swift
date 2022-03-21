@@ -7,42 +7,62 @@
 
 import UIKit
 import Firebase
-//import FirebaseFirestoreTarget
+import CoreLocation
+import SwiftUI
 
-class ViewController: UIViewController {
+class ViewController: UIViewController, CLLocationManagerDelegate {
     
     // Name of food, month that begins season, month that ends season
     typealias FoodInfo = (String, Int, Int)
     
-    private var db = Firestore.firestore()
-    private var recipeAPIKey = "a5c5ba3605644bdda0cdd175fcd4416f"
-    private var nutritionAPIKey = "cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy"
+    private let db = Firestore.firestore()
+    private let recipeAPIKey = "a5c5ba3605644bdda0cdd175fcd4416f"
+    private let nutritionAPIKey = "cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy"
     var state: String = "Missouri"
-    var currentMonth: Int = 5
+    var currentMonth: Int = 2
     var foodsInSeason: [String] = []
+    lazy var geocoder = CLGeocoder()
+    let locationManager = CLLocationManager()
+    
 
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        
+        setCurrentMonth()
+        setState()
+        
+//        addChild(statePickerView)
+//        view.addSubview(statePickerView.view)
+//        setUpConstraints()
+        
         
         DispatchQueue.global(qos: .userInitiated).async {
-            self.getFoodsInSeason(state: self.state, currentMonth: self.currentMonth, completion: {foods in
+            self.getFoodsInSeason(forState: self.state, currentMonth: self.currentMonth, completion: {foods in
                 self.foodsInSeason = foods
-                
-                // should i have main inside a completion block?
-                DispatchQueue.main.async {
-                    print("Foods in season: \(self.foodsInSeason)")
-                    let nutrients = self.getFoodNutrientData(forFood: self.foodsInSeason[0])
-                    print("nutrients for \(self.foodsInSeason[0]) are: \(nutrients)")
+                if self.foodsInSeason.isEmpty {
+                    noFoodsInSeasonError(view: self)
+                } else {
+                    // should i have main inside a completion block?
+                    DispatchQueue.main.async {
+                        print("Foods in season: \(self.foodsInSeason)")
+                        let nutrients = self.getFoodNutrientData(forFood: self.foodsInSeason[0])
+                        print("nutrients for \(self.foodsInSeason[0]) are: \(nutrients)")
 
+                    }
                 }
+                
+                
             })
         }
         
         
 /** Here's an example of a list of food data to be loaded into firebase. You create an array of
  FoodInfo tuples, with the name of the food first, the month that begins its season, and then the month that ends its season.*/
-//        let mo_foods = [("apples", 6, 12), ("apricots", 6, 7), ("blackberries", 6, 9), ("blueberries", 6, 10), ("cantaloupe", 6, 11), ("cherries", 5, 7), ("gooseberries", 5, 7), ("table grapes", 7,11), ("wine grapes", 7, 11), ("nectarines", 6, 9), ("peaches", 6, 10), ("pears", 7, 11), ("plums", 6, 11), ("black raspberries", 6, 7), ("red raspberries", 6, 11), ("strawberries", 5, 9), ("watermelon", 6, 11), ("artichokes", 7,9), ("asparagus", 3,7), ("lima beans", 7, 10), ("snap beans", 6, 11), ("beets", 5, 12), ("brocooli", 5, 12), ("brussels sprouts", 5, 6), ("cabbage", 5, 11), ("carrots", 6, 11), ("cauliflower", 5, 12), ("cucumbers", 5, 11), ("eggplant", 6, 11), ("garlic", 6, 12), ("greens", 5, 12), ("horseradish", 6, 12), ("kohlrabi", 5, 11), ("leeks", 5, 9), ("lettuce", 4, 12), ("okra", 6, 11), ("dry onions", 5, 12), ("green onions", 4, 11), ("green peas", 4, 12), ("southern peas", 7, 11), ("bell peppers", 7, 11), ("hot peppers", 7, 11), ("popcorn", 8, 12), ("potatoes", 6, 12), ("pumpkins", 7, 12), ("radishes", 5, 11), ("rhubarb", 5, 11), ("spnach", 3, 12), ("summer squash", 5, 11), ("winter squash", 7, 12), ("sweet corn", 6, 10), ("sweet potatoes", 8, 12), ("tomatoes", 5, 11), ("turnips", 5, 12)]
+
+//        let mo_foods = [("apples", 6, 12), ("apricots", 6, 7), ("blackberries", 6, 9), ("blueberries", 6, 10), ("cantaloupe", 6, 11), ("cherries", 5, 7), ("gooseberries", 5, 7), ("table grapes", 7,11), ("wine grapes", 7, 11), ("nectarines", 6, 9), ("peaches", 6, 10), ("pears", 7, 11), ("plums", 6, 11), ("black raspberries", 6, 7), ("red raspberries", 6, 11), ("strawberries", 5, 9), ("watermelon", 6, 11), ("artichokes", 7,9), ("asparagus", 3,7), ("lima beans", 7, 10), ("snap beans", 6, 11), ("beets", 5, 12), ("broccoli", 5, 12), ("brussels sprouts", 5, 6), ("cabbage", 5, 11), ("carrots", 6, 11), ("cauliflower", 5, 12), ("cucumbers", 5, 11), ("eggplant", 6, 11), ("garlic", 6, 12), ("greens", 5, 12), ("horseradish", 6, 12), ("kohlrabi", 5, 11), ("leeks", 5, 9), ("lettuce", 4, 12), ("okra", 6, 11), ("dry onions", 5, 12), ("green onions", 4, 11), ("green peas", 4, 12), ("southern peas", 7, 11), ("bell peppers", 7, 11), ("hot peppers", 7, 11), ("popcorn", 8, 12), ("potatoes", 6, 12), ("pumpkins", 7, 12), ("radishes", 5, 11), ("rhubarb", 5, 11), ("spinach", 3, 12), ("summer squash", 5, 11), ("winter squash", 7, 12), ("sweet corn", 6, 10), ("sweet potatoes", 8, 12), ("tomatoes", 5, 11), ("turnips", 5, 12)]
+
+        
+//        let az_foods = [("Apricots", 6, 7), ("Arugula", 11, 12), ("Avacado", 5, 5), ("Beets", 1, 12), ("Blackberries", 7, 8), ("Black Eyed Peas", 7, 9), ("Bok Choy", 4, 12), ("Broccoli", 1, 6), ("Cabbage", 1, 6), ("Carrots", 1, 12), ("Cauliflower", 1, 6), ("Celery", 1, 6), ("Chard", 4, 12), ("Cilantro", 1, 12), ("Cucumbers", 6, 12), ("Eggplant", 7, 12), ("English Peas", 4, 12), ("Fennel", 1, 12), ("Grapefruit", 1, 6), ("Kale", 1, 4), ("Kohlrabi", 1, 12), ("Leeks", 1, 6), ("Lemons", 1, 10), ("Lettuce", 1, 12), ("Lima Beans", 7, 8), ("Mandarins", 1, 5), ("Navel Orange", 1, 4), ("Nectarines", 6, 7), ("Okra", 7, 9), ("Olallieberries", 6, 8), ("Parsley", 1, 6), ("Peaches", 7, 8), ("Peppers", 7, 12), ("Potatoes", 6, 7), ("Pumpkins", 10, 10), ("Radishes", 1, 12), ("Raspberries", 7, 10), ("Snap Peas", 4, 12), ("Spinach", 1, 6), ("Strawberries", 1, 8), ("String Beans", 6, 9), ("Summer Squash", 6, 9), ("Sweet Onions", 4, 6), ("Sweet Potatoes", 6, 7), ("Tomatoes", 7, 11), ("Turnips", 4, 12), ("Valencia Orange", 6, 7), ("Yellow Wax Beans", 6, 10)]
         
     ///let ia_foods = [("apples", 7, 10), ("blackberries", 7, 7), ("blueberries", 6, 7), ("broccoli", 6,12), ("brussels sprouts", 10, 12), ("bunching greens", 1, 12), ("cabbage", 6, 12), ("carrots", 6, 12), ("cauliflower", 8, 9), ("celery", 9,12), ("chard", 6,9), ("chinese cabbage", 8, 9), ("collards", 6, 12), ("corn", 8,9), ("cucumber", 7, 9), ("eggplant", 8,9), ("figs", 8,9), ("garlic", 9, 12), ("grapes", 7,9), ("head lettuce", 6, 12), ("hot peppers", 8,9), ("kale", 9,12), ("kohlrabi", 1, 12), ("leeks", 10,12), ("lettuce mix", 1, 12), ("melons", 8,9), ("onions", 6, 12), ("oriental greens", 1,12), ("ornamental corn", 9, 12), ("pearl onions", 6,8), ("peaches", 7,8), ("pears", 8,9), ("pumpkins", 9,12), ("parsnips", 10,12), ("peppers", 8,9), ("potatoes", 7,12), ("raspberries", 7, 10), ("snow peas", 6, 12), ("shell peas", 6,7), ("snap peas", 6,12), ("spinach", 1, 12), ("strawberries", 6,6), ("string beans", 7,9), ("summer squash", 7,9), ("sunflowers", 8,9), ("tomatillas", 8,9), ("tomatoes", 7,9), ("turnips", 6,12), ("winter squash", 10, 12)]
         
@@ -102,6 +122,9 @@ class ViewController: UIViewController {
 
         let fl_foods = [("Avocado", 1,1), ("Bell Peppers", 1,5), ("Blueberries", 4,5), ("Broccoli", 1,3), ("Cabbage", 1,5), ("Cantaloupe", 4,6), ("Carambola", 1,4), ("Carrots", 4,5), ("Cauliflower", 1,4), ("Celery", 1,5), ("Cucumber", 3,5), ("Eggplant", 1,6), ("Grapefruit", 1,5), ("Guava", 1,12), ("Lettuce", 1,4), ("Longan", 7,8), ("Lychee", 6,7), ("Mango", 5,8), ("Mushrooms", 1, 12), ("Oranges", 1, 6), ("Papaya", 2,6), ("Passion Fruit", 1,1), ("Peaches", 4,5), ("Peanuts", 1,11), ("Potatoes", 2,6), ("Radishes", 1,5), ("Snap Beans", 1,5), ("Spinach", 3,4), ("Squash", 1,5), ("Strawberries", 1,4), ("Sweet Corn", 1,6), ("Tangerines", 1,5), ("Tomatoes", 1,6), ("Watermelon", 4,7)]
 
+//        writeFoodDataToFirebase(forState: self.state, foodData: az_foods)
+
+
         let ga_foods = [("Apples", 7,11), ("Blackberries", 6,7), ("Blueberries", 6,8), ("Cabbage", 5,9), ("Cantaloupe", 6,8), ("Collards", 1,6), ("Cucumbers", 6,8), ("Field Peas", 5,10), ("Green Onions", 1, 6), ("Irish Potatoes", 5,9), ("Lima Beans", 5,6), ("Muscadines", 7,10), ("Okra", 5,10), ("Peaches", 5,8), ("Peanuts", 8,11), ("Pears", 8,11), ("Pecans", 9,12), ("Peppers", 6,9), ("Plums", 7,8), ("Pole Beans", 5,11), ("Snap Beans", 5, 11), ("Pumpkins", 9,11), ("Strawberries", 3,6), ("Sweet Corn", 6,8), ("Sweet Potatoes", 7,11), ("Turnips", 1,3), ("Vidalia Onions", 4,6), ("Watermelons", 6,9)]
 
         let hi_foods = [("American Parsley", 3,6), ("Asian Cabbage", 8,12), ("Atemoya", 10, 12), ("Avocado", 1,2), ("Baby Greens Lettuce", 8,12), ("Bananas", 6,10), ("Beans", 4,8), ("Bittermelon",2,6), ("Burdock", 8,12), ("Chinese Cabbage", 1,11), ("Cantaloupe", 6,8), ("Celery", 4,8), ("Sweet Corn", 2,6), ("Cucumbers", 4,8), ("Daikon", 7,10), ("Eggplant", 3,6), ("Ginger Root",4,8), ("Green Onion", 7,10), ("Green Pepper", 4,8), ("Head Cabbage", 2,6), ("Heart of Palm", 1,12), ("Herbs", 1,12), ("Honeydew", 5,9), ("Leaf Lettuce", 3,7), ("Limes", 1,3), ("Longan", 8,10), ("Luau Leaf", 6,8), ("Lychee", 5,9), ("Mangos", 3,11), ("Mushrooms", 1,12), ("Oranges", 1,4), ("Oriental Squash",6,9), ("Papayas",3,11),("Persimmon",9,10), ("Pineapple",4,9), ("Pumpkins",8,12), ("Rambutan",1,3), ("Romaine Lettuce", 6,9), ("Round Onion", 4,8), ("Sprouts", 1,12), ("Strawberry",1,4), ("Starfruit",1,4), ("Sweet Potatoes",2,6), ("Tangerine",1,1), ("Taro", 3,7), ("Tomatoes", 5,9), ("Watercress",5,9), ("Watermelon",6,9), ("Zucchini",8,12)]
@@ -132,9 +155,9 @@ class ViewController: UIViewController {
     ///   - state: a String representing the state that the user is currently in
     ///   - currentMonth: an Int representing the current month of where the user is
     /// - Returns: an array of Strings that consists of the names of all the foods currently in season
-    func getFoodsInSeason(state: String,
-                          currentMonth: Int,
-                          completion: @escaping (_ foods:[String]) -> Void) {
+    func getFoodsInSeason(forState state: String,
+                            currentMonth: Int,
+                            completion: @escaping (_ foods:[String]) -> Void) {
 
         var foodsInSeason = [String]()
         db.collection("States").document(state).collection("Produce").whereField("begin", isLessThanOrEqualTo: currentMonth).getDocuments() { (querySnapshot, err) in
@@ -142,36 +165,29 @@ class ViewController: UIViewController {
                 print("Error getting documents: \(err)")
             } else {
                 for document in querySnapshot!.documents {
-                    if let data = try?  JSONSerialization.data(withJSONObject: document.data(), options: []) {
-                        if let food = try? JSONDecoder().decode(FBSeasonalFood.self, from: data) {
-                            if food.end > currentMonth {
-                                foodsInSeason.append(food.name)
-                            }
-                        }
+                    
+                    guard let data = try?  JSONSerialization.data(withJSONObject: document.data(), options: []) else { return }
+                    
+                    guard let food = try? JSONDecoder().decode(FBSeasonalFood.self, from: data) else { return }
+                    
+                    if food.end > currentMonth {
+                        foodsInSeason.append(food.name)
                     }
+                    
+//                    if let data = try?  JSONSerialization.data(withJSONObject: document.data(), options: []) {
+//                        if let food = try? JSONDecoder().decode(FBSeasonalFood.self, from: data) {
+//                            if food.end > currentMonth {
+//                                foodsInSeason.append(food.name)
+//                            }
+//                        }
+//                    }
                 }
-//                self.foodsInSeason = foodsInSeason
-                // Is there any better way to do this?
+                
                 completion(foodsInSeason)
             }
         }
     }
     
-    
-    /// firebaseCall() is a function to test the connection to Firebase. Mostly used in configuration and debugging.
-    func firebaseCall() {
-        db.collection("States").document("Missouri").collection("May").getDocuments() { (querySnapshot, err) in
-            if let err = err {
-                print("Error getting documents: \(err)")
-            } else {
-                for document in querySnapshot!.documents {
-                    print("\(document.documentID) => \(document.data())")
-                }
-            }
-            
-        }
-        
-    }
     
     
     /// This function writes data to the Firebase database, specifically foods and the beginning and end months to their seasons
@@ -203,10 +219,10 @@ class ViewController: UIViewController {
     
 // MARK: Recipe API Methods
     
-    func getRecipeDetails(recipeId: Int) {
-//        let recipeId = "664689"
-//        https://api.spoonacular.com/recipes/716429/information?includeNutrition=false
-//        let apiKey ="a5c5ba3605644bdda0cdd175fcd4416f"
+    
+    /// This function gets the recipe details for a given recipe ID.
+    /// - Parameter recipeId: A unique identifier for the recipe in Spoonacular's API.
+    func getRecipeDetails(forRecipeId recipeId: Int) {
         let requestUrl = URL(string:"https://api.spoonacular.com/recipes/\(recipeId)/information?apiKey=\(recipeAPIKey)&includeNutrition=false")
         
         let data = try! Data(contentsOf: requestUrl!)
@@ -229,7 +245,7 @@ class ViewController: UIViewController {
         let data = try! Data(contentsOf: requestUrl!)
         let theData = try! JSONDecoder().decode([RecipeAPIResults].self, from:data)
         print(theData[1])
-        getRecipeDetails(recipeId: theData[1].id)
+        getRecipeDetails(forRecipeId: theData[1].id)
     }
     
     
@@ -242,7 +258,7 @@ class ViewController: UIViewController {
     /// This function calls the USDA Nutrition API using an FDC ID, which is a unique Int that represents a unique item of food in the USDA's API system.
     /// - Parameter fdcId: An Int representing a unique identifier for a food item in the USDA's API system.
     /// - Returns: A list of LabelNutrients, which includes the name of the nutrients as well as their values.
-    func getNutrientDataWithFdcId(fdcId: Int) -> LabelNutrients {
+    func getNutrientData(withFdcID fdcId: Int) -> LabelNutrients {
 //        let fdcId = "2015943"
         let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/food/\(fdcId)?api_key=\(nutritionAPIKey)")
         var nutrients: LabelNutrients
@@ -339,23 +355,147 @@ class ViewController: UIViewController {
     }
     
     
+    // MARK: Location and Time Setter Methods
     
-    //    /// This function converts the output of SearchNutrient into a usable format for displaying the nutrients on screen.
-    //    /// - Parameter forNutrients: The array of SearchNutrient objects that need to be converted into DisplayNutrient objects
-    //    /// - Returns: An array of DisplayNutrient objects that do not have optional types and can thus be used more easily in displaying information.
-    //    func getNonOptionalNutrients(forNutrients: [SearchNutrient]) -> [DisplayNutrient]{
-    //
-    //        var displayNutrients = [DisplayNutrient]()
-    //
-    //        for nutrient in forNutrients {
-    //            let displayNutrient = DisplayNutrient(nutrientId: nutrient.nutrientId, nutrientName: nutrient.nutrientName, unitName: nutrient.unitName, value: nutrient.value)
-    //
-    //            displayNutrients.append(displayNutrient)
-    //        }
-    //
-    //        return displayNutrients
-    //
-    //    }
+
+    func setState() {
+        let locationManager = CLLocationManager()
+        locationManager.delegate = self
+        locationManager.requestLocation()
+    }
+    
+
+    
+    
+    /// This function sets the current month variable using Swift's built-in Date and Calendar classes.
+    func setCurrentMonth() {
+        let date = Date() // gets current date
+        let calendar = Calendar.current
+        let currentMonth = calendar.component(.month, from: date)
+        self.currentMonth = currentMonth
+    }
+    
+    
+    // MARK: Location and Time Getter Methods
+
+    
+    /// This function is a simple getter method for the state the user is in.
+    /// - Returns: String representing the state that the user is currently in.
+    func getState() -> String {
+        return state
+    }
+    
+    
+    /// This function is a simple getter method for the current month.
+    /// - Returns: Int representing the current month.
+    func getCurrentMonth() -> Int {
+        return currentMonth
+    }
+    
+    
+    /// This function presents the SwiftUI view LocationPickerView so that the user can select the state for which they want
+    /// to see seasonal foods. Upon the view's dismissal, the `closeAction` method will be called to reset the
+    /// UserDefaults as well as set `self.state` with the updated state.
+    func presentPickerView() {
+        let bridge = ViewModel()
+        
+        let statePickerView = UIHostingController(rootView: LocationPickerView(vm: bridge))
+        statePickerView.rootView.vm.closeAction = { state in
+
+            let defaults = UserDefaults.standard
+            defaults.set(state, forKey:"currentState")
+            self.state = state
+        }
+        self.present(statePickerView, animated: true, completion: nil)
+
+    }
+    
+    
+    // MARK: CLLocationManagerDelegate
+    
+    // Location manager function stubs taken from: https://www.advancedswift.com/user-location-in-swift/
+    
+    
+    /// This function is part of the `CLLocationManagerDelegate` and it is used to reverse geocode the location returned from the request. This allows us to set the view controller's state variable as an understandable and printable String instead of a coordinate of latitude and longitude.
+    /// - Parameters:
+    ///   - manager: CLLocationManager
+    ///   - locations: [CLLocation]
+    func locationManager(
+        _ manager: CLLocationManager,
+        didUpdateLocations locations: [CLLocation]
+    ) {
+        if let location = locations.first {
+            // Handle location update
+            
+            geocoder.reverseGeocodeLocation(location, completionHandler: { (placemarks, error) in
+                if let error = error {
+                    print("Unable to reverse geocode location.")
+                    print("\(error.localizedDescription)")
+                    // probably would want to show another way to get location?
+                } else {
+                    if let placemarks = placemarks {
+                        let placemark = placemarks.first
+                        if let state = placemark?.administrativeArea {
+                            // set state
+                            self.state = state.longStateName()
+                            
+                            print("current state: \(self.state)")
+                            
+                        } else {
+                            // show other state thing?
+                        }
+    
+                    }
+                }
+                
+            })
+        }
+    }
+    
+    func locationManager(
+        _ manager: CLLocationManager,
+        didFailWithError error: Error
+    ) {
+        // Handle failure to get a user’s location
+        print("\(error.localizedDescription)")
+        
+        // show a dial to select state instead?
+    }
+    
+    
+    // stub from https://sarunw.com/posts/how-to-request-user-location/
+    /// This function checks the user's location settings for the app. If the location has not been determined, the user is prompted for their preference with Apple's built-in dialog box. If the location has been denied, a picker view will pop up and have the user input their state, which will be stored in User Defaults. If the location has been granted, the backend automatically requests the user's location and updates the `state` field.
+    /// - Parameters:
+    ///   - manager: CLLocationManager
+    ///   - status: CLAuthorizationStatus representing the user's settings for location access
+    func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
+        switch status {
+                case .notDetermined:
+                    print("notDetermined")
+                    manager.requestWhenInUseAuthorization()
+                case .restricted:
+                    print("restricted")
+                    // Inform user about the restriction
+                    break
+                case .denied:
+                    print("denied")
+            
+                    let defaults = UserDefaults.standard
+                    if let state = defaults.string(forKey: "currentState") {
+                        print("current state: \(state)")
+                        self.state = state
+                    } else {
+                        presentPickerView()
+                    }
+                    break
+                case .authorizedAlways, .authorizedWhenInUse:
+                    print("authorized")
+                    manager.requestLocation()
+        @unknown default:
+            // handle other cases
+            self.state = "Missouri"
+        }
+    }
 
 }
 
