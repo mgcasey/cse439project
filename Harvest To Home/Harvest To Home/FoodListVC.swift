@@ -262,8 +262,12 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             
         //populate image
         let lowerCasedFood = self.foodsInSeason[indexPath.row].lowercased()
-        if let lowerCasedFood = UIImage(named: lowerCasedFood){
-            food.foodImage.image = lowerCasedFood
+        if let foodImage = UIImage(named: lowerCasedFood){
+            food.foodImage.image = foodImage
+        } else if let foodImage = UIImage(named: String(lowerCasedFood.dropLast(1))) {
+
+            food.foodImage.image = foodImage
+    
         } else{
             food.foodImage.image = UIImage(named: "defaultFood")
         }
@@ -282,11 +286,16 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             let detailedFood = DetailedFood()
             detailedFood.dFoodName = self.foodsInSeason[indexPath.row]
             
+            //populate image
             let lowerCasedFood = self.foodsInSeason[indexPath.row].lowercased()
             if let foodImage = UIImage(named: lowerCasedFood){
                 detailedFood.dFoodImage = foodImage
+            } else if let foodImage = UIImage(named: String(lowerCasedFood.dropLast(1))) {
+                
+                detailedFood.dFoodImage = foodImage
+        
             } else{
-                detailedFood.dFoodImage = UIImage(named:"defaultFood")!
+                detailedFood.dFoodImage = UIImage(named: "defaultFood")!
             }
             
             detailedFood.dSearchNutrientArray = self.getFoodNutrientData(forFood: self.foodsInSeason[indexPath.row] )
