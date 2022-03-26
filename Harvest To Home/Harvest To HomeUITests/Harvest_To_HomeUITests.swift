@@ -6,6 +6,7 @@
 //
 
 import XCTest
+import CoreLocation
 
 class Harvest_To_HomeUITests: XCTestCase {
 
@@ -21,14 +22,82 @@ class Harvest_To_HomeUITests: XCTestCase {
     override func tearDownWithError() throws {
         // Put teardown code here. This method is called after the invocation of each test method in the class.
     }
-
-    func testExample() throws {
-        // UI tests must launch the application that they test.
+    
+    func testTabBarButtons() throws {
         let app = XCUIApplication()
         app.launch()
+        XCTAssert(app.tabBars["Tab Bar"].exists)
+        XCTAssert(app.tabBars["Tab Bar"].buttons["Recipe"].exists)
+        XCTAssert(app.tabBars["Tab Bar"].buttons["Foods"].exists)
+    }
 
-        // Use recording to get started writing UI tests.
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
+    func testRecipeTab() throws {
+        // UI tests must launch the application that they test.
+//        let app = XCUIApplication()
+//        app.launch()
+        
+        let app = XCUIApplication()
+        app.launch()
+        
+        XCTAssert(app.tabBars["Tab Bar"].buttons["Recipe"].exists)
+        app.tabBars["Tab Bar"].buttons["Recipe"].tap()
+        XCTAssert(app.tables.element(boundBy: 0).exists)
+        
+        XCTAssert(app.tables.element(boundBy: 0).cells.element.waitForExistence(timeout: 3))
+        
+        XCTAssertGreaterThan(app.tables.element(boundBy: 0).cells.count, 0)
+        XCTAssert(app.tables.cells.staticTexts["Recipe Title"].exists)
+        XCTAssert(app.tables.cells.images["Recipe Image"].exists)
+        
+        
+            
+    }
+    
+    func testRecipeDetailView() throws {
+        let app = XCUIApplication()
+        app.launch()
+        
+        app.tabBars["Tab Bar"].buttons["Recipe"].tap()
+        XCTAssert(app.tables.element(boundBy: 0).cells.element(boundBy: 0).waitForExistence(timeout: 3))
+        app.tables.element(boundBy: 0).cells.element(boundBy: 0).tap()
+        
+        XCTAssert(app.staticTexts["Recipe Title"].exists)
+        XCTAssert(app.images["Recipe Image"].exists)
+        
+        
+        app.navigationBars["Harvest_To_Home.DetailedRecipe"].buttons["Recipes"].tap()
+
+//        XCTAssert(app.textViews.element.waitForExistence(timeout: 2))
+
+    }
+    
+    
+    func testPickerView() throws {
+        let app = XCUIApplication()
+        app.launch()
+        
+        //        let defaults = UserDefaults.standard
+        //
+        //        if let state = defaults.string(forKey: "currentState") {
+        //            XCTAssertNotNil(state)
+        //
+        //        } else {
+        //            XCUIApplication().alerts["Allow “Harvest To Home” to use your location?"].scrollViews.otherElements.buttons["Allow While Using App"].tap()
+        //
+        //
+        //        }
+        
+                
+//        XCUIApplication().alerts["Allow “Harvest To Home” to use your location?"].scrollViews.otherElements.buttons["Don’t Allow"].tap()
+        
+    
+                
+//        if let state = defaults.string(forKey: "currentState") {
+//            XCTAssertNotNil(state)
+//
+//        }
+        
+        
     }
 
     func testLaunchPerformance() throws {
@@ -39,4 +108,6 @@ class Harvest_To_HomeUITests: XCTestCase {
             }
         }
     }
+    
+    
 }

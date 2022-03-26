@@ -7,51 +7,33 @@
 
 import UIKit
 import Firebase
-//import FirebaseFirestoreTarget
+import CoreLocation
+import SwiftUI
 
-class ViewController: UIViewController {
+class ViewController: UIViewController, CLLocationManagerDelegate {
     
     // Name of food, month that begins season, month that ends season
     typealias FoodInfo = (String, Int, Int)
     
-    private var db = Firestore.firestore()
-    private var recipeAPIKey = "a5c5ba3605644bdda0cdd175fcd4416f"
-    private var nutritionAPIKey = "cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy"
-    var state: String = "California"
-    var currentMonth: Int = 5
-//    var state: String = "Missouri"
-//    var currentMonth: Int = 2
+    private let db = Firestore.firestore()
+    private let recipeAPIKey = "a5c5ba3605644bdda0cdd175fcd4416f"
+    private let nutritionAPIKey = "cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy"
+    var state: String = "Missouri"
+    var currentMonth: Int = 2
     var foodsInSeason: [String] = []
+    lazy var geocoder = CLGeocoder()
+    let locationManager = CLLocationManager()
+    
 
     override func viewDidLoad() {
         super.viewDidLoad()
         
-
+        setCurrentMonth()
+        setState()
         
-        DispatchQueue.global(qos: .userInitiated).async {
-            self.getFoodsInSeason(state: self.state, currentMonth: self.currentMonth, completion: {foods in
-                self.foodsInSeason = foods
-                if self.foodsInSeason.isEmpty {
-                    noFoodsInSeasonError(view: self)
-                } else {
-                    // should i have main inside a completion block?
-                    DispatchQueue.main.async {
-                        print("Foods in season: \(self.foodsInSeason)")
-                        let nutrients = self.getFoodNutrientData(forFood: self.foodsInSeason[0])
-                        print("nutrients for \(self.foodsInSeason[0]) are: \(nutrients)")
-
-                    }
-                }
-                
-                
-            })
-            
-
-
-
-        }
         
-        print("Foods in season: \(self.foodsInSeason)")
+       
+        
 
         
         
@@ -76,9 +58,9 @@ class ViewController: UIViewController {
     ///   - state: a String representing the state that the user is currently in
     ///   - currentMonth: an Int representing the current month of where the user is
     /// - Returns: an array of Strings that consists of the names of all the foods currently in season
-    func getFoodsInSeason(state: String,
-                          currentMonth: Int,
-                          completion: @escaping (_ foods:[String]) -> Void) {
+    func getFoodsInSeason(forState state: String,
+                            currentMonth: Int,
+                            completion: @escaping (_ foods:[String]) -> Void) {
 
         var foodsInSeason = [String]()
         db.collection("States").document(state).collection("Produce").whereField("begin", isLessThanOrEqualTo: currentMonth).getDocuments() { (querySnapshot, err) in
@@ -86,12 +68,13 @@ class ViewController: UIViewController {
                 print("Error getting documents: \(err)")
             } else {
                 for document in querySnapshot!.documents {
-                    if let data = try?  JSONSerialization.data(withJSONObject: document.data(), options: []) {
-                        if let food = try? JSONDecoder().decode(FBSeasonalFood.self, from: data) {
-                            if food.end > currentMonth {
-                                foodsInSeason.append(food.name)
-                            }
-                        }
+                    
+                    guard let data = try?  JSONSerialization.data(withJSONObject: document.data(), options: []) else { return }
+                    
+                    guard let food = try? JSONDecoder().decode(FBSeasonalFood.self, from: data) else { return }
+                    
+                    if food.end > currentMonth {
+                        foodsInSeason.append(food.name)
                     }
                 }
                 
@@ -100,21 +83,6 @@ class ViewController: UIViewController {
         }
     }
     
-    
-    /// firebaseCall() is a function to test the connection to Firebase. Mostly used in configuration and debugging.
-    func firebaseCall() {
-        db.collection("States").document("Missouri").collection("May").getDocuments() { (querySnapshot, err) in
-            if let err = err {
-                print("Error getting documents: \(err)")
-            } else {
-                for document in querySnapshot!.documents {
-                    print("\(document.documentID) => \(document.data())")
-                }
-            }
-            
-        }
-        
-    }
     
     
     /// This function writes data to the Firebase database, specifically foods and the beginning and end months to their seasons
@@ -146,15 +114,42 @@ class ViewController: UIViewController {
     
 // MARK: Recipe API Methods
     
-    func getRecipeDetails(recipeId: Int) {
-//        let recipeId = "664689"
-//        https://api.spoonacular.com/recipes/716429/information?includeNutrition=false
-//        let apiKey ="a5c5ba3605644bdda0cdd175fcd4416f"
+    
+    /// This function gets the recipe details for a given recipe ID.
+    /// - Parameter recipeId: A unique identifier for the recipe in Spoonacular's API.
+    func getRecipeDetails(forRecipeId recipeId: Int) -> RecipeDetails {
         let requestUrl = URL(string:"https://api.spoonacular.com/recipes/\(recipeId)/information?apiKey=\(recipeAPIKey)&includeNutrition=false")
         
-        let data = try! Data(contentsOf: requestUrl!)
-        let theData = try! JSONDecoder().decode(RecipeDetails.self, from:data)
-        print(theData)
+        
+        let recipeDetails = RecipeDetails(id: 0, title: "", image: "", imageType: "", summary: nil, servings: 0, readyInMinutes: 0, license: "", sourceName: "", sourceUrl: "", spoonacularSourceUrl: "", aggregateLikes: 0, healthScore: 0.0, spoonacularScore: 0.0, pricePerServing: 0.0, analyzedInstructions: nil, cheap: false, creditsText: "", cuisines: [nil], dairyFree: true, diets: [nil], gaps: "", glutenFree: nil, instructions: nil, ketogenic: nil, lowFodmap: nil, occasions: [nil], sustainable: nil, vegan: nil, vegetarian: nil, veryHealthy: nil, veryPopular: nil, whole30: nil, weightWatcherSmartPoints: nil, dishTypes: [nil], extendedIngredients: nil)
+        
+        do {
+            let data = try Data(contentsOf: requestUrl!)
+            let theData = try JSONDecoder().decode(RecipeDetails.self, from:data)
+            return theData
+        }
+        catch let DecodingError.dataCorrupted(context) {
+                print(context)
+            } catch let DecodingError.keyNotFound(key, context) {
+                print("Key '\(key)' not found:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch let DecodingError.valueNotFound(value, context) {
+                print("Value '\(value)' not found:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch let DecodingError.typeMismatch(type, context)  {
+                print("Type '\(type)' mismatch:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch {
+                print("error: ", error)
+            }
+        
+//        let data = try! Data(contentsOf: requestUrl!)
+//        let theData = try! JSONDecoder().decode(RecipeDetails.self, from:data)
+//        print(theData)
+//        return theData
+                                          
+        return recipeDetails
+        
     }
     
     
@@ -172,7 +167,7 @@ class ViewController: UIViewController {
         let data = try! Data(contentsOf: requestUrl!)
         let theData = try! JSONDecoder().decode([RecipeAPIResults].self, from:data)
         print(theData[1])
-        getRecipeDetails(recipeId: theData[1].id)
+        print(getRecipeDetails(forRecipeId: theData[1].id))
     }
     
     
@@ -185,29 +180,34 @@ class ViewController: UIViewController {
     /// This function calls the USDA Nutrition API using an FDC ID, which is a unique Int that represents a unique item of food in the USDA's API system.
     /// - Parameter fdcId: An Int representing a unique identifier for a food item in the USDA's API system.
     /// - Returns: A list of LabelNutrients, which includes the name of the nutrients as well as their values.
-    func getNutrientDataWithFdcId(fdcId: Int) -> LabelNutrients {
+    func getNutrientData(withFdcID fdcId: Int) -> LabelNutrients {
 //        let fdcId = "2015943"
         let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/food/\(fdcId)?api_key=\(nutritionAPIKey)")
-        var nutrients: LabelNutrients
+        var nutrients: LabelNutrients = LabelNutrients(fat: nil, saturatedFat: nil, transFat: nil, cholesterol: nil, sodium: nil, carbohydrates: nil, fiber: nil, sugars: nil, protein: nil, calcium: nil, iron: nil, potassium: nil, calories: nil)
         
         do {
             let data = try Data(contentsOf: requestUrl!)
             print(data)
             let theData = try JSONDecoder().decode(NutritionAPIFDCIdResults.self, from:data)
             nutrients = theData.labelNutrients
+            return nutrients
         }
-        catch DecodingError.keyNotFound( _ , let context) {
-                   fatalError("Failed to decode file from bundle due to missing key not found – \(context.debugDescription)")
-               } catch DecodingError.typeMismatch(_, let context) {
-                   fatalError("Failed to decode file from bundle due to type mismatch – \(context.debugDescription)")
-               } catch DecodingError.valueNotFound(let type, let context) {
-                   fatalError("Failed to decode file from bundle due to missing \(type) value – \(context.debugDescription)")
-               } catch DecodingError.dataCorrupted(_) {
-                   fatalError("Failed to decode file from bundle because it appears to be invalid JSON")
-               } catch {
-                   fatalError("Failed to decode file from bundle: \(error.localizedDescription)")
-               }
+        catch let DecodingError.dataCorrupted(context) {
+                print(context)
+            } catch let DecodingError.keyNotFound(key, context) {
+                print("Key '\(key)' not found:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch let DecodingError.valueNotFound(value, context) {
+                print("Value '\(value)' not found:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch let DecodingError.typeMismatch(type, context)  {
+                print("Type '\(type)' mismatch:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch {
+                print("error: ", error)
+            }
         
+        // catch block from: https://stackoverflow.com/questions/55389926/error-handling-using-jsondecoder-in-swift
         return nutrients
 
     }
@@ -226,21 +226,29 @@ class ViewController: UIViewController {
         do {
             let data = try Data(contentsOf: requestUrl!)
             let theData = try JSONDecoder().decode(NutritionAPIFoodSearchResults.self, from:data)
+            if theData.foods.isEmpty {
+                // NEED TO HANDLE ERROR
+                return nutrientList
+            }
+            
             if let nutrientData = theData.foods[0].foodNutrients {
                 nutrientList = nutrientData
             }
         }
-        catch DecodingError.keyNotFound( _ , let context) {
-                   fatalError("Failed to decode file from bundle due to missing key not found – \(context.debugDescription)")
-               } catch DecodingError.typeMismatch(_, let context) {
-                   fatalError("Failed to decode file from bundle due to type mismatch – \(context.debugDescription)")
-               } catch DecodingError.valueNotFound(let type, let context) {
-                   fatalError("Failed to decode file from bundle due to missing \(type) value – \(context.debugDescription)")
-               } catch DecodingError.dataCorrupted(_) {
-                   fatalError("Failed to decode file from bundle because it appears to be invalid JSON")
-               } catch {
-                   fatalError("Failed to decode file from bundle: \(error.localizedDescription)")
-               }
+        catch let DecodingError.dataCorrupted(context) {
+                print(context)
+            } catch let DecodingError.keyNotFound(key, context) {
+                print("Key '\(key)' not found:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch let DecodingError.valueNotFound(value, context) {
+                print("Value '\(value)' not found:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch let DecodingError.typeMismatch(type, context)  {
+                print("Type '\(type)' mismatch:", context.debugDescription)
+                print("codingPath:", context.codingPath)
+            } catch {
+                print("error: ", error)
+            }
         
         return nutrientList
     }
@@ -282,23 +290,221 @@ class ViewController: UIViewController {
     }
     
     
+    // MARK: Location and Time Setter Methods
     
-    //    /// This function converts the output of SearchNutrient into a usable format for displaying the nutrients on screen.
-    //    /// - Parameter forNutrients: The array of SearchNutrient objects that need to be converted into DisplayNutrient objects
-    //    /// - Returns: An array of DisplayNutrient objects that do not have optional types and can thus be used more easily in displaying information.
-    //    func getNonOptionalNutrients(forNutrients: [SearchNutrient]) -> [DisplayNutrient]{
-    //
-    //        var displayNutrients = [DisplayNutrient]()
-    //
-    //        for nutrient in forNutrients {
-    //            let displayNutrient = DisplayNutrient(nutrientId: nutrient.nutrientId, nutrientName: nutrient.nutrientName, unitName: nutrient.unitName, value: nutrient.value)
-    //
-    //            displayNutrients.append(displayNutrient)
-    //        }
-    //
-    //        return displayNutrients
-    //
-    //    }
+
+    func setState() {
+        let locationManager = CLLocationManager()
+        locationManager.delegate = self
+        locationManager.requestLocation()
+    }
+    
+
+    
+    
+    /// This function sets the current month variable using Swift's built-in Date and Calendar classes.
+    func setCurrentMonth() {
+        let date = Date() // gets current date
+        let calendar = Calendar.current
+        let currentMonth = calendar.component(.month, from: date)
+        self.currentMonth = currentMonth
+    }
+    
+    // MARK: View Population Methods
+    
+    
+    /// This function sets the foods in season variable once the state has been set.
+    func setFoodsInSeason(completion: @escaping (_ success: Bool) -> Void) {
+        DispatchQueue.global(qos: .userInitiated).async {
+            self.getFoodsInSeason(forState: self.state, currentMonth: self.currentMonth, completion: {foods in
+                self.foodsInSeason = foods
+                if self.foodsInSeason.isEmpty {
+                    noFoodsInSeasonError(view: self)
+                    completion(false)
+                } else {
+                    // should i have main inside a completion block?
+                    DispatchQueue.main.async {
+                        print("Foods in season: \(self.foodsInSeason)")
+                        let nutrients = self.getFoodNutrientData(forFood: self.foodsInSeason[0])
+                        print("nutrients for \(self.foodsInSeason[0]) are: \(nutrients)")
+                        
+                        completion(true)
+
+                    }
+                }
+                
+                
+            })
+            
+            
+
+
+
+        }
+    }
+    
+    
+    // MARK: Location and Time Getter Methods
+
+    
+    /// This function is a simple getter method for the state the user is in.
+    /// - Returns: String representing the state that the user is currently in.
+    func getState() -> String {
+        return state
+    }
+    
+    
+    /// This function is a simple getter method for the current month.
+    /// - Returns: Int representing the current month.
+    func getCurrentMonth() -> Int {
+        return currentMonth
+    }
+    
+    
+    /// This function presents the SwiftUI view LocationPickerView so that the user can select the state for which they want
+    /// to see seasonal foods. Upon the view's dismissal, the `closeAction` method will be called to reset the
+    /// UserDefaults as well as set `self.state` with the updated state.
+    func presentPickerView() {
+        let bridge = ViewModel()
+        
+        let statePickerView = UIHostingController(rootView: LocationPickerView(vm: bridge))
+        statePickerView.rootView.vm.closeAction = { state in
+
+            let defaults = UserDefaults.standard
+            defaults.set(state, forKey:"currentState")
+            print("CURRENT STATE: \(state)")
+            self.state = state
+            self.setFoodsInSeason(completion: { success in
+                
+                if success {
+                    print("setting was successful")
+                } else {
+                    print("setting was not successful")
+                }
+                
+            })
+        }
+        self.present(statePickerView, animated: true, completion: nil)
+
+    }
+    
+    
+    // MARK: CLLocationManagerDelegate
+    
+    // Location manager function stubs taken from: https://www.advancedswift.com/user-location-in-swift/
+    
+    
+    /// This function is part of the `CLLocationManagerDelegate` and it is used to reverse geocode the location returned from the request. This allows us to set the view controller's state variable as an understandable and printable String instead of a coordinate of latitude and longitude.
+    /// - Parameters:
+    ///   - manager: CLLocationManager
+    ///   - locations: [CLLocation]
+    func locationManager(
+        _ manager: CLLocationManager,
+        didUpdateLocations locations: [CLLocation]
+    ) {
+        if let location = locations.first {
+            // Handle location update
+            
+            geocoder.reverseGeocodeLocation(location, completionHandler: { (placemarks, error) in
+                if let error = error {
+                    print("Unable to reverse geocode location.")
+                    print("\(error.localizedDescription)")
+                } else {
+                    if let placemarks = placemarks {
+                        let placemark = placemarks.first
+                        if let state = placemark?.administrativeArea {
+                            // set state
+                            self.state = state.longStateName()
+                            self.setFoodsInSeason(completion: { success in
+                                
+                                if success {
+                                    print("setting was successful")
+                                } else {
+                                    print("setting was not successful")
+                                }
+                                
+                            })
+                            return
+                            
+                        }
+    
+                    }
+                }
+                couldNotFindLocationError(view:self)
+
+            })
+        }
+    }
+    
+    func locationManager(
+        _ manager: CLLocationManager,
+        didFailWithError error: Error
+    ) {
+        guard let err = error as? CLError else { return }
+        
+        if err.code == CLError.locationUnknown {
+            print("error: \(err.localizedDescription)")
+        } else if err.code == CLError.headingFailure {
+            couldNotFindLocationError(view:self)
+        } else if err.code == CLError.denied {
+
+            if ((UserDefaults.standard.string(forKey: "currentState")?.isEmpty) == nil) {
+                couldNotFindLocationError(view:self)
+            }
+            
+        }
+
+    
+        
+        // Handle failure to get a user’s location
+//        couldNotFindLocationError(view: self)
+        
+    }
+    
+    
+    // stub from https://sarunw.com/posts/how-to-request-user-location/
+    /// This function checks the user's location settings for the app. If the location has not been determined, the user is prompted for their preference with Apple's built-in dialog box. If the location has been denied, a picker view will pop up and have the user input their state, which will be stored in User Defaults. If the location has been granted, the backend automatically requests the user's location and updates the `state` field.
+    /// - Parameters:
+    ///   - manager: CLLocationManager
+    ///   - status: CLAuthorizationStatus representing the user's settings for location access
+    func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
+        switch status {
+                case .notDetermined:
+                    print("notDetermined")
+                    manager.requestWhenInUseAuthorization()
+                case .restricted:
+                    print("restricted")
+                    // Inform user about the restriction
+                    break
+                case .denied:
+                    print("denied")
+            
+                    let defaults = UserDefaults.standard
+                    if let state = defaults.string(forKey: "currentState") {
+                        print("current state: \(state)")
+                        self.state = state
+                        self.setFoodsInSeason(completion: { success in
+                            
+                            if success {
+                                print("setting was successful")
+                            } else {
+                                print("setting was not successful")
+                            }
+                            
+                        })
+                    } else {
+                        presentPickerView()
+                    }
+                    break
+                case .authorizedAlways, .authorizedWhenInUse:
+                    print("authorized")
+                    manager.requestLocation()
+        @unknown default:
+            // handle other cases
+            self.state = "Missouri"
+//            couldNotFindLocationError(view: self)
+        }
+    }
 
 }
 
