@@ -31,33 +31,8 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
         setCurrentMonth()
         setState()
         
-//        addChild(statePickerView)
-//        view.addSubview(statePickerView.view)
-//        setUpConstraints()
         
-        
-        DispatchQueue.global(qos: .userInitiated).async {
-            self.getFoodsInSeason(forState: self.state, currentMonth: self.currentMonth, completion: {foods in
-                self.foodsInSeason = foods
-                if self.foodsInSeason.isEmpty {
-                    noFoodsInSeasonError(view: self)
-                } else {
-                    // should i have main inside a completion block?
-                    DispatchQueue.main.async {
-                        print("Foods in season: \(self.foodsInSeason)")
-                        let nutrients = self.getFoodNutrientData(forFood: self.foodsInSeason[0])
-                        print("nutrients for \(self.foodsInSeason[0]) are: \(nutrients)")
-
-                    }
-                }
-                
-                
-            })
-            
-
-
-
-        }
+       
         
 
         
@@ -101,14 +76,6 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
                     if food.end > currentMonth {
                         foodsInSeason.append(food.name)
                     }
-                    
-//                    if let data = try?  JSONSerialization.data(withJSONObject: document.data(), options: []) {
-//                        if let food = try? JSONDecoder().decode(FBSeasonalFood.self, from: data) {
-//                            if food.end > currentMonth {
-//                                foodsInSeason.append(food.name)
-//                            }
-//                        }
-//                    }
                 }
                 
                 completion(foodsInSeason)
@@ -343,6 +310,39 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
         self.currentMonth = currentMonth
     }
     
+    // MARK: View Population Methods
+    
+    
+    /// This function sets the foods in season variable once the state has been set.
+    func setFoodsInSeason(completion: @escaping (_ success: Bool) -> Void) {
+        DispatchQueue.global(qos: .userInitiated).async {
+            self.getFoodsInSeason(forState: self.state, currentMonth: self.currentMonth, completion: {foods in
+                self.foodsInSeason = foods
+                if self.foodsInSeason.isEmpty {
+                    noFoodsInSeasonError(view: self)
+                    completion(false)
+                } else {
+                    // should i have main inside a completion block?
+                    DispatchQueue.main.async {
+                        print("Foods in season: \(self.foodsInSeason)")
+                        let nutrients = self.getFoodNutrientData(forFood: self.foodsInSeason[0])
+                        print("nutrients for \(self.foodsInSeason[0]) are: \(nutrients)")
+                        
+                        completion(true)
+
+                    }
+                }
+                
+                
+            })
+            
+            
+
+
+
+        }
+    }
+    
     
     // MARK: Location and Time Getter Methods
 
@@ -372,7 +372,17 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
 
             let defaults = UserDefaults.standard
             defaults.set(state, forKey:"currentState")
+            print("CURRENT STATE: \(state)")
             self.state = state
+            self.setFoodsInSeason(completion: { success in
+                
+                if success {
+                    print("setting was successful")
+                } else {
+                    print("setting was not successful")
+                }
+                
+            })
         }
         self.present(statePickerView, animated: true, completion: nil)
 
@@ -405,6 +415,15 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
                         if let state = placemark?.administrativeArea {
                             // set state
                             self.state = state.longStateName()
+                            self.setFoodsInSeason(completion: { success in
+                                
+                                if success {
+                                    print("setting was successful")
+                                } else {
+                                    print("setting was not successful")
+                                }
+                                
+                            })
                             return
                             
                         }
@@ -428,7 +447,11 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
         } else if err.code == CLError.headingFailure {
             couldNotFindLocationError(view:self)
         } else if err.code == CLError.denied {
-            couldNotFindLocationError(view:self)
+
+            if ((UserDefaults.standard.string(forKey: "currentState")?.isEmpty) == nil) {
+                couldNotFindLocationError(view:self)
+            }
+            
         }
 
     
@@ -460,6 +483,15 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
                     if let state = defaults.string(forKey: "currentState") {
                         print("current state: \(state)")
                         self.state = state
+                        self.setFoodsInSeason(completion: { success in
+                            
+                            if success {
+                                print("setting was successful")
+                            } else {
+                                print("setting was not successful")
+                            }
+                            
+                        })
                     } else {
                         presentPickerView()
                     }
