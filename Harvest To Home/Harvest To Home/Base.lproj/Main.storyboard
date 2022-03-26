@@ -160,7 +160,7 @@
                                 </prototypes>
                             </tableView>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="h4e-2G-IjU">
-                                <rect key="frame" x="0.0" y="539" width="414" height="256"/>
+                                <rect key="frame" x="0.0" y="539" width="414" height="305"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </tableView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Seasonal Fruits and Veggies" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Y3f-YJ-Vko">
@@ -218,10 +218,8 @@
                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     </tabBar>
                     <connections>
-                        <segue destination="PtY-mv-emh" kind="relationship" relationship="viewControllers" id="Du8-FM-Rwu"/>
                         <segue destination="VP7-RR-NqZ" kind="relationship" relationship="viewControllers" id="85J-gw-ezM"/>
                         <segue destination="ZI0-hm-PIG" kind="relationship" relationship="viewControllers" id="HfX-LR-yJs"/>
-                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="viewControllers" id="HTS-rD-xff"/>
                     </connections>
                 </tabBarController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="OaP-Bl-cb6" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
