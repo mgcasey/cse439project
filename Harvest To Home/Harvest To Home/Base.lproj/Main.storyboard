@@ -28,7 +28,7 @@
         <!--Foods-->
         <scene sceneID="iXZ-Ke-mnw">
             <objects>
-                <viewController id="udo-OZ-egj" sceneMemberID="viewController">
+                <viewController id="udo-OZ-egj" customClass="FoodListVC" customModule="Harvest_To_Home" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="nNS-c9-6CQ">
                         <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -37,7 +37,7 @@
                                 <rect key="frame" x="0.0" y="200" width="414" height="591"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="100" id="A5s-tB-x7e">
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="Food" rowHeight="100" id="A5s-tB-x7e" customClass="FoodCell" customModule="Harvest_To_Home" customModuleProvider="target">
                                         <rect key="frame" x="0.0" y="44.5" width="414" height="100"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="A5s-tB-x7e" id="iFw-gL-bzc">
@@ -56,36 +56,20 @@
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Nutrition" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="r97-0U-yuK">
-                                                    <rect key="frame" x="214" y="11" width="66" height="21"/>
-                                                    <constraints>
-                                                        <constraint firstAttribute="height" constant="21" id="qS6-7j-gfh"/>
-                                                    </constraints>
-                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                                    <nil key="textColor"/>
-                                                    <nil key="highlightedColor"/>
-                                                </label>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Percentages" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qpb-6y-neD">
-                                                    <rect key="frame" x="214" y="40" width="96" height="21"/>
-                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                                    <nil key="textColor"/>
-                                                    <nil key="highlightedColor"/>
-                                                </label>
                                             </subviews>
                                             <constraints>
                                                 <constraint firstItem="yDv-sb-5jS" firstAttribute="leading" secondItem="LiA-KC-RpM" secondAttribute="trailing" constant="30" id="4EQ-Qh-mHR"/>
                                                 <constraint firstItem="LiA-KC-RpM" firstAttribute="centerY" secondItem="iFw-gL-bzc" secondAttribute="centerY" id="6uv-v3-aUX"/>
-                                                <constraint firstItem="qpb-6y-neD" firstAttribute="top" secondItem="r97-0U-yuK" secondAttribute="bottom" constant="8" id="DZ6-9u-Zga"/>
                                                 <constraint firstItem="LiA-KC-RpM" firstAttribute="leading" secondItem="iFw-gL-bzc" secondAttribute="leadingMargin" id="USN-oG-9iF"/>
                                                 <constraint firstItem="LiA-KC-RpM" firstAttribute="centerY" secondItem="yDv-sb-5jS" secondAttribute="centerY" id="UuS-eE-zcb"/>
                                                 <constraint firstItem="yDv-sb-5jS" firstAttribute="top" secondItem="iFw-gL-bzc" secondAttribute="topMargin" constant="28" id="awY-yB-nzS"/>
-                                                <constraint firstItem="qpb-6y-neD" firstAttribute="leading" secondItem="yDv-sb-5jS" secondAttribute="trailing" constant="39" id="b2j-Ud-RAF"/>
-                                                <constraint firstItem="LiA-KC-RpM" firstAttribute="centerY" secondItem="qpb-6y-neD" secondAttribute="centerY" id="ddV-WN-lUJ"/>
-                                                <constraint firstItem="r97-0U-yuK" firstAttribute="top" secondItem="iFw-gL-bzc" secondAttribute="topMargin" id="lrI-Ak-auZ"/>
                                                 <constraint firstItem="LiA-KC-RpM" firstAttribute="top" secondItem="iFw-gL-bzc" secondAttribute="topMargin" constant="-6" id="s42-Bg-U1g"/>
-                                                <constraint firstItem="r97-0U-yuK" firstAttribute="leading" secondItem="qpb-6y-neD" secondAttribute="leading" id="zzW-CP-N60"/>
                                             </constraints>
                                         </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="foodImage" destination="LiA-KC-RpM" id="jgl-wY-th5"/>
+                                            <outlet property="foodName" destination="yDv-sb-5jS" id="X5o-Us-VlZ"/>
+                                        </connections>
                                     </tableViewCell>
                                 </prototypes>
                             </tableView>
@@ -113,7 +97,7 @@
                                 <state key="normal" title="Button"/>
                             </button>
                             <searchBar contentMode="redraw" translatesAutoresizingMaskIntoConstraints="NO" id="6Ap-PJ-FGT">
-                                <rect key="frame" x="0.0" y="96" width="414" height="44"/>
+                                <rect key="frame" x="0.0" y="140" width="414" height="0.0"/>
                                 <textInputTraits key="textInputTraits"/>
                             </searchBar>
                         </subviews>
@@ -141,10 +125,14 @@
                         </constraints>
                     </view>
                     <tabBarItem key="tabBarItem" title="Foods" image="rectangle.3.group" catalog="system" id="S9a-Kw-5q8"/>
+                    <navigationItem key="navigationItem" id="kA8-UH-HNi"/>
+                    <connections>
+                        <outlet property="foodTableView" destination="olv-ft-9yk" id="jbW-Ct-nVC"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="6Eq-ab-WeT" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-2486" y="1623"/>
+            <point key="canvasLocation" x="-2432" y="1623"/>
         </scene>
         <!--Home-->
         <scene sceneID="BRJ-kj-PtS">
@@ -172,7 +160,7 @@
                                 </prototypes>
                             </tableView>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="h4e-2G-IjU">
-                                <rect key="frame" x="0.0" y="539" width="414" height="256"/>
+                                <rect key="frame" x="0.0" y="539" width="414" height="305"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </tableView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Seasonal Fruits and Veggies" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Y3f-YJ-Vko">
@@ -218,7 +206,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Bmo-Jb-unG" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-3178" y="1623"/>
+            <point key="canvasLocation" x="-4117" y="1623"/>
         </scene>
         <!--Tab Bar Controller-->
         <scene sceneID="jxS-CS-JQp">
@@ -230,10 +218,8 @@
                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     </tabBar>
                     <connections>
-                        <segue destination="PtY-mv-emh" kind="relationship" relationship="viewControllers" id="Du8-FM-Rwu"/>
-                        <segue destination="udo-OZ-egj" kind="relationship" relationship="viewControllers" id="y4A-oF-gah"/>
+                        <segue destination="VP7-RR-NqZ" kind="relationship" relationship="viewControllers" id="85J-gw-ezM"/>
                         <segue destination="ZI0-hm-PIG" kind="relationship" relationship="viewControllers" id="HfX-LR-yJs"/>
-                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="viewControllers" id="HTS-rD-xff"/>
                     </connections>
                 </tabBarController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="OaP-Bl-cb6" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -409,6 +395,23 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Siy-V4-17m" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="-1601.449275362319" y="1622.5446428571429"/>
+        </scene>
+        <!--Foods-->
+        <scene sceneID="mIo-Eh-VT7">
+            <objects>
+                <navigationController id="VP7-RR-NqZ" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Foods" image="rectangle.3.group" catalog="system" id="4pQ-Ew-9Wi"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="DtQ-eF-yzR">
+                        <rect key="frame" x="0.0" y="44" width="414" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="udo-OZ-egj" kind="relationship" relationship="rootViewController" id="BKb-bP-kB5"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="rpN-8R-acw" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-3304" y="1623"/>
         </scene>
     </scenes>
     <resources>
