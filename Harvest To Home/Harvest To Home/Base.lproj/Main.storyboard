@@ -97,7 +97,7 @@
                                 <state key="normal" title="Button"/>
                             </button>
                             <searchBar contentMode="redraw" translatesAutoresizingMaskIntoConstraints="NO" id="6Ap-PJ-FGT">
-                                <rect key="frame" x="0.0" y="96" width="414" height="44"/>
+                                <rect key="frame" x="0.0" y="140" width="414" height="0.0"/>
                                 <textInputTraits key="textInputTraits"/>
                             </searchBar>
                         </subviews>
@@ -125,13 +125,14 @@
                         </constraints>
                     </view>
                     <tabBarItem key="tabBarItem" title="Foods" image="rectangle.3.group" catalog="system" id="S9a-Kw-5q8"/>
+                    <navigationItem key="navigationItem" id="kA8-UH-HNi"/>
                     <connections>
                         <outlet property="foodTableView" destination="olv-ft-9yk" id="jbW-Ct-nVC"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="6Eq-ab-WeT" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-2486" y="1623"/>
+            <point key="canvasLocation" x="-2432" y="1623"/>
         </scene>
         <!--Home-->
         <scene sceneID="BRJ-kj-PtS">
@@ -205,7 +206,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Bmo-Jb-unG" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-3178" y="1623"/>
+            <point key="canvasLocation" x="-4117" y="1623"/>
         </scene>
         <!--Tab Bar Controller-->
         <scene sceneID="jxS-CS-JQp">
@@ -218,7 +219,7 @@
                     </tabBar>
                     <connections>
                         <segue destination="PtY-mv-emh" kind="relationship" relationship="viewControllers" id="Du8-FM-Rwu"/>
-                        <segue destination="udo-OZ-egj" kind="relationship" relationship="viewControllers" id="y4A-oF-gah"/>
+                        <segue destination="VP7-RR-NqZ" kind="relationship" relationship="viewControllers" id="85J-gw-ezM"/>
                         <segue destination="ZI0-hm-PIG" kind="relationship" relationship="viewControllers" id="HfX-LR-yJs"/>
                         <segue destination="BYZ-38-t0r" kind="relationship" relationship="viewControllers" id="HTS-rD-xff"/>
                     </connections>
@@ -396,6 +397,23 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Siy-V4-17m" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="-1601.449275362319" y="1622.5446428571429"/>
+        </scene>
+        <!--Foods-->
+        <scene sceneID="mIo-Eh-VT7">
+            <objects>
+                <navigationController id="VP7-RR-NqZ" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Foods" image="rectangle.3.group" catalog="system" id="4pQ-Ew-9Wi"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="DtQ-eF-yzR">
+                        <rect key="frame" x="0.0" y="44" width="414" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="udo-OZ-egj" kind="relationship" relationship="rootViewController" id="BKb-bP-kB5"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="rpN-8R-acw" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-3304" y="1623"/>
         </scene>
     </scenes>
     <resources>

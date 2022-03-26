@@ -232,9 +232,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                 // should i have main inside a completion block?
                 DispatchQueue.main.async {
                     print("Foods in season: \(self.foodsInSeason)")
-                    let nutrients = self.getFoodNutrientData(forFood: self.foodsInSeason[0])
-                    print("nutrients for \(self.foodsInSeason[0]) are: \(nutrients)")
-                    
+                                        
                     completion(true)
 
                 }
@@ -273,6 +271,32 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         
         return food
     }
+    
+    /// When a row is clicked then generate the recipe details page
+    /// - Parameters:
+    ///   - tableView: tableview
+    ///   - indexPath: index path
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        
+        if self.foodsInSeason.count > 0 {
+            let detailedFood = DetailedFood()
+            detailedFood.dFoodName = self.foodsInSeason[indexPath.row]
+            
+            let lowerCasedFood = self.foodsInSeason[indexPath.row].lowercased()
+            if let foodImage = UIImage(named: lowerCasedFood){
+                detailedFood.dFoodImage = foodImage
+            } else{
+                detailedFood.dFoodImage = UIImage(named:"defaultFood")!
+            }
+            
+            detailedFood.dSearchNutrientArray = self.getFoodNutrientData(forFood: self.foodsInSeason[indexPath.row] )
+
+            navigationController?.pushViewController(detailedFood, animated: true)
+        }
+    }
+    
+    
+    // MARK: Location Picker Method
     
     
     /// This function presents the SwiftUI view LocationPickerView so that the user can select the state for which they want
