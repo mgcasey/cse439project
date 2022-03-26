@@ -102,7 +102,7 @@ class DetailedRecipe: UIViewController {
         view.addSubview(scrollView)
 //        view.addConstraint(stack.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor))
 //        view.addConstraint(stack.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor))
-//        view.addConstraint(stack.widthAnchor.constraint(equalTo: scrollView.widthAnchor))
+        view.addConstraint(stack.widthAnchor.constraint(equalTo: scrollView.widthAnchor))
         self.view.bringSubviewToFront(scrollView)
 
     }
