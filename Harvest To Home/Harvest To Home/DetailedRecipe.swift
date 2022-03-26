@@ -22,7 +22,6 @@ class DetailedRecipe: UIViewController {
     var recipeId: Int = 0
     let apiKey = "a5c5ba3605644bdda0cdd175fcd4416f"
     var recipeDetailsData: RecipeDetails?
-    let stack = UIStackView()
     
     @IBOutlet weak var recipeTitle: UILabel!
     @IBOutlet weak var recipeImage: UIImageView!
@@ -31,7 +30,8 @@ class DetailedRecipe: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = UIColor.systemBackground
-        
+        print("IN RECIPE DETAILS")
+
         DispatchQueue.global(qos: .userInitiated).async {
             self.fetchDetailedRecipeInfo()
             DispatchQueue.main.async {
@@ -51,8 +51,15 @@ class DetailedRecipe: UIViewController {
         let imageView = UIImageView(frame: theImageFrame)
         imageView.contentMode = .scaleAspectFit
         imageView.image = image
-        
+        imageView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(imageView)
+        let constraints = [
+//            imageView.widthAnchor.constraint(equalTo: view.widthAnchor),
+            imageView.topAnchor.constraint(equalTo: view.topAnchor),
+            imageView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            imageView.trailingAnchor.constraint(equalTo: view.leadingAnchor)
+        ]
+        NSLayoutConstraint.activate(constraints)
         self.view.sendSubviewToBack(imageView)
         return 20 + theImageFrame.height
     }
@@ -86,9 +93,18 @@ class DetailedRecipe: UIViewController {
         scrollView.layer.cornerRadius = 30
         scrollView.backgroundColor = .systemBackground
 //        scrollView.setContentOffset(CGPoint(x: view.frame.midX, y: currentObjectHeight - 100), animated: true)
-
+        
 
         var currentHeight: CGFloat = 0
+        view.addSubview(scrollView)
+        let constraints = [
+//            imageView.widthAnchor.constraint(equalTo: view.widthAnchor),
+            scrollView.widthAnchor.constraint(equalTo: view.safeAreaLayoutGuide.widthAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor)
+        ]
+        NSLayoutConstraint.activate(constraints)
         currentHeight = setupTitle(currentObjectHeight: currentHeight, scrollView: scrollView)
         currentHeight = createSummary(currentObjectHeight: currentHeight, scrollView: scrollView)
         currentHeight = createServingsAndTime(currentObjectHeight: currentHeight, scrollView: scrollView)
@@ -99,20 +115,20 @@ class DetailedRecipe: UIViewController {
         
         scrollView.contentSize = CGSize(width: view.frame.width, height: currentObjectHeight + currentHeight)
         scrollView.isScrollEnabled = true
-        view.addSubview(scrollView)
+        
 //        view.addConstraint(stack.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor))
 //        view.addConstraint(stack.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor))
-        view.addConstraint(stack.widthAnchor.constraint(equalTo: scrollView.widthAnchor))
+//        view.addConstraint(stack.widthAnchor.constraint(equalTo: scrollView.widthAnchor))
         self.view.bringSubviewToFront(scrollView)
 
     }
     
     func setupTitle(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
-        let theTextFrame = CGRect(x: 0, y: currentObjectHeight, width: view.frame.width, height: 30)
+        let theTextFrame = CGRect(x: 0, y: currentObjectHeight + 10, width: view.frame.width, height: 50)
         let textView = UILabel(frame: theTextFrame)
         textView.text = name
         textView.textAlignment = .center
-        textView.font = textView.font.withSize(20)
+        textView.font = UIFont(name: "San Fransisco Bold", size: 16)
         scrollView.addSubview(textView)
         return currentObjectHeight + textView.frame.height
     }
@@ -152,19 +168,19 @@ class DetailedRecipe: UIViewController {
     ///   - scrollView: the scrollable container to put the stack in
     /// - Returns: The new height that the current components take up so the place to put the next component can be determined
     func createServingsAndTime(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
-        
+        let stack = UIStackView()
+        stack.translatesAutoresizingMaskIntoConstraints = false
         stack.axis = .horizontal
-        stack.alignment = .center
-        stack.distribution = .fillEqually
-        stack.translatesAutoresizingMaskIntoConstraints = true
-        
+        stack.alignment = .fill
+        stack.distribution = .equalCentering
 
         stack.backgroundColor = UIColor.blue
         
         var returnHeight: CGFloat = currentObjectHeight
+        let textFrame = CGRect(x: 10, y: currentObjectHeight, width: (scrollView.frame.width - 20)/2, height: 30)
+        let textView = UITextView(frame: textFrame)
         if let minutes = recipeDetailsData?.readyInMinutes {
-            let textFrame = CGRect(x: 10, y: currentObjectHeight, width: (scrollView.frame.width - 20)/2, height: 30)
-            let textView = UITextView(frame: textFrame)
+            
             textView.text = "\(minutes) minutes"
             textView.font?.withSize(14)
             textView.isUserInteractionEnabled = false
@@ -173,30 +189,45 @@ class DetailedRecipe: UIViewController {
             textView.sizeToFit()
 //            stack.addArrangedSubview(textView)
             textView.backgroundColor = UIColor.red
-            stack.addSubview(textView)
             returnHeight += textView.frame.height
         }
+        let textFrame2 = CGRect(x: 10, y: currentObjectHeight, width: (scrollView.frame.width - 20)/2, height: 30)
+        let textView2 = UITextView(frame: textFrame2)
         if let servings = recipeDetailsData?.servings {
-            let textFrame = CGRect(x: 10, y: currentObjectHeight, width: (scrollView.frame.width - 20)/2, height: 30)
-            let textView = UITextView(frame: textFrame)
-            textView.text = "\(servings) servings"
-            textView.font?.withSize(14)
-            textView.isUserInteractionEnabled = false
-            textView.isEditable = false
-            textView.textContainer.lineBreakMode = .byWordWrapping
-            textView.sizeToFit()
-            textView.backgroundColor = UIColor.green
+            
+            textView2.text = "\(servings) servings"
+            textView2.font?.withSize(14)
+            textView2.isUserInteractionEnabled = false
+            textView2.isEditable = false
+            textView2.textContainer.lineBreakMode = .byWordWrapping
+            textView2.sizeToFit()
+            textView2.backgroundColor = UIColor.green
 
 //            stack.addArrangedSubview(textView)
-            stack.addSubview(textView)
-            returnHeight += textView.frame.height
+            
+            returnHeight += textView2.frame.height
         }
-        
-        
+        textView.translatesAutoresizingMaskIntoConstraints = false
+        textView2.translatesAutoresizingMaskIntoConstraints = false
+
+        stack.addSubview(textView)
+        stack.addSubview(textView2)
 //        stack. = scrollView.leadingAnchor
 //        stack.trailingAnchor = scrollView.trailingAnchor
+        stack.contentMode = .scaleAspectFill
         scrollView.addSubview(stack)
         
+        let constraints = [
+//            imageView.widthAnchor.constraint(equalTo: view.widthAnchor),
+//            stack.widthAnchor.constraint(equalTo: view.widthAnchor),
+            stack.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            textView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            textView.trailingAnchor.constraint(equalTo: textView2.leadingAnchor),
+            textView2.trailingAnchor.constraint(equalTo: view.trailingAnchor)
+        ]
+        
+        NSLayoutConstraint.activate(constraints)
         return returnHeight
     }
     
@@ -208,11 +239,11 @@ class DetailedRecipe: UIViewController {
     ///   - scrollView: scrollable container to add label to
     /// - Returns: The new height that the current components take up so the place to put the next component can be determined
     func createLabel(labelText: String, currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
-        let labelFrame = CGRect(x: 10, y: currentObjectHeight, width: scrollView.frame.width - 20, height: 30)
+        let labelFrame = CGRect(x: 10, y: currentObjectHeight + 10, width: scrollView.frame.width - 20, height: 30)
         let labelTextView = UITextView(frame: labelFrame)
         labelTextView.text = labelText
         labelTextView.font = UIFont.boldSystemFont(ofSize: 16)
-        labelTextView.isScrollEnabled = true
+        labelTextView.isScrollEnabled = false
         labelTextView.isUserInteractionEnabled = true
         labelTextView.isEditable = false
         labelTextView.textContainer.lineBreakMode = .byWordWrapping

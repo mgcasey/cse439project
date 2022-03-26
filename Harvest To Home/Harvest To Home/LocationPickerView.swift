@@ -36,7 +36,7 @@ struct LocationPickerView: View {
             }
             
         }
-        .pickerStyle(.wheel)
+//        .pickerStyle(.wheel)
         
         Text("Current state: **\(selectedState)**").font(.system(size: 30)).foregroundColor(Color.black)
         
