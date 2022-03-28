@@ -225,17 +225,19 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
 //        }
         self.getFoodsInSeason(forState: self.state, currentMonth: self.currentMonth, completion: {foods in
             self.foodsInSeason = foods
+            FoodInfo.sharedInstance.foodsInSeason = foods
             if self.foodsInSeason.isEmpty {
                 noFoodsInSeasonError(view: self)
                 completion(false)
             } else {
                 // should i have main inside a completion block?
-                DispatchQueue.main.async {
-                    print("Foods in season: \(self.foodsInSeason)")
-                                        
-                    completion(true)
-
-                }
+                completion(true)
+//                DispatchQueue.main.async {
+//                    print("Foods in season: \(self.foodsInSeason)")
+//
+//                    completion(true)
+//
+//                }
             }
             
             
@@ -321,6 +323,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             defaults.set(state, forKey:"currentState")
             print("CURRENT STATE: \(state)")
             self.state = state
+            FoodInfo.sharedInstance.currentState = state
             self.setFoodsInSeason(completion: { success in
                 
                 if success {
@@ -362,6 +365,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                         if let state = placemark?.administrativeArea {
                             // set state
                             self.state = state.longStateName()
+                            FoodInfo.sharedInstance.currentState = state.longStateName()
                             self.setFoodsInSeason(completion: { success in
                                 
                                 if success {
@@ -431,6 +435,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                     if let state = defaults.string(forKey: "currentState") {
                         print("current state: \(state)")
                         self.state = state
+                        FoodInfo.sharedInstance.currentState = state
                         self.setFoodsInSeason(completion: { success in
                             
                             if success {
