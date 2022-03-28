@@ -51,15 +51,15 @@ class DetailedRecipe: UIViewController {
         let imageView = UIImageView(frame: theImageFrame)
         imageView.contentMode = .scaleAspectFit
         imageView.image = image
-        imageView.translatesAutoresizingMaskIntoConstraints = false
+        imageView.translatesAutoresizingMaskIntoConstraints = true
         view.addSubview(imageView)
-        let constraints = [
-//            imageView.widthAnchor.constraint(equalTo: view.widthAnchor),
-            imageView.topAnchor.constraint(equalTo: view.topAnchor),
-            imageView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            imageView.trailingAnchor.constraint(equalTo: view.leadingAnchor)
-        ]
-        NSLayoutConstraint.activate(constraints)
+//        let constraints = [
+////            imageView.widthAnchor.constraint(equalTo: view.widthAnchor),
+//            imageView.topAnchor.constraint(equalTo: view.topAnchor),
+//            imageView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+//            imageView.trailingAnchor.constraint(equalTo: view.leadingAnchor)
+//        ]
+//        NSLayoutConstraint.activate(constraints)
         self.view.sendSubviewToBack(imageView)
         return 20 + theImageFrame.height
     }
@@ -207,8 +207,8 @@ class DetailedRecipe: UIViewController {
             
             returnHeight += textView2.frame.height
         }
-        textView.translatesAutoresizingMaskIntoConstraints = false
-        textView2.translatesAutoresizingMaskIntoConstraints = false
+        textView.translatesAutoresizingMaskIntoConstraints = true
+        textView2.translatesAutoresizingMaskIntoConstraints = true
 
         stack.addSubview(textView)
         stack.addSubview(textView2)
@@ -217,17 +217,23 @@ class DetailedRecipe: UIViewController {
         stack.contentMode = .scaleAspectFill
         scrollView.addSubview(stack)
         
-        let constraints = [
-//            imageView.widthAnchor.constraint(equalTo: view.widthAnchor),
-//            stack.widthAnchor.constraint(equalTo: view.widthAnchor),
-            stack.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            stack.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            textView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            textView.trailingAnchor.constraint(equalTo: textView2.leadingAnchor),
-            textView2.trailingAnchor.constraint(equalTo: view.trailingAnchor)
-        ]
-        
-        NSLayoutConstraint.activate(constraints)
+//        let constraints = [
+////            imageView.widthAnchor.constraint(equalTo: view.widthAnchor),
+////            stack.widthAnchor.constraint(equalTo: view.widthAnchor),
+//            stack.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+//            stack.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+//            textView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+//            textView.trailingAnchor.constraint(equalTo: textView2.leadingAnchor),
+//            textView2.trailingAnchor.constraint(equalTo: view.trailingAnchor)
+//        ]
+//
+//        NSLayoutConstraint.activate(constraints)
+        view.addConstraint(stack.leadingAnchor.constraint(equalTo: view.leadingAnchor))
+        view.addConstraint(stack.trailingAnchor.constraint(equalTo: view.trailingAnchor))
+//
+//        view.addConstraint(textView.leadingAnchor.constraint(equalTo: view.leadingAnchor))
+//        view.addConstraint(textView.trailingAnchor.constraint(equalTo: textView2.leadingAnchor))
+//        view.addConstraint(textView2.trailingAnchor.constraint(equalTo: view.trailingAnchor))
         return returnHeight
     }
     
