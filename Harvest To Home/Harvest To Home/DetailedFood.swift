@@ -37,7 +37,7 @@ class DetailedFood: UIViewController {
         
         let foodTextView = UITextView()
         foodTextView.text = "Nutritional facts for: \(dFoodName)"
-        foodTextView.font = UIFont.boldSystemFont(ofSize: 20)
+        foodTextView.font = .preferredFont(forTextStyle: .title2)
         foodTextView.translatesAutoresizingMaskIntoConstraints = false
         foodTextView.textAlignment = .center
         foodTextView.isEditable = false

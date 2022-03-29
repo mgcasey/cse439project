@@ -40,14 +40,14 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         setCurrentMonth()
         setState()
         
-        DispatchQueue.global(qos: .userInitiated).async {
-            self.setCurrentMonth()
-            self.setState()
-//            DispatchQueue.main.async {
-//                self.foodTableView.reloadData()
-////                self.spinner.stopAnimating()
-//            }
-        }
+//        DispatchQueue.global(qos: .userInitiated).async {
+//            self.setCurrentMonth()
+//            self.setState()
+////            DispatchQueue.main.async {
+////                self.foodTableView.reloadData()
+//////                self.spinner.stopAnimating()
+////            }
+//        }
     }
     
     // MARK: Firebase Methods
@@ -395,6 +395,8 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                 couldNotFindLocationError(view:self)
 
             })
+        } else {
+            couldNotFindLocationError(view:self)
         }
     }
     
@@ -414,7 +416,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             if ((UserDefaults.standard.string(forKey: "currentState")?.isEmpty) == nil) {
                 couldNotFindLocationError(view:self)
             }
-            
+
         }
 
     
@@ -467,6 +469,17 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         @unknown default:
             // handle other cases
             self.state = "Missouri"
+            self.setFoodsInSeason(completion: { success in
+                
+                if success {
+                    print("setting was successful")
+                    self.foodTableView.reloadData()
+                    
+                } else {
+                    print("setting was not successful")
+                }
+                
+            })
 //            couldNotFindLocationError(view: self)
         }
     }
