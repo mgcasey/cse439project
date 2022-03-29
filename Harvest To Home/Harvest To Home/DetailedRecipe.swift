@@ -128,7 +128,8 @@ class DetailedRecipe: UIViewController {
         let textView = UILabel(frame: theTextFrame)
         textView.text = name
         textView.textAlignment = .center
-        textView.font = UIFont(name: "San Fransisco Bold", size: 16)
+//        textView.font = UIFont(name: "San Fransisco Bold", size: 16)
+        textView.font = .preferredFont(forTextStyle: .title1)
         scrollView.addSubview(textView)
         return currentObjectHeight + textView.frame.height
     }
@@ -144,7 +145,10 @@ class DetailedRecipe: UIViewController {
             let textFrame = CGRect(x: 10, y: currentObjectHeight, width: scrollView.frame.width - 20, height: 30)
             let textView = UITextView(frame: textFrame)
             textView.text = filterSummaryText(summaryText: summary)
-            textView.font?.withSize(16)
+//            textView.font?.withSize(16)
+            if textView.font != nil {
+                textView.font = .preferredFont(forTextStyle: .body)
+            }
             textView.isUserInteractionEnabled = false
             textView.isEditable = false
             textView.textContainer.lineBreakMode = .byWordWrapping
@@ -184,7 +188,8 @@ class DetailedRecipe: UIViewController {
             let textFrame = CGRect(x: 50, y: currentObjectHeight, width: (scrollView.frame.width - 80)/2, height: 30)
             let textView = UITextView(frame: textFrame)
             textView.text = "\(minutes) minutes"
-            textView.font?.withSize(14)
+//            textView.font?.withSize(14)
+            textView.font = .preferredFont(forTextStyle: .body)
             textView.isUserInteractionEnabled = false
             textView.isEditable = false
             textView.textContainer.lineBreakMode = .byWordWrapping
@@ -203,7 +208,8 @@ class DetailedRecipe: UIViewController {
             let textFrame2 = CGRect(x: (scrollView.frame.width - 80)/2 + 50, y: currentObjectHeight, width: (scrollView.frame.width - 60)/2, height: 30)
             let textView2 = UITextView(frame: textFrame2)
             textView2.text = "\(servings) servings"
-            textView2.font?.withSize(14)
+//            textView2.font?.withSize(14)
+            textView2.font = .preferredFont(forTextStyle: .body)
             textView2.isUserInteractionEnabled = false
             textView2.isEditable = false
             textView2.textContainer.lineBreakMode = .byWordWrapping
@@ -226,7 +232,8 @@ class DetailedRecipe: UIViewController {
         let labelFrame = CGRect(x: 10, y: currentObjectHeight + 10, width: scrollView.frame.width - 20, height: 30)
         let labelTextView = UITextView(frame: labelFrame)
         labelTextView.text = labelText
-        labelTextView.font = UIFont.boldSystemFont(ofSize: 16)
+//        labelTextView.font = UIFont.boldSystemFont(ofSize: 16)
+        labelTextView.font = .preferredFont(forTextStyle: .title2)
         labelTextView.isScrollEnabled = false
         labelTextView.isUserInteractionEnabled = true
         labelTextView.isEditable = false
@@ -263,7 +270,8 @@ class DetailedRecipe: UIViewController {
                         textView.text = "\(ingredient.name ?? emptyString)"
                     }
                     
-                    textView.font?.withSize(14)
+//                    textView.font?.withSize(14)
+                    textView.font = .preferredFont(forTextStyle: .body)
                     textView.translatesAutoresizingMaskIntoConstraints = true
                     textView.sizeToFit()
                     textView.isScrollEnabled = false
@@ -293,7 +301,8 @@ class DetailedRecipe: UIViewController {
                     let ingredientStepFrame = CGRect(x: 10, y: stepHeight + 10, width: scrollView.frame.width - 20, height: 20)
                     let textView = UITextView(frame: ingredientStepFrame)
                     textView.text = "\(step.number). \(step.step)"
-                    textView.font?.withSize(14)
+                    textView.font = .preferredFont(forTextStyle: .body)
+//                    textView.font?.withSize(14)
                     textView.translatesAutoresizingMaskIntoConstraints = true
                     textView.sizeToFit()
                     textView.isScrollEnabled = false
@@ -309,7 +318,8 @@ class DetailedRecipe: UIViewController {
                 let instructionsFrame = CGRect(x: 10, y: 0, width: scrollView.frame.width - 20, height: 20)
                 let textView = UITextView(frame: instructionsFrame)
                 textView.text = "\(instructions)"
-                textView.font?.withSize(14)
+//                textView.font?.withSize(14)
+                textView.font = .preferredFont(forTextStyle: .body)
                 textView.translatesAutoresizingMaskIntoConstraints = true
                 textView.sizeToFit()
                 textView.isScrollEnabled = false
