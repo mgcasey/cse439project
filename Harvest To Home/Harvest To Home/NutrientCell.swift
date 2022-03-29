@@ -9,15 +9,70 @@ import UIKit
 
 class NutrientCell: UITableViewCell {
 
-    override func awakeFromNib() {
-        super.awakeFromNib()
-        // Initialization code
+    let myView = UIView()
+    var nutrientBar = UIView()
+    var nutrientName = UILabel()
+    var nutrientValueAndUnits = UILabel()
+    var nutrientDailyValues = UILabel()
+    
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
+        super.init(style: style, reuseIdentifier: reuseIdentifier)
+        addSubview(myView)
+        addSubview(nutrientBar)
+        addSubview(nutrientName)
+        addSubview(nutrientValueAndUnits)
+        addSubview(nutrientDailyValues)
+        
+        configureBaseLayer()
+        configureNutrientBar()
+        configureNutrientName()
+        configureNutrientValues()
     }
-
-    override func setSelected(_ selected: Bool, animated: Bool) {
-        super.setSelected(selected, animated: animated)
-
-        // Configure the view for the selected state
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
     }
-
+    func configureBaseLayer(){
+        myView.translatesAutoresizingMaskIntoConstraints = false
+        myView.leadingAnchor.constraint(equalTo: leadingAnchor).isActive = true
+        myView.trailingAnchor.constraint(equalTo: trailingAnchor).isActive = true
+        myView.bottomAnchor.constraint(equalTo: bottomAnchor).isActive = true
+        myView.topAnchor.constraint(equalTo: topAnchor).isActive = true
+        //myView.backgroundColor = UIColor.blue
+    }
+    func configureNutrientBar(){
+        nutrientBar.layer.cornerRadius = 10
+        nutrientBar.clipsToBounds = true
+        
+        nutrientBar.translatesAutoresizingMaskIntoConstraints = false
+        nutrientBar.bottomAnchor.constraint(equalTo: myView.bottomAnchor).isActive = true
+        nutrientBar.centerXAnchor.constraint(equalTo: centerXAnchor).isActive = true
+        nutrientBar.heightAnchor.constraint(equalTo: myView.heightAnchor, multiplier: 0.4).isActive = true
+        nutrientBar.widthAnchor.constraint(equalTo: myView.widthAnchor, multiplier: 0.9).isActive = true
+        
+        nutrientBar.backgroundColor = UIColor.black
+    }
+    func configureNutrientName(){
+        nutrientName.numberOfLines = 0
+        nutrientName.adjustsFontSizeToFitWidth = true
+        
+        nutrientName.translatesAutoresizingMaskIntoConstraints = false
+        nutrientName.leftAnchor.constraint(equalTo: nutrientBar.leftAnchor).isActive = true
+        nutrientName.heightAnchor.constraint(equalToConstant: 30).isActive = true
+        nutrientName.topAnchor.constraint(equalTo: myView.topAnchor, constant: 5).isActive=true
+    }
+    func configureNutrientValues(){
+        nutrientValueAndUnits.numberOfLines = 0
+        nutrientValueAndUnits.adjustsFontSizeToFitWidth = true
+        
+        nutrientValueAndUnits.translatesAutoresizingMaskIntoConstraints = false
+        nutrientValueAndUnits.rightAnchor.constraint(equalTo: nutrientBar.rightAnchor).isActive = true
+        nutrientValueAndUnits.heightAnchor.constraint(equalToConstant: 30).isActive = true
+        nutrientValueAndUnits.topAnchor.constraint(equalTo: myView.topAnchor, constant: 5).isActive=true
+    }
+    func setBarAndLabels(name: String, unitValues: String, dailyValues: String){
+        nutrientName.text = name
+        //nutrientPercentage = division
+        nutrientValueAndUnits.text = unitValues
+        nutrientDailyValues.text = dailyValues
+    }
 }
