@@ -26,6 +26,9 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     var foodsInSeason: [String] = []
     lazy var geocoder = CLGeocoder()
     let locationManager = CLLocationManager()
+    var nutrientList: [String] = []
+    var nutrientUnitList: [String] = []
+    var nutrientValueList: [String] = []
     
     
     override func viewDidLoad() {
@@ -300,7 +303,18 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                 detailedFood.dFoodImage = UIImage(named: "defaultFood")!
             }
             
-            detailedFood.dSearchNutrientArray = self.getFoodNutrientData(forFood: self.foodsInSeason[indexPath.row] )
+            let allNutrients = self.getFoodNutrientData(forFood: self.foodsInSeason[indexPath.row] )
+            
+            for nutrient in allNutrients{
+                nutrientList.append(nutrient.nutrientName)
+                nutrientUnitList.append(nutrient.unitName)
+                let valueWithStringFormat: String = String(format: "%.1f", nutrient.value)
+                nutrientValueList.append(valueWithStringFormat + " " + nutrient.unitName)
+            }
+            detailedFood.dNutrientList = nutrientList
+            detailedFood.dNutrientValueList = nutrientValueList
+            detailedFood.dNutrientUnitList = nutrientUnitList
+            detailedFood.dSearchNutrientArray = allNutrients
 
             navigationController?.pushViewController(detailedFood, animated: true)
         }
