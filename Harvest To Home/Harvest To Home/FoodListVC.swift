@@ -408,7 +408,8 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             print("error: \(err.localizedDescription)")
         } else if err.code == CLError.headingFailure {
             couldNotFindLocationError(view:self)
-        } else if err.code == CLError.denied {
+        }
+        else if err.code == CLError.denied {
 
             if ((UserDefaults.standard.string(forKey: "currentState")?.isEmpty) == nil) {
                 couldNotFindLocationError(view:self)

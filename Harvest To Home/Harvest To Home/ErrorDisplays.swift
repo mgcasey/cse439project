@@ -31,7 +31,7 @@ func couldNotFindLocationError(view: UIViewController) {
     let alertError = UIAlertController(title: "No Location Found", message: "We weren't able to find your location. Please use the state selector to choose your location.", preferredStyle: .alert)
     alertError.addAction(UIAlertAction(title: "OK", style: .default, handler: { (_) in
         
-        guard let vc = view as? ViewController else { return }
+        guard let vc = view as? FoodListVC else { return }
         
         vc.presentPickerView()
         
