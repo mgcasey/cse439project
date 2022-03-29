@@ -54,6 +54,7 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
             seasonal = seasonal + food.lowercased() + ",+"
         }
         seasonal = String(seasonal.dropLast(2))
+        seasonal = seasonal.replacingOccurrences(of: " ", with: "%20")
         
         let numberOfFoods = self.foodsInSeason.count
         let apiKey = "a5c5ba3605644bdda0cdd175fcd4416f"
