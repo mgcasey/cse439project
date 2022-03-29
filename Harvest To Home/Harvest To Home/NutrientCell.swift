@@ -49,7 +49,7 @@ class NutrientCell: UITableViewCell {
         nutrientBar.heightAnchor.constraint(equalTo: myView.heightAnchor, multiplier: 0.4).isActive = true
         nutrientBar.widthAnchor.constraint(equalTo: myView.widthAnchor, multiplier: 0.9).isActive = true
         
-        nutrientBar.backgroundColor = UIColor.black
+        nutrientBar.backgroundColor = UIColor.blue
     }
     func configureNutrientName(){
         nutrientName.numberOfLines = 0
