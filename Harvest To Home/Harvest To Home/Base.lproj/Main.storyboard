@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="QJU-0L-vsL">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="QJU-0L-vsL">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -49,8 +50,8 @@
                                                         <constraint firstAttribute="width" constant="90" id="Pm8-Vw-Buz"/>
                                                     </constraints>
                                                 </imageView>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Fruit" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yDv-sb-5jS">
-                                                    <rect key="frame" x="140" y="39" width="35" height="21"/>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Fruit" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yDv-sb-5jS">
+                                                    <rect key="frame" x="140" y="39" width="35" height="22"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
@@ -81,46 +82,16 @@
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="View by" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FWf-pJ-cpU">
-                                <rect key="frame" x="265" y="175" width="60" height="21"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="u2f-At-sdt">
-                                <rect key="frame" x="321" y="170" width="46" height="31"/>
-                                <state key="normal" title="Button"/>
-                            </button>
-                            <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="KnF-dq-VHT">
-                                <rect key="frame" x="359" y="170" width="47" height="31"/>
-                                <state key="normal" title="Button"/>
-                            </button>
-                            <searchBar contentMode="redraw" translatesAutoresizingMaskIntoConstraints="NO" id="6Ap-PJ-FGT">
-                                <rect key="frame" x="0.0" y="140" width="414" height="0.0"/>
-                                <textInputTraits key="textInputTraits"/>
-                            </searchBar>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="lPv-Bi-fVh"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="lPv-Bi-fVh" firstAttribute="trailing" secondItem="u2f-At-sdt" secondAttribute="trailing" constant="47" id="5hy-gO-dYB"/>
-                            <constraint firstItem="FWf-pJ-cpU" firstAttribute="leading" secondItem="fGi-sC-xwP" secondAttribute="trailing" constant="67" id="69i-gh-YbX"/>
-                            <constraint firstItem="FWf-pJ-cpU" firstAttribute="baseline" secondItem="u2f-At-sdt" secondAttribute="firstBaseline" id="Axu-98-Ens"/>
-                            <constraint firstItem="u2f-At-sdt" firstAttribute="baseline" secondItem="KnF-dq-VHT" secondAttribute="baseline" id="CUT-fR-CtB"/>
-                            <constraint firstItem="fGi-sC-xwP" firstAttribute="top" secondItem="6Ap-PJ-FGT" secondAttribute="bottom" constant="30" id="HGZ-t4-I1G"/>
-                            <constraint firstItem="fGi-sC-xwP" firstAttribute="top" secondItem="u2f-At-sdt" secondAttribute="top" id="Qn1-QG-xVB"/>
-                            <constraint firstItem="6Ap-PJ-FGT" firstAttribute="centerX" secondItem="nNS-c9-6CQ" secondAttribute="centerX" id="RRe-MF-81m"/>
-                            <constraint firstItem="6Ap-PJ-FGT" firstAttribute="leading" secondItem="olv-ft-9yk" secondAttribute="leading" id="Tf7-f4-VZS"/>
-                            <constraint firstItem="fGi-sC-xwP" firstAttribute="centerY" secondItem="u2f-At-sdt" secondAttribute="centerY" id="V5i-gV-kMz"/>
-                            <constraint firstItem="olv-ft-9yk" firstAttribute="top" secondItem="FWf-pJ-cpU" secondAttribute="bottom" constant="4" id="YFK-Pt-bcO"/>
-                            <constraint firstItem="6Ap-PJ-FGT" firstAttribute="trailing" secondItem="olv-ft-9yk" secondAttribute="trailing" id="b0f-vC-FMX"/>
                             <constraint firstItem="fGi-sC-xwP" firstAttribute="leading" secondItem="nNS-c9-6CQ" secondAttribute="leadingMargin" id="bCl-JB-mqh"/>
-                            <constraint firstItem="FWf-pJ-cpU" firstAttribute="baseline" secondItem="KnF-dq-VHT" secondAttribute="firstBaseline" id="exD-2b-vnm"/>
-                            <constraint firstItem="6Ap-PJ-FGT" firstAttribute="top" secondItem="lPv-Bi-fVh" secondAttribute="top" constant="52" id="g4d-9x-Yef"/>
+                            <constraint firstItem="olv-ft-9yk" firstAttribute="centerX" secondItem="nNS-c9-6CQ" secondAttribute="centerX" id="cSI-8T-4i7"/>
+                            <constraint firstItem="olv-ft-9yk" firstAttribute="top" secondItem="lPv-Bi-fVh" secondAttribute="top" constant="112" id="dvt-qP-Rsy"/>
+                            <constraint firstItem="olv-ft-9yk" firstAttribute="leading" secondItem="lPv-Bi-fVh" secondAttribute="leading" id="gsO-mY-lSL"/>
                             <constraint firstItem="lPv-Bi-fVh" firstAttribute="bottom" secondItem="olv-ft-9yk" secondAttribute="bottom" constant="22" id="jCb-Cb-pRE"/>
-                            <constraint firstItem="6Ap-PJ-FGT" firstAttribute="leading" secondItem="lPv-Bi-fVh" secondAttribute="leading" id="kGE-KR-IrU"/>
                             <constraint firstItem="lPv-Bi-fVh" firstAttribute="bottom" secondItem="fGi-sC-xwP" secondAttribute="bottom" constant="611" id="uDe-E1-ZGw"/>
-                            <constraint firstItem="KnF-dq-VHT" firstAttribute="leading" secondItem="FWf-pJ-cpU" secondAttribute="trailing" constant="34" id="vQU-Wj-vH4"/>
                         </constraints>
                     </view>
                     <tabBarItem key="tabBarItem" title="Foods" image="rectangle.3.group" catalog="system" id="S9a-Kw-5q8"/>
@@ -149,7 +120,7 @@
                                 </constraints>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="191" id="2S4-Yd-vTK">
-                                        <rect key="frame" x="0.0" y="24.5" width="414" height="191"/>
+                                        <rect key="frame" x="0.0" y="44.5" width="414" height="191"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="2S4-Yd-vTK" id="w67-20-tdV">
                                             <rect key="frame" x="0.0" y="0.0" width="414" height="191"/>
@@ -238,7 +209,7 @@
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="Recipe" id="KJV-d3-zvK" customClass="RecipeCell" customModule="Harvest_To_Home" customModuleProvider="target">
-                                        <rect key="frame" x="0.0" y="24.5" width="414" height="100"/>
+                                        <rect key="frame" x="0.0" y="44.5" width="414" height="100"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="KJV-d3-zvK" id="VwS-h8-fdF">
                                             <rect key="frame" x="0.0" y="0.0" width="384.5" height="100"/>
