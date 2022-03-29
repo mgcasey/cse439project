@@ -30,17 +30,10 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         
         self.spinner.hidesWhenStopped = true
         self.spinner.startAnimating()
+        self.foodsInSeason = FoodInfo.sharedInstance.foodsInSeason
+        self.state = FoodInfo.sharedInstance.currentState
         DispatchQueue.global(qos: .userInitiated).async {
-//            self.setFoodsInSeason(completion: { success in
-//                                  if success {
-//                                      print("SETTING was successful")
-//                                    print(self.foodsInSeason)
-////                                    self.recipeTableView.reloadData()
-////                                    self.fetchRecipesData()
-//                                  } else {
-//                                      print("setting was not successful")
-//                                  }
-//                              })
+
             self.fetchRecipesData()
             self.cacheRecipeImages()
             DispatchQueue.main.async {
@@ -53,71 +46,18 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
     
     }
     
-    
-    func getFoodsInSeason(forState state: String,
-                            currentMonth: Int,
-                            completion: @escaping (_ foods:[String]) -> Void) {
-
-        var foodsInSeason = [String]()
-        db.collection("States").document(state).collection("Produce").whereField("begin", isLessThanOrEqualTo: currentMonth).getDocuments() { (querySnapshot, err) in
-            if let err = err {
-                print("Error getting documents: \(err)")
-            } else {
-                for document in querySnapshot!.documents {
-                    
-                    guard let data = try?  JSONSerialization.data(withJSONObject: document.data(), options: []) else { return }
-                    
-                    guard let food = try? JSONDecoder().decode(FBSeasonalFood.self, from: data) else { return }
-                    
-                    if food.end > currentMonth {
-                        foodsInSeason.append(food.name)
-                    }
-                }
-                
-                completion(foodsInSeason)
-            }
-        }
-    }
-    
-    /// This function sets the foods in season variable once the state has been set.
-    func setFoodsInSeason(completion: @escaping (_ success: Bool) -> Void) {
-        DispatchQueue.global(qos: .userInitiated).async {
-            self.getFoodsInSeason(forState: self.state, currentMonth: self.currentMonth, completion: {foods in
-                self.foodsInSeason = foods
-                if self.foodsInSeason.isEmpty {
-                    noFoodsInSeasonError(view: self)
-                    completion(false)
-                }
-                else {
-                    // should i have main inside a completion block?
-                    DispatchQueue.main.async {
-                        print("Foods in season: \(self.foodsInSeason)")
-//                        let nutrients = self.getFoodNutrientData(forFood: self.foodsInSeason[0])
-//                        print("nutrients for \(self.foodsInSeason[0]) are: \(nutrients)")
-                        self.fetchRecipesData()
-                        completion(true)
-                    }
-                }
-            })
-        }
-    }
-    
-    
     /// Fetches the general recipe data for all recipes that match some of the seasonal ingredients passed in
     func fetchRecipesData() {
         print("FETCHING")
-        let julySeasonal = "apples,+beans,+blackberries,+cantaloupes,+cucumbers,+eggplant,+herbs,+nectarines,+peaches,+peppers,+potatoes,+raspberries,+squash,+tomatoes"
-//        print(self.foodsInSeason)
-//        var seasonalFoods = ""
-//        for food in self.foodsInSeason {
-//            print("in loop")
-//            seasonalFoods += "\(food)+"
-//        }
-//        print("SEASONAL FOODS STRING \(seasonalFoods)")
-//        let numberOfFoods = String(self.foodsInSeason.count)
-        let numberOfFoods = "14"
+        var seasonal = ""
+        for food in self.foodsInSeason {
+            seasonal = seasonal + food.lowercased() + ",+"
+        }
+        seasonal = String(seasonal.dropLast(2))
+        
+        let numberOfFoods = self.foodsInSeason.count
         let apiKey = "a5c5ba3605644bdda0cdd175fcd4416f"
-        let requestUrl = URL(string: "https://api.spoonacular.com/recipes/findByIngredients?apiKey=\(apiKey)&ingredients=\(julySeasonal)&number=\(numberOfFoods)")
+        let requestUrl = URL(string: "https://api.spoonacular.com/recipes/findByIngredients?apiKey=\(apiKey)&ingredients=\(seasonal)&number=\(numberOfFoods)")
         
         if let requestUrl = requestUrl {
             guard let data = try? Data(contentsOf: requestUrl)
