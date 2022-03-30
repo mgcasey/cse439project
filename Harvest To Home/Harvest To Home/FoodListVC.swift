@@ -35,6 +35,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         super.viewDidLoad()
         foodTableView.delegate = self
         foodTableView.dataSource = self
+        title = "Seasonal Foods"
 
         // Do any additional setup after loading the view.
         setCurrentMonth()
@@ -417,16 +418,10 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             if ((UserDefaults.standard.string(forKey: "currentState")?.isEmpty) == nil) {
                 couldNotFindLocationError(view:self)
             }
-            
         }
-
-    
-        
         // Handle failure to get a user’s location
 //        couldNotFindLocationError(view: self)
-        
     }
-    
     
     // stub from https://sarunw.com/posts/how-to-request-user-location/
     /// This function checks the user's location settings for the app. If the location has not been determined, the user is prompted for their preference with Apple's built-in dialog box. If the location has been denied, a picker view will pop up and have the user input their state, which will be stored in User Defaults. If the location has been granted, the backend automatically requests the user's location and updates the `state` field.
@@ -474,17 +469,5 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
 //            couldNotFindLocationError(view: self)
         }
     }
-    
-    
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
-    }
-    */
 
 }
