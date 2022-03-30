@@ -83,6 +83,10 @@
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Current Month:"/>
                             </button>
+                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="medium" id="ced-r9-XqV">
+                                <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </activityIndicatorView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="lPv-Bi-fVh"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -103,6 +107,7 @@
                         <outlet property="currentMonthButton" destination="Rzh-w4-29d" id="eXR-Cf-Glk"/>
                         <outlet property="currentStateButton" destination="wQl-5U-Bz7" id="0fv-xC-L8A"/>
                         <outlet property="foodTableView" destination="olv-ft-9yk" id="jbW-Ct-nVC"/>
+                        <outlet property="spinner" destination="ced-r9-XqV" id="egl-Qa-cEn"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="6Eq-ab-WeT" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -260,12 +265,8 @@
                         <viewLayoutGuide key="safeArea" id="5Cf-oc-MMS"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="wlc-hi-KCW" firstAttribute="bottom" secondItem="5Cf-oc-MMS" secondAttribute="bottom" priority="999" id="7SJ-Lc-z1z"/>
                             <constraint firstItem="LQo-bO-3zF" firstAttribute="top" secondItem="5Cf-oc-MMS" secondAttribute="top" id="DdO-n9-KtQ"/>
                             <constraint firstItem="5Cf-oc-MMS" firstAttribute="trailing" secondItem="LQo-bO-3zF" secondAttribute="trailing" id="Gho-7h-Egc"/>
-                            <constraint firstItem="wlc-hi-KCW" firstAttribute="leading" secondItem="5Cf-oc-MMS" secondAttribute="leading" priority="999" id="N3A-sJ-BLl"/>
-                            <constraint firstItem="5Cf-oc-MMS" firstAttribute="trailing" secondItem="wlc-hi-KCW" secondAttribute="trailing" id="PQB-p2-JLJ"/>
-                            <constraint firstItem="wlc-hi-KCW" firstAttribute="top" secondItem="5Cf-oc-MMS" secondAttribute="top" id="QZd-QV-70l"/>
                             <constraint firstItem="LQo-bO-3zF" firstAttribute="bottom" secondItem="5Cf-oc-MMS" secondAttribute="bottom" id="cCc-bj-xY9"/>
                             <constraint firstItem="LQo-bO-3zF" firstAttribute="leading" secondItem="5Cf-oc-MMS" secondAttribute="leading" id="cN1-az-D0s"/>
                         </constraints>

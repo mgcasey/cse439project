@@ -29,6 +29,8 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         recipeTableView.dataSource = self
         
         self.spinner.hidesWhenStopped = true
+        self.spinner.center = CGPoint(x:self.view.bounds.size.width/2.0,y: self.view.bounds.size.height/2.0);
+
         self.spinner.startAnimating()
         self.foodsInSeason = FoodInfo.sharedInstance.foodsInSeason
         self.state = FoodInfo.sharedInstance.currentState
