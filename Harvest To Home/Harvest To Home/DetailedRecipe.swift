@@ -113,7 +113,7 @@ class DetailedRecipe: UIViewController {
         var currentHeight: CGFloat = 0
         view.addSubview(scrollView)
         scrollView.translatesAutoresizingMaskIntoConstraints = false
-        scrollView.topAnchor.constraint(equalTo: view.topAnchor, constant: currentObjectHeight - 30).isActive = true
+        scrollView.topAnchor.constraint(equalTo: view.topAnchor, constant: currentObjectHeight - 50).isActive = true
         scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor).isActive=true
         scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor).isActive = true
         scrollView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor).isActive = true
@@ -151,7 +151,6 @@ class DetailedRecipe: UIViewController {
         
         textView.textAlignment = .center
         textView.font = UIFont(name: "San Fransisco Bold", size: 16)
-//        textView.sizeToFit()
         textView.numberOfLines = 2
         textView.lineBreakMode = .byWordWrapping
         return currentObjectHeight + textView.frame.height
