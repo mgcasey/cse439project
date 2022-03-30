@@ -144,12 +144,16 @@ class DetailedRecipe: UIViewController {
     }
     
     func setupTitle(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
-        let theTextFrame = CGRect(x: 0, y: currentObjectHeight, width: view.frame.width, height: 50)
+        let theTextFrame = CGRect(x: 10, y: currentObjectHeight, width: view.frame.width - 20, height: 50)
         let textView = UILabel(frame: theTextFrame)
         textView.text = name
+        scrollView.addSubview(textView)
+        
         textView.textAlignment = .center
         textView.font = UIFont(name: "San Fransisco Bold", size: 16)
-        scrollView.addSubview(textView)
+//        textView.sizeToFit()
+        textView.numberOfLines = 2
+        textView.lineBreakMode = .byWordWrapping
         return currentObjectHeight + textView.frame.height
     }
     
