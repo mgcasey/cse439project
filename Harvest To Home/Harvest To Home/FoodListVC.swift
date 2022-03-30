@@ -17,11 +17,24 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
 
     @IBOutlet weak var foodTableView: UITableView!
     
-//    var foodsInSeason: [String]?
+    @IBOutlet weak var currentStateButton: UIButton!
+    
+    @IBOutlet weak var currentMonthButton: UIButton!
+    let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    
+    //    var foodsInSeason: [String]?
     private let db = Firestore.firestore()
     private let recipeAPIKey = "a5c5ba3605644bdda0cdd175fcd4416f"
     private let nutritionAPIKey = "cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy"
-    var state: String = "Missouri"
+    
+    
+    var state: String = "Missouri" {
+        didSet {
+            if #available(iOS 15.0, *) {
+                changeStateButton.setNeedsUpdateConfiguration()
+            }
+        }
+    }
     var currentMonth: Int = 3
     var foodsInSeason: [String] = []
     lazy var geocoder = CLGeocoder()
@@ -31,25 +44,55 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     var nutrientValueList: [String] = []
     var hasTriedLocation: Int = 0
     
+    var changeStateButton: UIButton = {
+        if #available(iOS 15.0, *) {
+            var config = UIButton.Configuration.plain()
+            return UIButton(configuration: config, primaryAction: nil)
+        } else {
+            // Fallback on earlier versions
+            return UIButton(frame: CGRect(x: 100,
+                                   y: 100,
+                                   width: 200,
+                                   height: 60))
+        }
+    }()
+    
     
     override func viewDidLoad() {
         super.viewDidLoad()
         foodTableView.delegate = self
         foodTableView.dataSource = self
+//        if #available(iOS 15.0, *) {
+//            changeStateButton.configurationUpdateHandler = { [unowned self] button in
+//                button.configuration?.title = "State: \(self.state)"
+//            }
+//        } else {
+//            // Fallback on earlier versions
+//            changeStateButton.setTitle("Change State", for: .normal)
+//            changeStateButton.setTitleColor(.systemBlue, for: .normal)
+//            changeStateButton.addTarget(self, action: #selector(presentLocationPickerView), for: .touchUpInside)
+//        }
+//
+////        let changeStateButton = UIButton(frame: CGRect(x: 100,
+////                                            y: 100,
+////                                            width: 200,
+////                                            height: 60))
+////        changeStateButton.setTitle("Current Location: \(self.state)", for: .normal)
+////        changeStateButton.setTitleColor(.systemBlue, for: .normal)
+////        changeStateButton.addTarget(self, action: #selector(presenLocationtPickerView), for: .touchUpInside)
+//        self.view.addSubview(changeStateButton)
+//
+        
         title = "Seasonal Foods"
+        
+        currentStateButton.addTarget(self, action: #selector(presentLocationPickerView), for: .touchUpInside)
+        
+        currentMonthButton.addTarget(self, action: #selector(presentMonthPickerView), for: .touchUpInside)
 
         // Do any additional setup after loading the view.
         setCurrentMonth()
         setState()
-//
-//        DispatchQueue.global(qos: .userInitiated).async {
-//            self.setCurrentMonth()
-//            self.setState()
-//            DispatchQueue.main.async {
-//                self.foodTableView.reloadData()
-////                self.spinner.stopAnimating()
-//            }
-//        }
+
     }
     
     // MARK: Firebase Methods
@@ -205,27 +248,28 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
 //        let locationManager = CLLocationManager()
 //        locationManager.delegate = self
 //        locationManager.requestLocation()
-        
-//        let defaults = UserDefaults.standard
-//        if let state = defaults.string(forKey: "currentState") {
-//            print("current state: \(state)")
-//            self.state = state
-//            FoodInfo.sharedInstance.currentState = state
-//            self.setFoodsInSeason(completion: { success in
 //
-//                if success {
-//                    print("setting was successful")
-//                    self.foodTableView.reloadData()
-//
-//                } else {
-//                    print("setting was not successful")
-//                }
-//
-//            })
-//        } else {
-//            presentPickerView()
-//        }
-        presentPickerView()
+        let defaults = UserDefaults.standard
+        if let state = defaults.string(forKey: "currentState") {
+            print("current state: \(state)")
+            self.state = state
+            currentStateButton.setTitle("Current State: \(self.state)", for: .normal)
+            FoodInfo.sharedInstance.currentState = state
+            self.setFoodsInSeason(completion: { success in
+
+                if success {
+                    print("setting was successful")
+                    self.foodTableView.reloadData()
+
+                } else {
+                    print("setting was not successful")
+                }
+
+            })
+        } else {
+            presentLocationPickerView()
+        }
+//        presentLocationPickerView()
     }
     
 
@@ -233,10 +277,33 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     
     /// This function sets the current month variable using Swift's built-in Date and Calendar classes.
     func setCurrentMonth() {
-        let date = Date() // gets current date
-        let calendar = Calendar.current
-        let currentMonth = calendar.component(.month, from: date)
-        self.currentMonth = currentMonth
+        
+        let defaults = UserDefaults.standard
+        if let month = defaults.string(forKey: "currentMonth") {
+            self.currentMonth = self.months.firstIndex(of: month)!+1
+            currentMonthButton.setTitle("Current Month: \(month)", for: .normal)
+            FoodInfo.sharedInstance.currentMonth = self.currentMonth
+            self.setFoodsInSeason(completion: { success in
+
+                if success {
+                    print("setting was successful")
+                    self.foodTableView.reloadData()
+
+                } else {
+                    print("setting was not successful")
+                }
+
+            })
+        } else {
+            let date = Date() // gets current date
+            let calendar = Calendar.current
+            let currentMonth = calendar.component(.month, from: date)
+            self.currentMonth = currentMonth
+            let defaults = UserDefaults.standard
+            defaults.set(self.months[currentMonth-1], forKey:"currentMonth")
+            FoodInfo.sharedInstance.currentMonth = currentMonth
+        }
+
     }
     
     
@@ -245,10 +312,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     
     /// This function sets the foods in season variable once the state has been set.
     func setFoodsInSeason(completion: @escaping (_ success: Bool) -> Void) {
-//        DispatchQueue.global(qos: .userInitiated).async {
-//
-//
-//        }
+
         self.getFoodsInSeason(forState: self.state, currentMonth: self.currentMonth, completion: {foods in
             self.foodsInSeason = foods
             FoodInfo.sharedInstance.foodsInSeason = foods
@@ -256,14 +320,8 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                 noFoodsInSeasonError(view: self)
                 completion(false)
             } else {
-                // should i have main inside a completion block?
                 completion(true)
-//                DispatchQueue.main.async {
-//                    print("Foods in season: \(self.foodsInSeason)")
-//
-//                    completion(true)
-//
-//                }
+
             }
             
             
@@ -345,12 +403,12 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     
     
     // MARK: Location Picker Method
-    
+
     
     /// This function presents the SwiftUI view LocationPickerView so that the user can select the state for which they want
     /// to see seasonal foods. Upon the view's dismissal, the `closeAction` method will be called to reset the
     /// UserDefaults as well as set `self.state` with the updated state.
-    func presentPickerView() {
+    @objc func presentLocationPickerView() {
         let bridge = ViewModel()
         
         let statePickerView = UIHostingController(rootView: LocationPickerView(vm: bridge))
@@ -360,7 +418,41 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             defaults.set(state, forKey:"currentState")
             print("CURRENT STATE: \(state)")
             self.state = state
+            self.currentStateButton.setTitle("Current State: \(self.state)", for: .normal)
             FoodInfo.sharedInstance.currentState = state
+            self.setFoodsInSeason(completion: { success in
+                
+                if success {
+                    print("setting was successful")
+                    self.foodTableView.reloadData()
+                } else {
+                    print("setting was not successful")
+                    self.foodTableView.reloadData()
+                }
+                
+            })
+        }
+        self.present(statePickerView, animated: true, completion: nil)
+
+    }
+    
+    
+    // MARK: Month Picker Method
+
+    
+    /// This function presents the SwiftUI view MonthPickerView so that the user can select the month  they want to see seasonal foods. Upon the view's dismissal, the `closeAction` method will be called to reset the
+    /// UserDefaults as well as set `self.currentMonth` with the updated state.
+    @objc func presentMonthPickerView() {
+        let bridge = ViewModel()
+        
+        let monthPickerView = UIHostingController(rootView: MonthPickerView(vm: bridge))
+        monthPickerView.rootView.vm.closeAction = { month in
+
+            let defaults = UserDefaults.standard
+            defaults.set(month, forKey:"currentMonth")
+            self.currentMonth = self.months.firstIndex(of: month)!+1
+            self.currentMonthButton.setTitle("Current Month: \(month)", for: .normal)
+            FoodInfo.sharedInstance.currentMonth = self.months.firstIndex(of: month)!+1
             self.setFoodsInSeason(completion: { success in
                 
                 if success {
@@ -372,7 +464,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                 
             })
         }
-        self.present(statePickerView, animated: true, completion: nil)
+        self.present(monthPickerView, animated: true, completion: nil)
 
     }
     
@@ -446,9 +538,6 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         }
         self.hasTriedLocation =  self.hasTriedLocation + 1
 
-
-    
-        
         // Handle failure to get a user’s location
 //        couldNotFindLocationError(view: self)
     }
@@ -466,7 +555,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                 case .restricted:
                     print("restricted")
                     // Inform user about the restriction
-                    presentPickerView()
+                    presentLocationPickerView()
                     break
                 case .denied:
                     print("denied")
@@ -488,7 +577,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                             
                         })
                     } else {
-                        presentPickerView()
+                        presentLocationPickerView()
                     }
                     break
                 case .authorizedAlways, .authorizedWhenInUse:

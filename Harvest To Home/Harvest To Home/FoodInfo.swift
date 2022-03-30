@@ -12,4 +12,5 @@ class FoodInfo {
     static let sharedInstance = FoodInfo()
     var foodsInSeason = [String]()
     var currentState = "Missouri"
+    var currentMonth = 1
 }
