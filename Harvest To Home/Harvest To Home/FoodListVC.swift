@@ -29,6 +29,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     var nutrientList: [String] = []
     var nutrientUnitList: [String] = []
     var nutrientValueList: [String] = []
+    var hasTriedLocation: Int = 0
     
     
     override func viewDidLoad() {
@@ -39,15 +40,15 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         // Do any additional setup after loading the view.
         setCurrentMonth()
         setState()
-        
-        DispatchQueue.global(qos: .userInitiated).async {
-            self.setCurrentMonth()
-            self.setState()
+//
+//        DispatchQueue.global(qos: .userInitiated).async {
+//            self.setCurrentMonth()
+//            self.setState()
 //            DispatchQueue.main.async {
 //                self.foodTableView.reloadData()
 ////                self.spinner.stopAnimating()
 //            }
-        }
+//        }
     }
     
     // MARK: Firebase Methods
@@ -200,9 +201,30 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     
 
     func setState() {
-        let locationManager = CLLocationManager()
-        locationManager.delegate = self
-        locationManager.requestLocation()
+//        let locationManager = CLLocationManager()
+//        locationManager.delegate = self
+//        locationManager.requestLocation()
+        
+//        let defaults = UserDefaults.standard
+//        if let state = defaults.string(forKey: "currentState") {
+//            print("current state: \(state)")
+//            self.state = state
+//            FoodInfo.sharedInstance.currentState = state
+//            self.setFoodsInSeason(completion: { success in
+//
+//                if success {
+//                    print("setting was successful")
+//                    self.foodTableView.reloadData()
+//
+//                } else {
+//                    print("setting was not successful")
+//                }
+//
+//            })
+//        } else {
+//            presentPickerView()
+//        }
+        presentPickerView()
     }
     
 
@@ -399,6 +421,8 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                 couldNotFindLocationError(view:self)
 
             })
+        } else {
+            couldNotFindLocationError(view:self)
         }
     }
     
@@ -407,18 +431,21 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         didFailWithError error: Error
     ) {
         guard let err = error as? CLError else { return }
-        
         if err.code == CLError.locationUnknown {
             print("error: \(err.localizedDescription)")
         } else if err.code == CLError.headingFailure {
             couldNotFindLocationError(view:self)
-        } else if err.code == CLError.denied {
+        }
+        else if err.code == CLError.denied {
 
-            if ((UserDefaults.standard.string(forKey: "currentState")?.isEmpty) == nil) {
+            if (((UserDefaults.standard.string(forKey: "currentState")?.isEmpty) == nil)) {
+//                && self.hasTriedLocation > 0) {
                 couldNotFindLocationError(view:self)
             }
             
         }
+        self.hasTriedLocation =  self.hasTriedLocation + 1
+
 
     
         
@@ -441,6 +468,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                 case .restricted:
                     print("restricted")
                     // Inform user about the restriction
+                    presentPickerView()
                     break
                 case .denied:
                     print("denied")
@@ -471,6 +499,17 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         @unknown default:
             // handle other cases
             self.state = "Missouri"
+            self.setFoodsInSeason(completion: { success in
+
+                if success {
+                    print("setting was successful")
+                    self.foodTableView.reloadData()
+
+                } else {
+                    print("setting was not successful")
+                }
+
+            })
 //            couldNotFindLocationError(view: self)
         }
     }
