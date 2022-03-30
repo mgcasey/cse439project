@@ -23,6 +23,7 @@ class DetailedRecipe: UIViewController {
     let apiKey = "a5c5ba3605644bdda0cdd175fcd4416f"
     var recipeDetailsData: RecipeDetails?
     
+    
     @IBOutlet weak var recipeTitle: UILabel!
     @IBOutlet weak var recipeImage: UIImageView!
     @IBOutlet weak var recipeInstructions: UITextView!
@@ -65,6 +66,7 @@ class DetailedRecipe: UIViewController {
         imageView.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
         imageView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 10).isActive = true
         imageView.widthAnchor.constraint(equalTo: view.safeAreaLayoutGuide.widthAnchor).isActive = true
+       
 //        imageView.heightAnchor.constraint(equalTo: imageView.widthAnchor).isActive = true
 //        let constraints = [
 ////            imageView.widthAnchor.constraint(equalTo: view.widthAnchor),
@@ -74,7 +76,7 @@ class DetailedRecipe: UIViewController {
 //        ]
 //        NSLayoutConstraint.activate(constraints)
         self.view.sendSubviewToBack(imageView)
-        return 20 + theImageFrame.height
+        return theImageFrame.height
     }
     
     
@@ -110,14 +112,19 @@ class DetailedRecipe: UIViewController {
 
         var currentHeight: CGFloat = 0
         view.addSubview(scrollView)
-        let constraints = [
-//            imageView.widthAnchor.constraint(equalTo: view.widthAnchor),
-            scrollView.widthAnchor.constraint(equalTo: view.safeAreaLayoutGuide.widthAnchor),
-            scrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
-            scrollView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
-            scrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor)
-        ]
-        NSLayoutConstraint.activate(constraints)
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+        scrollView.topAnchor.constraint(equalTo: view.topAnchor, constant: currentObjectHeight - 30).isActive = true
+        scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor).isActive=true
+        scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor).isActive = true
+        scrollView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor).isActive = true
+//        let constraints = [
+////            imageView.widthAnchor.constraint(equalTo: view.widthAnchor),
+//            scrollView.widthAnchor.constraint(equalTo: view.safeAreaLayoutGuide.widthAnchor),
+//            scrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+//            scrollView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
+//            scrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor)
+//        ]
+//        NSLayoutConstraint.activate(constraints)
         currentHeight = setupTitle(currentObjectHeight: currentHeight, scrollView: scrollView)
         currentHeight = createSummary(currentObjectHeight: currentHeight, scrollView: scrollView)
         currentHeight = createServingsAndTime(currentObjectHeight: currentHeight, scrollView: scrollView)
@@ -137,7 +144,7 @@ class DetailedRecipe: UIViewController {
     }
     
     func setupTitle(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
-        let theTextFrame = CGRect(x: 0, y: currentObjectHeight + 10, width: view.frame.width, height: 50)
+        let theTextFrame = CGRect(x: 0, y: currentObjectHeight, width: view.frame.width, height: 50)
         let textView = UILabel(frame: theTextFrame)
         textView.text = name
         textView.textAlignment = .center
