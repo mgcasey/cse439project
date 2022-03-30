@@ -22,18 +22,6 @@ struct NutritionAPIFDCIdResults : Decodable {
     let servingSize: Float?
     let servingSizeUnit: String?
     let labelNutrients:LabelNutrients
-//    let gtinUpc: String
-//    let marketCountry: String
-//    let publicationDate: String
-//    let dataType: String // maybe make enum?
-//    let modifiedDate: String // should we convert this to date?
-//    let availableDate: String // same with this one
-//    let brandOwner: String
-//    let brandName: String
-//    let dataSource: String
-//    let packageWeight: String
-//    let foodUpdateLog:[FoodUpdate]?
-    // may need to find a way to use Codable to get the list of nutrients? Not sure
     
     
 }
@@ -67,31 +55,6 @@ struct FoodNutrientDerivation: Decodable {
     let description: String
 }
 
-//struct FoodUpdate: Decodable {
-//    let foodComponents:[String]?
-//    let foodAttributes:[FoodAttribute]?
-//    let foodPortions: [String]?
-//    let fdcId: Int?
-//    let description: String?
-//    let publicationDate: String?
-//    let foodNutrients: [FoodNutrient]?
-//    let dataType: String?
-//    let foodClass: String?
-//    let modifiedDate: String?// should we convert this to date?
-//    let availableDte: String? // same with this one
-//    let brandOwner: String?
-//    let brandName: String?
-//    let subbrandName: String?
-//    let dataSource: String?
-//    let brandedFoodCategory: String?
-//    let gtinUpc: String?
-//    let ingredients: String?
-//    let marketCountry: String?
-//    let servingSize: Float?
-//    let servingSizeUnit: String?
-//    let packageWeight: String?
-//    let notaSignificantSourceOf: String?
-//}
 
 struct LabelNutrients: Decodable, Equatable {
     let fat: NutrientValue?

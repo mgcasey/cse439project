@@ -21,7 +21,13 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     private let db = Firestore.firestore()
     private let recipeAPIKey = "a5c5ba3605644bdda0cdd175fcd4416f"
     private let nutritionAPIKey = "cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy"
-    var state: String = "Missouri"
+    var state: String = "Missouri" {
+        didSet {
+            if #available(iOS 15.0, *) {
+                changeStateButton.setNeedsUpdateConfiguration()
+            }
+        }
+    }
     var currentMonth: Int = 3
     var foodsInSeason: [String] = []
     lazy var geocoder = CLGeocoder()
@@ -31,24 +37,49 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     var nutrientValueList: [String] = []
     var hasTriedLocation: Int = 0
     
+    var changeStateButton: UIButton = {
+        if #available(iOS 15.0, *) {
+            var config = UIButton.Configuration.plain()
+            return UIButton(configuration: config, primaryAction: nil)
+        } else {
+            // Fallback on earlier versions
+            return UIButton(frame: CGRect(x: 100,
+                                   y: 100,
+                                   width: 200,
+                                   height: 60))
+        }
+    }()
+    
     
     override func viewDidLoad() {
         super.viewDidLoad()
         foodTableView.delegate = self
         foodTableView.dataSource = self
+        
+        if #available(iOS 15.0, *) {
+            changeStateButton.configurationUpdateHandler = { [unowned self] button in
+                button.configuration?.title = "State: \(self.state)"
+            }
+        } else {
+            // Fallback on earlier versions
+            changeStateButton.setTitle("Change State", for: .normal)
+            changeStateButton.setTitleColor(.systemBlue, for: .normal)
+            changeStateButton.addTarget(self, action: #selector(presentPickerView), for: .touchUpInside)
+        }
+        
+//        let changeStateButton = UIButton(frame: CGRect(x: 100,
+//                                            y: 100,
+//                                            width: 200,
+//                                            height: 60))
+//        changeStateButton.setTitle("Current Location: \(self.state)", for: .normal)
+//        changeStateButton.setTitleColor(.systemBlue, for: .normal)
+//        changeStateButton.addTarget(self, action: #selector(presentPickerView), for: .touchUpInside)
+        self.view.addSubview(changeStateButton)
 
         // Do any additional setup after loading the view.
         setCurrentMonth()
         setState()
-//
-//        DispatchQueue.global(qos: .userInitiated).async {
-//            self.setCurrentMonth()
-//            self.setState()
-//            DispatchQueue.main.async {
-//                self.foodTableView.reloadData()
-////                self.spinner.stopAnimating()
-//            }
-//        }
+
     }
     
     // MARK: Firebase Methods
@@ -244,10 +275,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     
     /// This function sets the foods in season variable once the state has been set.
     func setFoodsInSeason(completion: @escaping (_ success: Bool) -> Void) {
-//        DispatchQueue.global(qos: .userInitiated).async {
-//
-//
-//        }
+
         self.getFoodsInSeason(forState: self.state, currentMonth: self.currentMonth, completion: {foods in
             self.foodsInSeason = foods
             FoodInfo.sharedInstance.foodsInSeason = foods
@@ -255,14 +283,8 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                 noFoodsInSeasonError(view: self)
                 completion(false)
             } else {
-                // should i have main inside a completion block?
                 completion(true)
-//                DispatchQueue.main.async {
-//                    print("Foods in season: \(self.foodsInSeason)")
-//
-//                    completion(true)
-//
-//                }
+
             }
             
             
@@ -344,12 +366,12 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     
     
     // MARK: Location Picker Method
-    
+
     
     /// This function presents the SwiftUI view LocationPickerView so that the user can select the state for which they want
     /// to see seasonal foods. Upon the view's dismissal, the `closeAction` method will be called to reset the
     /// UserDefaults as well as set `self.state` with the updated state.
-    func presentPickerView() {
+    @objc func presentPickerView() {
         let bridge = ViewModel()
         
         let statePickerView = UIHostingController(rootView: LocationPickerView(vm: bridge))
@@ -445,12 +467,6 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             
         }
         self.hasTriedLocation =  self.hasTriedLocation + 1
-
-
-    
-        
-        // Handle failure to get a user’s location
-//        couldNotFindLocationError(view: self)
         
     }
     
