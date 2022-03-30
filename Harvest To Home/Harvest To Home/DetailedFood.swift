@@ -25,7 +25,7 @@ class DetailedFood: UIViewController {
         title = "Nutrition Information"
         configureTableView()
         
-        view.backgroundColor = .systemBlue
+        view.backgroundColor = .white
         let foodImageView = UIImageView(image: dFoodImage)
         view.addSubview(foodImageView)
         
