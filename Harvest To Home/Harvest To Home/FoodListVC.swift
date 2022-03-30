@@ -19,6 +19,8 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     
     @IBOutlet weak var currentStateButton: UIButton!
     
+    @IBOutlet weak var spinner: UIActivityIndicatorView!
+    
     @IBOutlet weak var currentMonthButton: UIButton!
     let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
     
@@ -90,6 +92,12 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         currentMonthButton.addTarget(self, action: #selector(presentMonthPickerView), for: .touchUpInside)
 
         // Do any additional setup after loading the view.
+        
+        self.spinner.hidesWhenStopped = true
+        self.spinner.center = CGPoint(x:self.view.bounds.size.width/2.0,y: self.view.bounds.size.height/2.0);
+
+        self.spinner.startAnimating()
+        
         setCurrentMonth()
         setState()
 
@@ -260,6 +268,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                 if success {
                     print("setting was successful")
                     self.foodTableView.reloadData()
+                    self.spinner.stopAnimating()
 
                 } else {
                     print("setting was not successful")
@@ -288,6 +297,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                 if success {
                     print("setting was successful")
                     self.foodTableView.reloadData()
+                    self.spinner.stopAnimating()
 
                 } else {
                     print("setting was not successful")
@@ -425,9 +435,11 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                 if success {
                     print("setting was successful")
                     self.foodTableView.reloadData()
+                    self.spinner.stopAnimating()
                 } else {
                     print("setting was not successful")
                     self.foodTableView.reloadData()
+                    self.spinner.stopAnimating()
                 }
                 
             })
@@ -458,8 +470,11 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                 if success {
                     print("setting was successful")
                     self.foodTableView.reloadData()
+                    self.spinner.stopAnimating()
                 } else {
                     print("setting was not successful")
+                    self.foodTableView.reloadData()
+                    self.spinner.stopAnimating()
                 }
                 
             })
@@ -500,6 +515,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                                 if success {
                                     print("setting was successful")
                                     self.foodTableView.reloadData()
+                                    self.spinner.stopAnimating()
                                 } else {
                                     print("setting was not successful")
                                 }
@@ -570,6 +586,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                             if success {
                                 print("setting was successful")
                                 self.foodTableView.reloadData()
+                                self.spinner.stopAnimating()
                                 
                             } else {
                                 print("setting was not successful")
@@ -591,6 +608,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                 if success {
                     print("setting was successful")
                     self.foodTableView.reloadData()
+                    self.spinner.stopAnimating()
 
                 } else {
                     print("setting was not successful")
