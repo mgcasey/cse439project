@@ -29,6 +29,7 @@ class DetailedRecipe: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        title = "Recipe Details"
         view.backgroundColor = UIColor.systemBackground
         print("IN RECIPE DETAILS")
 
@@ -41,6 +42,13 @@ class DetailedRecipe: UIViewController {
         }
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        print("detailed appear")
+    }
+    override func viewWillDisappear(_ animated: Bool) {
+        print("detailed gone")
+    }
+    
     
     /// Sets up the title and image at the top of page
     /// - Returns: The height that the title and image take up so the area to place the next component can be determined
@@ -51,8 +59,13 @@ class DetailedRecipe: UIViewController {
         let imageView = UIImageView(frame: theImageFrame)
         imageView.contentMode = .scaleAspectFit
         imageView.image = image
-        imageView.translatesAutoresizingMaskIntoConstraints = true
         view.addSubview(imageView)
+        imageView.translatesAutoresizingMaskIntoConstraints = false
+
+        imageView.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
+        imageView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 10).isActive = true
+        imageView.widthAnchor.constraint(equalTo: view.safeAreaLayoutGuide.widthAnchor).isActive = true
+//        imageView.heightAnchor.constraint(equalTo: imageView.widthAnchor).isActive = true
 //        let constraints = [
 ////            imageView.widthAnchor.constraint(equalTo: view.widthAnchor),
 //            imageView.topAnchor.constraint(equalTo: view.topAnchor),

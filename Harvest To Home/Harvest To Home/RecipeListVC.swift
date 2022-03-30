@@ -108,7 +108,6 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
             detailedRecipe.name = recipesData[indexPath.row].title
             detailedRecipe.image = recipeImageCache[indexPath.row]
             detailedRecipe.recipeId = recipesData[indexPath.row].id
-            print("RECIPE ID, \(detailedRecipe.recipeId)")
             navigationController?.pushViewController(detailedRecipe, animated: true)
         }
     }
