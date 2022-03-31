@@ -261,7 +261,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         if let state = defaults.string(forKey: "currentState") {
             print("current state: \(state)")
             self.state = state
-            currentStateButton.setTitle("Current State: \(self.state)", for: .normal)
+            currentStateButton.setTitle(state, for: .normal)
             FoodInfo.sharedInstance.currentState = state
             self.setFoodsInSeason(completion: { success in
 
@@ -290,7 +290,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         let defaults = UserDefaults.standard
         if let month = defaults.string(forKey: "currentMonth") {
             self.currentMonth = self.months.firstIndex(of: month)!+1
-            currentMonthButton.setTitle("Current Month: \(month)", for: .normal)
+            currentMonthButton.setTitle(month, for: .normal)
             FoodInfo.sharedInstance.currentMonth = self.currentMonth
             self.setFoodsInSeason(completion: { success in
 
@@ -428,7 +428,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             defaults.set(state, forKey:"currentState")
             print("CURRENT STATE: \(state)")
             self.state = state
-            self.currentStateButton.setTitle("Current State: \(self.state)", for: .normal)
+            self.currentStateButton.setTitle(self.state, for: .normal)
             FoodInfo.sharedInstance.currentState = state
             self.setFoodsInSeason(completion: { success in
                 
@@ -463,7 +463,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             let defaults = UserDefaults.standard
             defaults.set(month, forKey:"currentMonth")
             self.currentMonth = self.months.firstIndex(of: month)!+1
-            self.currentMonthButton.setTitle("Current Month: \(month)", for: .normal)
+            self.currentMonthButton.setTitle(month, for: .normal)
             FoodInfo.sharedInstance.currentMonth = self.months.firstIndex(of: month)!+1
             self.setFoodsInSeason(completion: { success in
                 
