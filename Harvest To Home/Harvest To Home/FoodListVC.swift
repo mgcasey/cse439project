@@ -33,14 +33,9 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     typealias FoodDataInfo = (String, Int, Int)
     
     
-    var state: String = "Missouri" {
-        didSet {
-            if #available(iOS 15.0, *) {
-                changeStateButton.setNeedsUpdateConfiguration()
-            }
-        }
-    }
-    var currentMonth: Int = 3
+
+    var state: String = "Missouri"
+    var currentMonth: Int = 4
     var foodsInSeason: [String] = []
     lazy var geocoder = CLGeocoder()
     let locationManager = CLLocationManager()
@@ -49,18 +44,6 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     var nutrientValueList: [String] = []
     var hasTriedLocation: Int = 0
     
-    var changeStateButton: UIButton = {
-        if #available(iOS 15.0, *) {
-            var config = UIButton.Configuration.plain()
-            return UIButton(configuration: config, primaryAction: nil)
-        } else {
-            // Fallback on earlier versions
-            return UIButton(frame: CGRect(x: 100,
-                                   y: 100,
-                                   width: 200,
-                                   height: 60))
-        }
-    }()
     
     
     override func viewDidLoad() {
@@ -263,9 +246,9 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     
 
     func setState() {
-//        let locationManager = CLLocationManager()
-//        locationManager.delegate = self
-//        locationManager.requestLocation()
+        let locationManager = CLLocationManager()
+        locationManager.delegate = self
+        locationManager.requestLocation()
 //
         let defaults = UserDefaults.standard
         if let state = defaults.string(forKey: "currentState") {
@@ -302,18 +285,6 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             self.currentMonth = self.months.firstIndex(of: month)!+1
             currentMonthButton.setTitle(month, for: .normal)
             FoodInfo.sharedInstance.currentMonth = self.currentMonth
-            self.setFoodsInSeason(completion: { success in
-
-                if success {
-                    print("setting was successful")
-                    self.foodTableView.reloadData()
-                    self.spinner.stopAnimating()
-
-                } else {
-                    print("setting was not successful")
-                }
-
-            })
         } else {
             let date = Date() // gets current date
             let calendar = Calendar.current
@@ -581,51 +552,51 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                 case .restricted:
                     print("restricted")
                     // Inform user about the restriction
-                    presentLocationPickerView()
+//                    presentLocationPickerView()
                     break
                 case .denied:
                     print("denied")
             
-                    let defaults = UserDefaults.standard
-                    if let state = defaults.string(forKey: "currentState") {
-                        print("current state: \(state)")
-                        self.state = state
-                        FoodInfo.sharedInstance.currentState = state
-                        self.setFoodsInSeason(completion: { success in
-                            
-                            if success {
-                                print("setting was successful")
-                                self.foodTableView.reloadData()
-                                self.spinner.stopAnimating()
-                                
-                            } else {
-                                print("setting was not successful")
-                            }
-                            
-                        })
-                    } else {
-                        presentLocationPickerView()
-                    }
+//                    let defaults = UserDefaults.standard
+//                    if let state = defaults.string(forKey: "currentState") {
+//                        print("current state: \(state)")
+//                        self.state = state
+//                        FoodInfo.sharedInstance.currentState = state
+//                        self.setFoodsInSeason(completion: { success in
+//
+//                            if success {
+//                                print("setting was successful")
+//                                self.foodTableView.reloadData()
+//                                self.spinner.stopAnimating()
+//
+//                            } else {
+//                                print("setting was not successful")
+//                            }
+//
+//                        })
+//                    } else {
+//                        presentLocationPickerView()
+//                    }
                     break
                 case .authorizedAlways, .authorizedWhenInUse:
                     print("authorized")
-                    manager.requestLocation()
+//                    manager.requestLocation()
         @unknown default:
             // handle other cases
             self.state = "Missouri"
-            self.setFoodsInSeason(completion: { success in
-
-                if success {
-                    print("setting was successful")
-                    self.foodTableView.reloadData()
-                    self.spinner.stopAnimating()
-
-                } else {
-                    print("setting was not successful")
-                }
-
-            })
-//            couldNotFindLocationError(view: self)
+//            self.setFoodsInSeason(completion: { success in
+//
+//                if success {
+//                    print("setting was successful")
+//                    self.foodTableView.reloadData()
+//                    self.spinner.stopAnimating()
+//
+//                } else {
+//                    print("setting was not successful")
+//                }
+//
+//            })
+////            couldNotFindLocationError(view: self)
         }
     }
 
