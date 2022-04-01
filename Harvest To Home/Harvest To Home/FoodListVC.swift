@@ -29,6 +29,9 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     private let recipeAPIKey = "a5c5ba3605644bdda0cdd175fcd4416f"
     private let nutritionAPIKey = "cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy"
     
+    // Name of food, month that begins season, month that ends season
+    typealias FoodDataInfo = (String, Int, Int)
+    
     
     var state: String = "Missouri" {
         didSet {
@@ -64,26 +67,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         super.viewDidLoad()
         foodTableView.delegate = self
         foodTableView.dataSource = self
-//        if #available(iOS 15.0, *) {
-//            changeStateButton.configurationUpdateHandler = { [unowned self] button in
-//                button.configuration?.title = "State: \(self.state)"
-//            }
-//        } else {
-//            // Fallback on earlier versions
-//            changeStateButton.setTitle("Change State", for: .normal)
-//            changeStateButton.setTitleColor(.systemBlue, for: .normal)
-//            changeStateButton.addTarget(self, action: #selector(presentLocationPickerView), for: .touchUpInside)
-//        }
-//
-////        let changeStateButton = UIButton(frame: CGRect(x: 100,
-////                                            y: 100,
-////                                            width: 200,
-////                                            height: 60))
-////        changeStateButton.setTitle("Current Location: \(self.state)", for: .normal)
-////        changeStateButton.setTitleColor(.systemBlue, for: .normal)
-////        changeStateButton.addTarget(self, action: #selector(presenLocationtPickerView), for: .touchUpInside)
-//        self.view.addSubview(changeStateButton)
-//
+
         
         title = "Seasonal Foods"
         
@@ -134,6 +118,32 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                 }
             }
         }
+    
+    
+    /// This function writes data to the Firebase database, specifically foods and the beginning and end months to their seasons
+    /// - Parameters:
+    ///   - forState: String representing the state that the data is for
+    ///   - foodData: array of FoodInfo tuples representing the data to be written to the database
+    func writeFoodDataToFirebase(forState state:String, foodData:[FoodDataInfo]) {
+        for food in foodData {
+            let name = food.0
+            let begin_month = food.1
+            let end_month = food.2
+            db.collection("States").document(state).collection("Produce").document(name).setData([
+                "name": name,
+                "begin": begin_month,
+                "end": end_month
+            ]) { err in
+                if let err = err {
+                    print("Error writing document: \(err)")
+                } else {
+                    print("Document successfully written!")
+                }
+            }
+
+        }
+        
+    }
     
     // MARK: Nutrition API Methods
         
