@@ -43,12 +43,12 @@ class DetailedRecipe: UIViewController {
         }
     }
     
-    override func viewWillAppear(_ animated: Bool) {
-        print("detailed appear")
-    }
-    override func viewWillDisappear(_ animated: Bool) {
-        print("detailed gone")
-    }
+//    override func viewWillAppear(_ animated: Bool) {
+//        print("detailed appear")
+//    }
+//    override func viewWillDisappear(_ animated: Bool) {
+//        print("detailed gone")
+//    }
     
     
     /// Sets up the title and image at the top of page
@@ -63,9 +63,14 @@ class DetailedRecipe: UIViewController {
         view.addSubview(imageView)
         imageView.translatesAutoresizingMaskIntoConstraints = false
 
+        imageView.widthAnchor.constraint(equalTo: view.safeAreaLayoutGuide.widthAnchor, multiplier: 1.0).isActive = true
+        imageView.heightAnchor.constraint(equalTo: view.safeAreaLayoutGuide.heightAnchor, multiplier: imageView.image!.size.height/imageView.image!.size.width).isActive = true
         imageView.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
         imageView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 10).isActive = true
-        imageView.widthAnchor.constraint(equalTo: view.safeAreaLayoutGuide.widthAnchor).isActive = true
+        
+//        imageView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor).isActive = true
+//        imageView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor).isActive = true
+        
        
 //        imageView.heightAnchor.constraint(equalTo: imageView.widthAnchor).isActive = true
 //        let constraints = [
