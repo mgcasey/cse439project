@@ -28,7 +28,7 @@ class Harvest_To_HomeUITests: XCTestCase {
         app.launch()
         XCTAssert(app.tabBars["Tab Bar"].exists)
         XCTAssert(app.tabBars["Tab Bar"].buttons["Recipe"].exists)
-        XCTAssert(app.tabBars["Tab Bar"].buttons["Foods"].exists)
+        XCTAssert(app.tabBars["Tab Bar"].buttons["Seasonal Foods"].exists)
     }
 
     func testRecipeTab() throws {
@@ -58,14 +58,14 @@ class Harvest_To_HomeUITests: XCTestCase {
         app.launch()
         
         app.tabBars["Tab Bar"].buttons["Recipe"].tap()
-        XCTAssert(app.tables.element(boundBy: 0).cells.element(boundBy: 0).waitForExistence(timeout: 3))
+        XCTAssert(app.tables.element(boundBy: 0).cells.element(boundBy: 0).waitForExistence(timeout: 5))
         app.tables.element(boundBy: 0).cells.element(boundBy: 0).tap()
         
         XCTAssert(app.staticTexts["Recipe Title"].exists)
         XCTAssert(app.images["Recipe Image"].exists)
         
         
-        app.navigationBars["Harvest_To_Home.DetailedRecipe"].buttons["Recipes"].tap()
+        app.navigationBars["Recipe Details"].buttons["Recipes"].tap()
 
 //        XCTAssert(app.textViews.element.waitForExistence(timeout: 2))
 

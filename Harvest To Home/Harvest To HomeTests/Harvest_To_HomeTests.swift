@@ -58,7 +58,7 @@ class Harvest_To_HomeTests: XCTestCase {
         
         let foodsInSeason = ["Asparagus", "Spinach", "Green Onions", "Green Peas", "Lettuce", "Beets", "Broccoli", "Brussels Sprouts", "Cabbage", "Cauliflower", "Cherries", "Cucumbers", "Dry Onions", "Gooseberries", "Greens", "Kohlrabi", "Leeks", "Radishes", "Rhubarb", "Strawberries", "Summer Squash", "Tomatoes", "Turnips"]
         
-        let vc = ViewController()
+        let vc = FoodListVC()
         
         vc.getFoodsInSeason(forState: "Missouri", currentMonth: 5, completion: {functionFoods in
             XCTAssertEqual(foodsInSeason, functionFoods)
@@ -118,7 +118,7 @@ class Harvest_To_HomeTests: XCTestCase {
     // MARK: Nutrition API Tests
     func testGetNutrientDataWithFdcIdSuccess() throws {
         let fdcId = 577833
-        let vc = ViewController()
+        let vc = FoodListVC()
         
         
         let result = vc.getNutrientData(withFdcID: fdcId)
@@ -139,7 +139,7 @@ class Harvest_To_HomeTests: XCTestCase {
     
     func testGetNutrientDataWithFdcIdFail() throws {
         let fdcId = 0
-        let vc = ViewController()
+        let vc = FoodListVC()
         let nutrients = LabelNutrients(fat: nil, saturatedFat: nil, transFat: nil, cholesterol: nil, sodium: nil, carbohydrates: nil, fiber: nil, sugars: nil, protein: nil, calcium: nil, iron: nil, potassium: nil, calories: nil)
         
         let nutrientData = vc.getNutrientData(withFdcID: fdcId)
@@ -154,7 +154,7 @@ class Harvest_To_HomeTests: XCTestCase {
     
     func testGetFoodNutrientDataSuccess() throws {
         let food = "green apples"
-        let vc = ViewController()
+        let vc = FoodListVC()
         
         let result = vc.getFoodNutrientData(forFood: food)
         XCTAssertNotNil(result)
@@ -183,7 +183,7 @@ class Harvest_To_HomeTests: XCTestCase {
     
     func testGetFoodNutrientDataFail() throws {
         let food = "qwerdfghjkl"
-        let vc = ViewController()
+        let vc = FoodListVC()
         var nutrients = [SearchNutrient]()
         
         let nutrientData = vc.getFoodNutrientData(forFood: food)
