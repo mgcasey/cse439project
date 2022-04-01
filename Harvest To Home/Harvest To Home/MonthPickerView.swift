@@ -36,7 +36,7 @@ struct MonthPickerView: View {
         }
         .pickerStyle(.wheel)
         
-        Text(selectedMonth).font(.title2).foregroundColor(Color.black)
+        Text("Current month: **\(selectedMonth)**").font(.title2).foregroundColor(Color.black)
         
         Button("Press to confirm") {
             vm.self.closeAction(selectedMonth)
