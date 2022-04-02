@@ -23,6 +23,7 @@
 		7FF2FB5027CFFBFE00719F14 /* StringStateExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FF2FB4F27CFFBFE00719F14 /* StringStateExtension.swift */; };
 		9452002727C95E1200D9CBDD /* ErrorDisplays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9452002627C95E1200D9CBDD /* ErrorDisplays.swift */; };
 		9452002927CF2F7F00D9CBDD /* CheckBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9452002827CF2F7F00D9CBDD /* CheckBox.swift */; };
+		948432D027F8CF5500422A17 /* UIImage Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 948432CF27F8CF5500422A17 /* UIImage Extension.swift */; };
 		94D3D9AC27AB2E8C005BA0FC /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D3D9AB27AB2E8C005BA0FC /* AppDelegate.swift */; };
 		94D3D9AE27AB2E8C005BA0FC /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D3D9AD27AB2E8C005BA0FC /* SceneDelegate.swift */; };
 		94D3D9B027AB2E8C005BA0FC /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D3D9AF27AB2E8C005BA0FC /* ViewController.swift */; };
@@ -72,6 +73,7 @@
 		7FF2FB4F27CFFBFE00719F14 /* StringStateExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringStateExtension.swift; sourceTree = "<group>"; };
 		9452002627C95E1200D9CBDD /* ErrorDisplays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorDisplays.swift; sourceTree = "<group>"; };
 		9452002827CF2F7F00D9CBDD /* CheckBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckBox.swift; sourceTree = "<group>"; };
+		948432CF27F8CF5500422A17 /* UIImage Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage Extension.swift"; sourceTree = "<group>"; };
 		94D3D9A827AB2E8C005BA0FC /* Harvest To Home.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Harvest To Home.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		94D3D9AB27AB2E8C005BA0FC /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		94D3D9AD27AB2E8C005BA0FC /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -183,6 +185,7 @@
 				9452002827CF2F7F00D9CBDD /* CheckBox.swift */,
 				7FA4EBDE27F23877006F73DF /* FoodInfo.swift */,
 				7F6A126227F50F82002027D5 /* MonthPickerView.swift */,
+				948432CF27F8CF5500422A17 /* UIImage Extension.swift */,
 			);
 			path = "Harvest To Home";
 			sourceTree = "<group>";
@@ -346,6 +349,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				948432D027F8CF5500422A17 /* UIImage Extension.swift in Sources */,
 				2439EBAE27B9D4B200C4DB4E /* RecipeListVC.swift in Sources */,
 				7FA4EBDF27F23877006F73DF /* FoodInfo.swift in Sources */,
 				7F2CA8DF27CDC3CE0074D528 /* LocationPickerView.swift in Sources */,
