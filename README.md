@@ -35,6 +35,7 @@ https://stackoverflow.com/questions/38714272/how-to-make-uitextview-height-dynam
 https://developer.apple.com/forums/thread/108049
 
 https://developer.apple.com/forums/thread/128830
+https://stackoverflow.com/questions/47884519/is-it-possible-to-use-the-aspect-fill-content-mode-combined-with-the-top-content --UIImage extension
 
 States:
 
