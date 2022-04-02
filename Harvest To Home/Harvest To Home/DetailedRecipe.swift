@@ -58,16 +58,20 @@ class DetailedRecipe: UIViewController {
         let theImageFrame = CGRect(x: view.frame.midX - (view.frame.maxX)/2, y: view.frame.minY, width: view.frame.maxX, height: view.frame.maxY/2)
 
         let imageView = UIImageView(frame: theImageFrame)
-        imageView.contentMode = .scaleAspectFit
         imageView.image = image
+        imageView.image = image.resizeTopAlignedToFill(newWidth: imageView.frame.width)
+        
+        imageView.contentMode = .top
+//        imageView.layer.position =
+        
         view.addSubview(imageView)
         imageView.translatesAutoresizingMaskIntoConstraints = false
 
         imageView.widthAnchor.constraint(equalTo: view.safeAreaLayoutGuide.widthAnchor, multiplier: 1.0).isActive = true
         imageView.heightAnchor.constraint(equalTo: view.safeAreaLayoutGuide.heightAnchor, multiplier: imageView.image!.size.height/imageView.image!.size.width).isActive = true
         imageView.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
+//        imageView.centerYAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
         imageView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 10).isActive = true
-        
 //        imageView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor).isActive = true
 //        imageView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor).isActive = true
         
