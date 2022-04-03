@@ -315,7 +315,7 @@
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
-                                                <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="KDE-zq-yHl" userLabel="FavoritesButton">
+                                                <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="KDE-zq-yHl" userLabel="FavoritesButton" customClass="FavoritesButton" customModule="Harvest_To_Home" customModuleProvider="target">
                                                     <rect key="frame" x="334" y="34" width="50" height="31"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                     <state key="normal" title="Button"/>
@@ -333,7 +333,7 @@
                                             </constraints>
                                         </tableViewCellContentView>
                                         <connections>
-                                            <outlet property="FavoritesButton" destination="KDE-zq-yHl" id="g7g-JC-qkJ"/>
+                                            <outlet property="favoritesButton" destination="KDE-zq-yHl" id="pc2-22-wAi"/>
                                             <outlet property="recipeImageView" destination="LhE-Xr-TQn" id="1B2-jD-HOm"/>
                                             <outlet property="recipeTitleLabel" destination="JnD-Ie-xdZ" id="hRt-wJ-Ypu"/>
                                         </connections>

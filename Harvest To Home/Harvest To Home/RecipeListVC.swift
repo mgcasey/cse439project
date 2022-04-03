@@ -105,6 +105,7 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
     }
     
     
+    
     /// When generating a table cell program hits this method and sets the image and title of cell
     /// - Parameters:
     ///   - tableView: tableview
@@ -115,14 +116,15 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         if let recipesData = self.recipesData {
             recipe.recipeTitleLabel.text = recipesData[indexPath.row].title
             recipe.recipeImageView?.image = recipeImageCache[indexPath.row]
-            let favoriteButtonFrame = CGRect(x: 0, y: 0, width: 40, height: 20)
-            let favoriteButton = CheckBox(frame: favoriteButtonFrame)
-            favoriteButton.addTarget(favoriteButton, action:#selector(CheckBox.buttonClicked(sender:)), for: UIControl.Event.touchUpInside)
+            recipe.favoritesButton.recipeId = recipesData[indexPath.row].id
+            recipe.favoritesButton.recipeTitle = recipesData[indexPath.row].title
+//            let favoriteButtonFrame = CGRect(x: 0, y: 0, width: 40, height: 20)
+//            let favoriteButton = CheckBox(frame: favoriteButtonFrame)
+            recipe.favoritesButton.addTarget(recipe.favoritesButton, action:#selector(FavoritesButton.addToFavorites(sender:)), for: UIControl.Event.touchUpInside)
         }
         
         return recipe
     }
-    
     
     /// When a row is clicked then generate the recipe details page
     /// - Parameters:
@@ -159,7 +161,5 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
                     }
                 }
         }
-        
     }
-    
 }
