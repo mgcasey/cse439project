@@ -2,7 +2,6 @@
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="gTy-zX-x3T">
     <device id="ipad12_9rounded" orientation="portrait" layout="fullscreen" appearance="light"/>
     <dependencies>
-        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -30,6 +29,7 @@
                                 <items>
                                     <tabBarItem image="foodsIcon" id="oMx-Tk-nbr"/>
                                     <tabBarItem image="recipesIcon" id="ilQ-5R-Z0M"/>
+                                    <tabBarItem title="" image="gearshape" catalog="system" id="JfR-1h-Y5M"/>
                                 </items>
                             </tabBar>
                         </subviews>
@@ -53,6 +53,7 @@
     </scenes>
     <resources>
         <image name="foodsIcon" width="30" height="30"/>
+        <image name="gearshape" catalog="system" width="128" height="121"/>
         <image name="recipesIcon" width="32" height="32"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>

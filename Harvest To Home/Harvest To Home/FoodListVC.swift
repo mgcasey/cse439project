@@ -70,6 +70,38 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
 
     }
     
+    
+    /// Will check to see if the state or month have been changed, update those fields, and reload the data accordingly.
+    /// - Parameter animated: variable of whether the view animated or not
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        if (self.state != FoodInfo.sharedInstance.currentState ||
+            self.currentMonth != FoodInfo.sharedInstance.currentMonth) {
+            print("shared instance \(FoodInfo.sharedInstance.currentState)")
+            print("state:\(self.state)")
+            self.spinner.startAnimating()
+            
+            self.state = FoodInfo.sharedInstance.currentState
+            currentStateButton.setTitle(state, for: .normal)
+            self.currentMonth = FoodInfo.sharedInstance.currentMonth
+            currentMonthButton.setTitle(months[currentMonth-1], for: .normal)
+            self.setFoodsInSeason(completion: { success in
+
+                if success {
+                    print("setting was successful")
+                    self.foodTableView.reloadData()
+                    self.spinner.stopAnimating()
+
+                } else {
+                    print("setting was not successful")
+                }
+
+            })
+        }
+    }
+    
+    
+    
     // MARK: Firebase Methods
         
         /// This function queries Firestore to retrieve all of the seasonal foods for the passed in month and state. The return will be an array of strings of all of the foods' names.
@@ -246,10 +278,10 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     
 
     func setState() {
-        let locationManager = CLLocationManager()
-        locationManager.delegate = self
-        locationManager.requestLocation()
-//
+//        let locationManager = CLLocationManager()
+//        locationManager.delegate = self
+//        locationManager.requestLocation()
+        
         let defaults = UserDefaults.standard
         if let state = defaults.string(forKey: "currentState") {
             print("current state: \(state)")
@@ -548,7 +580,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         switch status {
                 case .notDetermined:
                     print("notDetermined")
-                    manager.requestWhenInUseAuthorization()
+//                    manager.requestWhenInUseAuthorization()
                 case .restricted:
                     print("restricted")
                     // Inform user about the restriction

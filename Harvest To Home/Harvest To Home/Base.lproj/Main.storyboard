@@ -11,7 +11,7 @@
         <!--Settings-->
         <scene sceneID="tne-QT-ifu">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="Harvest_To_Home" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="BYZ-38-t0r" customClass="SettingsListVC" customModule="Harvest_To_Home" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
                         <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -19,10 +19,11 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
                     <tabBarItem key="tabBarItem" title="Settings" image="gearshape" catalog="system" id="mkF-d9-G0m"/>
+                    <navigationItem key="navigationItem" id="kkz-IT-6e6"/>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1252.1739130434783" y="1622.5446428571429"/>
+            <point key="canvasLocation" x="1754" y="1623"/>
         </scene>
         <!--Foods-->
         <scene sceneID="iXZ-Ke-mnw">
@@ -276,6 +277,7 @@
                     <connections>
                         <segue destination="VP7-RR-NqZ" kind="relationship" relationship="viewControllers" id="85J-gw-ezM"/>
                         <segue destination="ZI0-hm-PIG" kind="relationship" relationship="viewControllers" id="HfX-LR-yJs"/>
+                        <segue destination="eTu-17-e7f" kind="relationship" relationship="viewControllers" id="CJ3-3R-CUf"/>
                     </connections>
                 </tabBarController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="OaP-Bl-cb6" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -418,20 +420,24 @@
             </objects>
             <point key="canvasLocation" x="-7.2463768115942031" y="1622.5446428571429"/>
         </scene>
-        <!--Navigation Controller-->
+        <!--Settings-->
         <scene sceneID="rPE-Lm-NfX">
             <objects>
                 <navigationController automaticallyAdjustsScrollViewInsets="NO" id="eTu-17-e7f" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Settings" image="gearshape" catalog="system" id="bdn-fp-DrW"/>
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="Rwl-C4-78l">
                         <rect key="frame" x="0.0" y="44" width="414" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="rootViewController" id="zaT-Dp-lD7"/>
+                    </connections>
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="xdp-SZ-Mel" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-600" y="-145"/>
+            <point key="canvasLocation" x="852" y="1623"/>
         </scene>
         <!--Recipe-->
         <scene sceneID="vl0-iU-NtU">
