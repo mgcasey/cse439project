@@ -24,6 +24,7 @@
 		9452002727C95E1200D9CBDD /* ErrorDisplays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9452002627C95E1200D9CBDD /* ErrorDisplays.swift */; };
 		9452002927CF2F7F00D9CBDD /* CheckBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9452002827CF2F7F00D9CBDD /* CheckBox.swift */; };
 		948432D027F8CF5500422A17 /* UIImage Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 948432CF27F8CF5500422A17 /* UIImage Extension.swift */; };
+		948432D227FA0F5D00422A17 /* FavoritedRecipes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 948432D127FA0F5D00422A17 /* FavoritedRecipes.swift */; };
 		94D3D9AC27AB2E8C005BA0FC /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D3D9AB27AB2E8C005BA0FC /* AppDelegate.swift */; };
 		94D3D9AE27AB2E8C005BA0FC /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D3D9AD27AB2E8C005BA0FC /* SceneDelegate.swift */; };
 		94D3D9B027AB2E8C005BA0FC /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D3D9AF27AB2E8C005BA0FC /* ViewController.swift */; };
@@ -74,6 +75,7 @@
 		9452002627C95E1200D9CBDD /* ErrorDisplays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorDisplays.swift; sourceTree = "<group>"; };
 		9452002827CF2F7F00D9CBDD /* CheckBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckBox.swift; sourceTree = "<group>"; };
 		948432CF27F8CF5500422A17 /* UIImage Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage Extension.swift"; sourceTree = "<group>"; };
+		948432D127FA0F5D00422A17 /* FavoritedRecipes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritedRecipes.swift; sourceTree = "<group>"; };
 		94D3D9A827AB2E8C005BA0FC /* Harvest To Home.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Harvest To Home.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		94D3D9AB27AB2E8C005BA0FC /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		94D3D9AD27AB2E8C005BA0FC /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -139,6 +141,7 @@
 				2439EBAD27B9D4B200C4DB4E /* RecipeListVC.swift */,
 				94D3D9DD27ACE05E005BA0FC /* RecipeStructs.swift */,
 				2439EBAF27B9D9BE00C4DB4E /* RecipeCell.swift */,
+				948432D127FA0F5D00422A17 /* FavoritedRecipes.swift */,
 			);
 			name = "Recipe Files";
 			sourceTree = "<group>";
@@ -369,6 +372,7 @@
 				94D3D9AC27AB2E8C005BA0FC /* AppDelegate.swift in Sources */,
 				94D3D9AE27AB2E8C005BA0FC /* SceneDelegate.swift in Sources */,
 				9452002727C95E1200D9CBDD /* ErrorDisplays.swift in Sources */,
+				948432D227FA0F5D00422A17 /* FavoritedRecipes.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
