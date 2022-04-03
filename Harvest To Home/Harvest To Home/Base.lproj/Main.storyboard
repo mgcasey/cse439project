@@ -308,13 +308,19 @@
                                                         <constraint firstAttribute="width" constant="90" id="jNE-Ck-VxS"/>
                                                     </constraints>
                                                 </imageView>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="RecipeLabel" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="JnD-Ie-xdZ">
-                                                    <rect key="frame" x="113.5" y="40" width="263" height="20"/>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="RecipeLabel" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="JnD-Ie-xdZ">
+                                                    <rect key="frame" x="114" y="40" width="212" height="20"/>
                                                     <accessibility key="accessibilityConfiguration" identifier="Recipe Title"/>
                                                     <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
+                                                <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="KDE-zq-yHl" userLabel="FavoritesButton">
+                                                    <rect key="frame" x="334" y="34" width="50" height="31"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                    <state key="normal" title="Button"/>
+                                                    <buttonConfiguration key="configuration" style="plain" image="star" catalog="system"/>
+                                                </button>
                                             </subviews>
                                             <constraints>
                                                 <constraint firstItem="LhE-Xr-TQn" firstAttribute="top" secondItem="VwS-h8-fdF" secondAttribute="topMargin" constant="-5" id="8Im-M9-cO8"/>
@@ -327,6 +333,7 @@
                                             </constraints>
                                         </tableViewCellContentView>
                                         <connections>
+                                            <outlet property="FavoritesButton" destination="KDE-zq-yHl" id="g7g-JC-qkJ"/>
                                             <outlet property="recipeImageView" destination="LhE-Xr-TQn" id="1B2-jD-HOm"/>
                                             <outlet property="recipeTitleLabel" destination="JnD-Ie-xdZ" id="hRt-wJ-Ypu"/>
                                         </connections>
@@ -334,7 +341,7 @@
                                 </prototypes>
                             </tableView>
                             <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="medium" id="wlc-hi-KCW" userLabel="Spinner">
-                                <rect key="frame" x="0.0" y="88" width="414" height="725"/>
+                                <rect key="frame" x="0.0" y="292" width="414" height="521"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                             </activityIndicatorView>
                         </subviews>
@@ -477,6 +484,7 @@
         <image name="house" catalog="system" width="128" height="106"/>
         <image name="location.magnifyingglass" catalog="system" width="128" height="115"/>
         <image name="recipesIcon" width="32" height="32"/>
+        <image name="star" catalog="system" width="128" height="116"/>
         <systemColor name="labelColor">
             <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

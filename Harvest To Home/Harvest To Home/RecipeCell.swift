@@ -11,9 +11,6 @@ class RecipeCell: UITableViewCell {
 
     @IBOutlet weak var recipeImageView: UIImageView!
     @IBOutlet weak var recipeTitleLabel: UILabel!
-    @IBOutlet weak var recipeTimeLabel: UILabel!
-    @IBOutlet weak var recipeServingsLabel: UILabel!
-    @IBOutlet weak var recipeIngredientsLabel: UILabel!
+    @IBOutlet weak var FavoritesButton: UIButton!
     
-
 }
