@@ -9,6 +9,7 @@ import UIKit
 import Firebase
 import CoreLocation
 import SwiftUI
+import AppTrackingTransparency
 
 
 class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, CLLocationManagerDelegate {
@@ -67,7 +68,20 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         
         setCurrentMonth()
         setState()
+        
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0, execute: {
+            // Tracking request - don't do anything https://medium.nextlevelswift.com/app-tracking-transparency-framework-in-swift-and-ios-14-5-45f73697174a
+            if #available(iOS 14, *) {
+                ATTrackingManager.requestTrackingAuthorization(completionHandler: { status in
+                    print("got permission")
+                })
+            } else {
+                print("did not get permission")
+            }
+        })
 
+        
     }
     
     
