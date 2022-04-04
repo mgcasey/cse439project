@@ -11,20 +11,26 @@ class NutrientCell: UITableViewCell {
 
     let myView = UIView()
     var nutrientBar = UIView()
+    var dailyValBarOverlay = UIView()
+    var blankLabel = UILabel()
     var nutrientName = UILabel()
     var nutrientValueAndUnits = UILabel()
     var nutrientDailyValues = UILabel()
+    var dailyValFloat = 0.5
+    
     
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         addSubview(myView)
         addSubview(nutrientBar)
+        addSubview(dailyValBarOverlay)
         addSubview(nutrientName)
         addSubview(nutrientValueAndUnits)
         addSubview(nutrientDailyValues)
         
         configureBaseLayer()
         configureNutrientBar()
+        configureDailyValBarOverlay()
         configureNutrientName()
         configureNutrientValues()
     }
@@ -39,6 +45,7 @@ class NutrientCell: UITableViewCell {
         myView.topAnchor.constraint(equalTo: topAnchor).isActive = true
         //myView.backgroundColor = UIColor.blue
     }
+   
     func configureNutrientBar(){
         nutrientBar.layer.cornerRadius = 10
         nutrientBar.clipsToBounds = true
@@ -51,6 +58,23 @@ class NutrientCell: UITableViewCell {
         
         nutrientBar.backgroundColor = UIColor.black
     }
+    func configureDailyValBarOverlay(){
+        
+        dailyValBarOverlay.layer.cornerRadius = 10
+        dailyValBarOverlay.clipsToBounds = true
+        
+        dailyValBarOverlay.translatesAutoresizingMaskIntoConstraints = false
+        dailyValBarOverlay.bottomAnchor.constraint(equalTo: nutrientBar.bottomAnchor).isActive = true
+        dailyValBarOverlay.leftAnchor.constraint(equalTo: nutrientBar.leftAnchor).isActive = true
+        dailyValBarOverlay.heightAnchor.constraint(equalTo: nutrientBar.heightAnchor).isActive = true
+//        if let n = NumberFormatter().number(from: blankLabel.text ?? "0.2"){
+//            let floatDV = CGFloat(truncating: n)
+        dailyValBarOverlay.widthAnchor.constraint(equalTo: nutrientBar.widthAnchor, multiplier: dailyValFloat).isActive = true
+        print("val Percent here \(dailyValFloat)")
+
+        dailyValBarOverlay.backgroundColor = UIColor.red
+    }
+    
     func configureNutrientName(){
         nutrientName.numberOfLines = 0
         nutrientName.adjustsFontSizeToFitWidth = true
@@ -68,11 +92,14 @@ class NutrientCell: UITableViewCell {
         nutrientValueAndUnits.rightAnchor.constraint(equalTo: nutrientBar.rightAnchor).isActive = true
         nutrientValueAndUnits.heightAnchor.constraint(equalToConstant: 30).isActive = true
         nutrientValueAndUnits.topAnchor.constraint(equalTo: myView.topAnchor, constant: 5).isActive=true
+        print ("testing here \(String(describing: nutrientValueAndUnits.text))")
     }
-    func setBarAndLabels(name: String, unitValues: String, dailyValues: String){
+    func setBarAndLabels(name: String, valPercentage: Double, unitValues: String, dailyValues: String){
         nutrientName.text = name
-        //nutrientPercentage = division
-        nutrientValueAndUnits.text = unitValues
-        nutrientDailyValues.text = dailyValues
+        dailyValFloat = valPercentage
+        nutrientValueAndUnits.text = dailyValues
+        nutrientDailyValues.text = unitValues
+        print("val Percent \(valPercentage)")
+        //configureDailyValBarOverlay()
     }
 }
