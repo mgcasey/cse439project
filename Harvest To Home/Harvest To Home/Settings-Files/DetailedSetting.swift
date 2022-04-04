@@ -55,8 +55,8 @@ class DetailedSetting: UIViewController {
         settingsTextView.adjustsFontForContentSizeCategory = true
 
         settingsTextView.topAnchor.constraint(equalTo: view.topAnchor).isActive=true
-        settingsTextView.leftAnchor.constraint(equalTo: view.leftAnchor, constant: 10).isActive = true
-        settingsTextView.rightAnchor.constraint(equalTo: view.rightAnchor, constant: 10).isActive = true
+        settingsTextView.leftAnchor.constraint(equalTo: view.leftAnchor, constant: 20).isActive = true
+        settingsTextView.rightAnchor.constraint(equalTo: view.rightAnchor).isActive = true
         settingsTextView.bottomAnchor.constraint(equalTo: view.bottomAnchor).isActive = true
     }
     
