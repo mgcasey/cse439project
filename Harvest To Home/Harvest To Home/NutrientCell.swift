@@ -28,11 +28,11 @@ class NutrientCell: UITableViewCell {
         addSubview(nutrientValueAndUnits)
         addSubview(nutrientDailyValues)
         
-        configureBaseLayer()
-        configureNutrientBar()
-        configureDailyValBarOverlay()
-        configureNutrientName()
-        configureNutrientValues()
+//        configureBaseLayer()
+//        configureNutrientBar()
+////        configureDailyValBarOverlay()
+//        configureNutrientName()
+//        configureNutrientValues()
     }
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
@@ -70,7 +70,7 @@ class NutrientCell: UITableViewCell {
 //        if let n = NumberFormatter().number(from: blankLabel.text ?? "0.2"){
 //            let floatDV = CGFloat(truncating: n)
         dailyValBarOverlay.widthAnchor.constraint(equalTo: nutrientBar.widthAnchor, multiplier: dailyValFloat).isActive = true
-        print("val Percent here \(dailyValFloat)")
+        print("val Percent in configure func \(dailyValFloat)")
 
         dailyValBarOverlay.backgroundColor = UIColor.red
     }
@@ -99,7 +99,11 @@ class NutrientCell: UITableViewCell {
         dailyValFloat = valPercentage
         nutrientValueAndUnits.text = dailyValues
         nutrientDailyValues.text = unitValues
-        print("val Percent \(valPercentage)")
-        //configureDailyValBarOverlay()
+        print("val Percent in setBarAndLabels func \(valPercentage)")
+        configureBaseLayer()
+        configureNutrientBar()
+        configureDailyValBarOverlay()
+        configureNutrientName()
+        configureNutrientValues()
     }
 }

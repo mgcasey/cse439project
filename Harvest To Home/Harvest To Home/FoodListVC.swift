@@ -363,8 +363,12 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         if let foodImage = UIImage(named: lowerCasedFood){
             food.foodImage.image = foodImage
         } else if let foodImage = UIImage(named: String(lowerCasedFood.dropLast(1))) {
-
-            food.foodImage.image = foodImage
+            let foodPadding: CGFloat = -15
+            food.foodImage.contentMode = .scaleAspectFill
+            food.foodImage.image = foodImage.withAlignmentRectInsets(UIEdgeInsets(top: foodPadding, left: foodPadding, bottom: foodPadding, right: foodPadding))
+            //food.foodImage.image = foodImage.resizableImage(withCapInsets: UIEdgeInsets(top: foodPadding, left: foodPadding, bottom: foodPadding, right: foodPadding), resizingMode: .stretch)
+//            food.foodImage.image = foodImage
+            //food.foodImage.backgroundColor = UIColor.red
     
         } else{
             food.foodImage.image = UIImage(named: "defaultFood")
@@ -372,10 +376,16 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         food.foodImage.layer.cornerRadius = 10
         food.foodImage.clipsToBounds = true
         food.foodImage.heightAnchor.constraint(equalTo: food.foodImage.widthAnchor).isActive = true
+        
+        //food.foodImage.bounds = view.frame.inset(by: UIEdgeInsets(top: 15, left: 15, bottom: 15, right: 15))
         food.foodImage.layer.borderColor = UIColor.lightGray.cgColor
         food.foodImage.layer.borderWidth = 1.0
+        //food.foodImage.layer.backgroundColor = UIColor.red.cgColor
+        //food.foodImage.backgroundColor = UIColor.blue
+        
 //        let foodImageBG = UIView()
 //        view.addSubview(foodImageBG)
+//        foodImageBG.translatesAutoresizingMaskIntoConstraints = false
 //        foodImageBG.layer.cornerRadius = 50
 //        foodImageBG.clipsToBounds = true
 //        foodImageBG.translatesAutoresizingMaskIntoConstraints = false
