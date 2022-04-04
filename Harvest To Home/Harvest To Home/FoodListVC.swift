@@ -338,6 +338,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             self.currentMonth = currentMonth
             let defaults = UserDefaults.standard
             defaults.set(self.months[currentMonth-1], forKey:"currentMonth")
+            currentMonthButton.setTitle(self.months[currentMonth-1], for: .normal)
             FoodInfo.sharedInstance.currentMonth = currentMonth
         }
 
