@@ -118,8 +118,7 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
             recipe.recipeImageView?.image = recipeImageCache[indexPath.row]
             recipe.favoritesButton.recipeId = recipesData[indexPath.row].id
             recipe.favoritesButton.recipeTitle = recipesData[indexPath.row].title
-//            let favoriteButtonFrame = CGRect(x: 0, y: 0, width: 40, height: 20)
-//            let favoriteButton = CheckBox(frame: favoriteButtonFrame)
+
             recipe.favoritesButton.addTarget(recipe.favoritesButton, action:#selector(FavoritesButton.addToFavorites(sender:)), for: UIControl.Event.touchUpInside)
         }
         
