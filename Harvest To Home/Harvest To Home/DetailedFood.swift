@@ -51,7 +51,6 @@ class DetailedFood: UIViewController {
         foodTextView.rightAnchor.constraint(equalTo: view.rightAnchor).isActive = true
         foodTextView.bottomAnchor.constraint(equalTo: nutrientTableView.topAnchor, constant: 0).isActive = true
         
-        //nutrientTableView.tableViewConstraints(to: view)
         nutrientTableView.translatesAutoresizingMaskIntoConstraints = false
         nutrientTableView.topAnchor.constraint(equalTo: foodTextView.bottomAnchor, constant: 40).isActive = true
         nutrientTableView.leadingAnchor.constraint(equalTo: view.leadingAnchor).isActive=true
@@ -99,14 +98,5 @@ extension DetailedFood: UITableViewDelegate, UITableViewDataSource{
         print("set bar and labels")
 
         return cell
-    }
-}
-extension UIView{
-    func tableViewConstraints(to superView: UIView){
-        translatesAutoresizingMaskIntoConstraints = false
-        topAnchor.constraint(equalTo: superView.topAnchor).isActive = true
-        leadingAnchor.constraint(equalTo: superView.leadingAnchor).isActive=true
-        trailingAnchor.constraint(equalTo: superView.trailingAnchor).isActive = true
-        bottomAnchor.constraint(equalTo: superView.bottomAnchor).isActive = true
     }
 }

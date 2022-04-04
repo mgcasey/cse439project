@@ -13,14 +13,9 @@ import SwiftUI
 
 class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, CLLocationManagerDelegate {
     
-    
-
     @IBOutlet weak var foodTableView: UITableView!
-    
     @IBOutlet weak var currentStateButton: UIButton!
-    
     @IBOutlet weak var spinner: UIActivityIndicatorView!
-    
     @IBOutlet weak var currentMonthButton: UIButton!
     let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
     
@@ -31,8 +26,6 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     
     // Name of food, month that begins season, month that ends season
     typealias FoodDataInfo = (String, Int, Int)
-    
-    
 
     var state: String = "Missouri"
     var currentMonth: Int = 4
@@ -46,7 +39,6 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     var percentList: [Double] = []
     
     //Source: https://www.fda.gov/media/135301/download
-//    Daily Values
     let dailyValues = ["Protein": 50, "Total lipid (fat)":78, "Carbohydrate, by difference":275, "Energy": 2000, "Fiber, total dietary": 28, "Calcium, Ca": 1300, "Iron, Fe": 18, "Magnesium, Mg": 420, "Phosphorus, P": 1250, "Potassium, K": 4700, "Sodium, Na":2300, "Zinc, Zn":11, "Copper, Cu":0.9, "Selenium, Se":55, "Vitamin A, RAE":900, "Vitamin E (alpha-tocopherol)": 15, "Vitamin D (D2 + D3)": 20, "Vitamin C, total ascorbic acid":90, "Thiamin": 1.2, "Niacin": 16, "Vitamin B-6": 1.7, "Vitamin B-12": 2.4, "Choline, total": 550, "Vitamin K (phylloquinone)": 120, "Folic acid": 400, "Cholesterol": 300, "Fatty acids, total saturated": 20, "Riboflavin":1.3]
     let otherValues = ["Alcohol, ethyl","Water", "Caffeine", "Theobromine", "Retinol", "Carotene, beta", "Carotene, alpha", "Cryptoxanthin, beta", "Lycopene", "Lutein + zeaxanthin", "Folate, food", "Folate, DFE", "Vitamin E, added", "Vitamin B-12, added","SFA 4:0", "SFA 6:0", "SFA 8:0", "SFA 10:0", "SFA 12:0", "SFA 14:0", "SFA 16:0", "SFA 18:0", "MUFA 18:1", "PUFA 18:2", "PUFA 18:3", "PUFA 20:4", "PUFA 22:6 n-3 (DHA)", "MUFA 16:1", "PUFA 18:4", "MUFA 20:1", "PUFA 2:5 n-3 (EPA)", "MUFA 22:1", "PUFA 22:5 n-3 (DPA)", "Fatty acids, total monounsaturated", "Fatty acids, total polyunsaturated","Folate, total"]
     
@@ -54,19 +46,13 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         super.viewDidLoad()
         foodTableView.delegate = self
         foodTableView.dataSource = self
-
-        
         title = "Seasonal Foods"
         
         currentStateButton.addTarget(self, action: #selector(presentLocationPickerView), for: .touchUpInside)
-        
         currentMonthButton.addTarget(self, action: #selector(presentMonthPickerView), for: .touchUpInside)
-
-        // Do any additional setup after loading the view.
         
         self.spinner.hidesWhenStopped = true
         self.spinner.center = CGPoint(x:self.view.bounds.size.width/2.0,y: self.view.bounds.size.height/2.0);
-
         self.spinner.startAnimating()
         
 //        //---------------------------------------------------------
@@ -107,16 +93,12 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                     print("Error getting documents: \(err)")
                 } else {
                     for document in querySnapshot!.documents {
-                        
                         guard let data = try?  JSONSerialization.data(withJSONObject: document.data(), options: []) else { return }
-                        
                         guard let food = try? JSONDecoder().decode(FBSeasonalFood.self, from: data) else { return }
-                        
                         if food.end > currentMonth {
                             foodsInSeason.append(food.name)
                         }
                     }
-                    
                     completion(foodsInSeason)
                 }
             }
@@ -143,23 +125,16 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                     print("Document successfully written!")
                 }
             }
-
         }
-        
     }
     
     // MARK: Nutrition API Methods
-        
-        
-        
         /// This function calls the USDA Nutrition API using an FDC ID, which is a unique Int that represents a unique item of food in the USDA's API system.
         /// - Parameter fdcId: An Int representing a unique identifier for a food item in the USDA's API system.
         /// - Returns: A list of LabelNutrients, which includes the name of the nutrients as well as their values.
         func getNutrientData(withFdcID fdcId: Int) -> LabelNutrients {
-    //        let fdcId = "2015943"
             let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/food/\(fdcId)?api_key=\(nutritionAPIKey)")
             var nutrients: LabelNutrients = LabelNutrients(fat: nil, saturatedFat: nil, transFat: nil, cholesterol: nil, sodium: nil, carbohydrates: nil, fiber: nil, sugars: nil, protein: nil, calcium: nil, iron: nil, potassium: nil, calories: nil)
-            
             do {
                 let data = try Data(contentsOf: requestUrl!)
                 print(data)
@@ -181,10 +156,8 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                 } catch {
                     print("error: ", error)
                 }
-            
             // catch block from: https://stackoverflow.com/questions/55389926/error-handling-using-jsondecoder-in-swift
             return nutrients
-
         }
     
     /// This function gets the nutrient data for a given food.
@@ -222,10 +195,8 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             } catch {
                 print("error: ", error)
             }
-        
         return nutrientList
     }
-    
     
     /// This function is similar to `getFoodNutrientData` except that it gets *all* nutrition data associated with the food. This includes packaging details, brand information, and other pieces of data.
     /// - Parameter food: A String representing the food for which the nutrition data should be returned
@@ -256,20 +227,15 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                } catch {
                    fatalError("Failed to decode file from bundle: \(error.localizedDescription)")
                }
-        
         return nutritionSearchResults
-       
     }
     
     
     // MARK: Location and Time Setter Methods
-    
-
     func setState() {
         let locationManager = CLLocationManager()
         locationManager.delegate = self
         locationManager.requestLocation()
-//
         let defaults = UserDefaults.standard
         if let state = defaults.string(forKey: "currentState") {
             print("current state: \(state)")
@@ -282,24 +248,17 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                     print("setting was successful")
                     self.foodTableView.reloadData()
                     self.spinner.stopAnimating()
-
                 } else {
                     print("setting was not successful")
                 }
-
             })
         } else {
             presentLocationPickerView()
         }
-//        presentLocationPickerView()
     }
-    
-
-    
     
     /// This function sets the current month variable using Swift's built-in Date and Calendar classes.
     func setCurrentMonth() {
-        
         let defaults = UserDefaults.standard
         if let month = defaults.string(forKey: "currentMonth") {
             self.currentMonth = self.months.firstIndex(of: month)!+1
@@ -315,16 +274,12 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             currentMonthButton.setTitle(self.months[currentMonth-1], for: .normal)
             FoodInfo.sharedInstance.currentMonth = currentMonth
         }
-
     }
     
     
     // MARK: View Population Methods
-    
-    
     /// This function sets the foods in season variable once the state has been set.
     func setFoodsInSeason(completion: @escaping (_ success: Bool) -> Void) {
-
         self.getFoodsInSeason(forState: self.state, currentMonth: self.currentMonth, completion: {foods in
             self.foodsInSeason = foods
             FoodInfo.sharedInstance.foodsInSeason = foods
@@ -333,17 +288,11 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                 completion(false)
             } else {
                 completion(true)
-
             }
-            
-            
         })
     }
     
-    
     // MARK: Table View Methods
-    
-    
     /// This is part of the table view methods, determines how many cells there are.
     /// - Parameters:
     ///   - tableView: table view in the app
@@ -357,7 +306,6 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         let food = foodTableView.dequeueReusableCell(withIdentifier: "Food", for: indexPath) as! FoodCell
 
         food.foodName.text = self.foodsInSeason[indexPath.row]
-            
         //populate image
         let lowerCasedFood = self.foodsInSeason[indexPath.row].lowercased()
         if let foodImage = UIImage(named: lowerCasedFood){
@@ -368,8 +316,6 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             food.foodImage.image = foodImage.withAlignmentRectInsets(UIEdgeInsets(top: foodPadding, left: foodPadding, bottom: foodPadding, right: foodPadding))
             //food.foodImage.image = foodImage.resizableImage(withCapInsets: UIEdgeInsets(top: foodPadding, left: foodPadding, bottom: foodPadding, right: foodPadding), resizingMode: .stretch)
 //            food.foodImage.image = foodImage
-            //food.foodImage.backgroundColor = UIColor.red
-    
         } else{
             food.foodImage.image = UIImage(named: "defaultFood")
         }
@@ -413,7 +359,6 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             if let foodImage = UIImage(named: lowerCasedFood){
                 detailedFood.dFoodImage = foodImage
             } else if let foodImage = UIImage(named: String(lowerCasedFood.dropLast(1))) {
-                
                 detailedFood.dFoodImage = foodImage
         
             } else{
