@@ -40,7 +40,6 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
             self.fetchRecipesData()
             self.cacheRecipeImages()
             DispatchQueue.main.async {
-                print("UPDATING")
                 self.recipeTableView.reloadData()
                 self.spinner.stopAnimating()
             }
@@ -55,6 +54,8 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
             self.currentMonth != FoodInfo.sharedInstance.currentMonth) {
 
             self.spinner.startAnimating()
+            self.recipesData = []
+            self.recipeTableView.reloadData()
             
             self.foodsInSeason = FoodInfo.sharedInstance.foodsInSeason
             self.state = FoodInfo.sharedInstance.currentState
@@ -64,7 +65,6 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
                 self.fetchRecipesData()
                 self.cacheRecipeImages()
                 DispatchQueue.main.async {
-                    print("UPDATING")
                     self.recipeTableView.reloadData()
                     self.spinner.stopAnimating()
                 }
@@ -74,7 +74,6 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
     
     /// Fetches the general recipe data for all recipes that match some of the seasonal ingredients passed in
     func fetchRecipesData() {
-        print("FETCHING")
         var seasonal = ""
         for food in self.foodsInSeason {
             seasonal = seasonal + food.lowercased() + ",+"
@@ -98,7 +97,6 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
                 return
             }
             self.recipesData = tempRecipesData
-            print("FINISHED FETCHING")
         }
     }
     
