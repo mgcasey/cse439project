@@ -11,22 +11,21 @@ class NutrientCell: UITableViewCell {
 
     let myView = UIView()
     var nutrientBar = UIView()
+    var dailyValBarOverlay = UIView()
     var nutrientName = UILabel()
     var nutrientValueAndUnits = UILabel()
     var nutrientDailyValues = UILabel()
+    var dailyValFloat = 0.5
+    var checkIfVisited = false
     
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         addSubview(myView)
         addSubview(nutrientBar)
+        addSubview(dailyValBarOverlay)
         addSubview(nutrientName)
         addSubview(nutrientValueAndUnits)
         addSubview(nutrientDailyValues)
-        
-        configureBaseLayer()
-        configureNutrientBar()
-        configureNutrientName()
-        configureNutrientValues()
     }
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
@@ -37,8 +36,8 @@ class NutrientCell: UITableViewCell {
         myView.trailingAnchor.constraint(equalTo: trailingAnchor).isActive = true
         myView.bottomAnchor.constraint(equalTo: bottomAnchor).isActive = true
         myView.topAnchor.constraint(equalTo: topAnchor).isActive = true
-        //myView.backgroundColor = UIColor.blue
     }
+   
     func configureNutrientBar(){
         nutrientBar.layer.cornerRadius = 10
         nutrientBar.clipsToBounds = true
@@ -49,8 +48,23 @@ class NutrientCell: UITableViewCell {
         nutrientBar.heightAnchor.constraint(equalTo: myView.heightAnchor, multiplier: 0.4).isActive = true
         nutrientBar.widthAnchor.constraint(equalTo: myView.widthAnchor, multiplier: 0.9).isActive = true
         
-        nutrientBar.backgroundColor = UIColor.black
+        nutrientBar.backgroundColor = UIColor(red: 210/255, green: 210/255, blue: 210/255, alpha: 1.0)
     }
+    func configureDailyValBarOverlay(){
+        
+        dailyValBarOverlay.layer.cornerRadius = 10
+        dailyValBarOverlay.clipsToBounds = true
+        
+        dailyValBarOverlay.translatesAutoresizingMaskIntoConstraints = false
+        dailyValBarOverlay.bottomAnchor.constraint(equalTo: nutrientBar.bottomAnchor).isActive = true
+        dailyValBarOverlay.leftAnchor.constraint(equalTo: nutrientBar.leftAnchor).isActive = true
+        dailyValBarOverlay.heightAnchor.constraint(equalTo: nutrientBar.heightAnchor).isActive = true
+        dailyValBarOverlay.widthAnchor.constraint(equalTo: nutrientBar.widthAnchor, multiplier: dailyValFloat).isActive = true
+        print("val Percent in configure func \(dailyValFloat)")
+
+        dailyValBarOverlay.backgroundColor = UIColor(red: 101/255, green: 188/255, blue: 73/255, alpha: 1.0)
+    }
+    
     func configureNutrientName(){
         nutrientName.numberOfLines = 0
         nutrientName.adjustsFontSizeToFitWidth = true
@@ -68,11 +82,24 @@ class NutrientCell: UITableViewCell {
         nutrientValueAndUnits.rightAnchor.constraint(equalTo: nutrientBar.rightAnchor).isActive = true
         nutrientValueAndUnits.heightAnchor.constraint(equalToConstant: 30).isActive = true
         nutrientValueAndUnits.topAnchor.constraint(equalTo: myView.topAnchor, constant: 5).isActive=true
+        print ("testing here \(String(describing: nutrientValueAndUnits.text))")
     }
-    func setBarAndLabels(name: String, unitValues: String, dailyValues: String){
-        nutrientName.text = name
-        //nutrientPercentage = division
-        nutrientValueAndUnits.text = unitValues
-        nutrientDailyValues.text = dailyValues
+    func setBarAndLabels(name: String, valPercentage: Double, unitValues: String, dailyValues: String){
+
+        if (checkIfVisited == false){
+            nutrientName.text = name
+            dailyValFloat = valPercentage
+            nutrientValueAndUnits.text = dailyValues
+            nutrientDailyValues.text = unitValues
+            print("val Percent in setBarAndLabels func \(valPercentage)")
+            configureBaseLayer()
+            configureNutrientBar()
+            configureDailyValBarOverlay()
+            configureNutrientName()
+            configureNutrientValues()
+            checkIfVisited = true
+        } else{
+            print ("already set constraints for nutrientcell")
+        }
     }
 }

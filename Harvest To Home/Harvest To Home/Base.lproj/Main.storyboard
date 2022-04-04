@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="QJU-0L-vsL">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="19529" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="QJU-0L-vsL">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19519"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -45,13 +45,14 @@
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="LiA-KC-RpM">
-                                                    <rect key="frame" x="20" y="5" width="75" height="80"/>
+                                                    <rect key="frame" x="20" y="25" width="56" height="60"/>
                                                     <constraints>
-                                                        <constraint firstAttribute="width" constant="75" id="Msu-K8-5IQ"/>
+                                                        <constraint firstAttribute="height" constant="60" id="ON1-l9-CLF"/>
+                                                        <constraint firstAttribute="width" secondItem="LiA-KC-RpM" secondAttribute="height" multiplier="14:15" id="fwd-SQ-KSY"/>
                                                     </constraints>
                                                 </imageView>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Fruit" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yDv-sb-5jS">
-                                                    <rect key="frame" x="130" y="39" width="35" height="22"/>
+                                                    <rect key="frame" x="111" y="39" width="35" height="22"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
@@ -59,7 +60,6 @@
                                             </subviews>
                                             <constraints>
                                                 <constraint firstItem="yDv-sb-5jS" firstAttribute="centerY" secondItem="iFw-gL-bzc" secondAttribute="centerY" id="B7l-J3-TS3"/>
-                                                <constraint firstItem="LiA-KC-RpM" firstAttribute="top" secondItem="iFw-gL-bzc" secondAttribute="topMargin" constant="-6" id="DrL-lT-FNj"/>
                                                 <constraint firstItem="yDv-sb-5jS" firstAttribute="leading" secondItem="LiA-KC-RpM" secondAttribute="trailing" constant="35" id="SeF-T0-Nrz"/>
                                                 <constraint firstItem="LiA-KC-RpM" firstAttribute="leading" secondItem="iFw-gL-bzc" secondAttribute="leadingMargin" id="VC4-DO-ZoT"/>
                                                 <constraint firstAttribute="bottomMargin" secondItem="LiA-KC-RpM" secondAttribute="bottom" constant="4" id="fmQ-tC-FXP"/>
@@ -226,7 +226,7 @@
                                         <rect key="frame" x="0.0" y="44.5" width="414" height="100"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="KJV-d3-zvK" id="VwS-h8-fdF">
-                                            <rect key="frame" x="0.0" y="0.0" width="384.5" height="100"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="385.5" height="100"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="LhE-Xr-TQn">

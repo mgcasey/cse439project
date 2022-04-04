@@ -17,6 +17,9 @@ class DetailedFood: UIViewController {
     var dNutrientList: [String] = []
     var dNutrientValueList: [String] = []
     var dNutrientUnitList: [String] = []
+    var dDailyValPercentAray: [Double] = []
+    let testVal: Double = 0.5
+    
     
     var nutrientTableView = UITableView()
     
@@ -28,7 +31,6 @@ class DetailedFood: UIViewController {
         view.backgroundColor = .white
         let foodImageView = UIImageView(image: dFoodImage)
         view.addSubview(foodImageView)
-        
         foodImageView.translatesAutoresizingMaskIntoConstraints = false
         foodImageView.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
         foodImageView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 30).isActive = true
@@ -49,20 +51,11 @@ class DetailedFood: UIViewController {
         foodTextView.rightAnchor.constraint(equalTo: view.rightAnchor).isActive = true
         foodTextView.bottomAnchor.constraint(equalTo: nutrientTableView.topAnchor, constant: 0).isActive = true
         
-        //nutrientTableView.tableViewConstraints(to: view)
         nutrientTableView.translatesAutoresizingMaskIntoConstraints = false
         nutrientTableView.topAnchor.constraint(equalTo: foodTextView.bottomAnchor, constant: 40).isActive = true
         nutrientTableView.leadingAnchor.constraint(equalTo: view.leadingAnchor).isActive=true
         nutrientTableView.trailingAnchor.constraint(equalTo: view.trailingAnchor).isActive = true
         nutrientTableView.bottomAnchor.constraint(equalTo: view.bottomAnchor).isActive = true
-
-//        nutrientTableView.translatesAutoresizingMaskIntoConstraints = false
-//        nutrientTableView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 40).isActive = true
-//
-//        //nutrientTableView.topAnchor.constraint(equalTo: foodImageView.bottomAnchor).isActive = true
-//        nutrientTableView.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
-//        nutrientTableView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor).isActive = true
-
         
         let nutrientsTestView = UITextView()
         nutrientsTestView.text = "hi im a test"
@@ -70,8 +63,7 @@ class DetailedFood: UIViewController {
         print("here are all search nutrients: \(dSearchNutrientArray)")
         print("here are nutrient values: \(dNutrientValueList)")
         print("here are nutrient units: \(dNutrientUnitList)")
-        
-        
+
     }
  
     override func viewWillAppear(_ animated: Bool) {
@@ -100,18 +92,11 @@ extension DetailedFood: UITableViewDelegate, UITableViewDataSource{
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        
         let cell = tableView.dequeueReusableCell(withIdentifier: "NutrientCell") as! NutrientCell
-        cell.setBarAndLabels(name: dNutrientList[indexPath.row], unitValues: dNutrientValueList[indexPath.row], dailyValues: dNutrientValueList[indexPath.row])
+        cell.setBarAndLabels(name: dNutrientList[indexPath.row], valPercentage: dDailyValPercentAray[indexPath.row], unitValues: dNutrientUnitList[indexPath.row], dailyValues: dNutrientValueList[indexPath.row])
+        print("set bar and labels")
 
         return cell
-    }
-}
-extension UIView{
-    func tableViewConstraints(to superView: UIView){
-        translatesAutoresizingMaskIntoConstraints = false
-        topAnchor.constraint(equalTo: superView.topAnchor).isActive = true
-        leadingAnchor.constraint(equalTo: superView.leadingAnchor).isActive=true
-        trailingAnchor.constraint(equalTo: superView.trailingAnchor).isActive = true
-        bottomAnchor.constraint(equalTo: superView.bottomAnchor).isActive = true
     }
 }
