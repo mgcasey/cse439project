@@ -9,6 +9,7 @@ import UIKit
 import Firebase
 import CoreLocation
 import SwiftUI
+import AppTrackingTransparency
 
 
 class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, CLLocationManagerDelegate {
@@ -67,8 +68,53 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         
         setCurrentMonth()
         setState()
+        
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0, execute: {
+            // Tracking request - don't do anything https://medium.nextlevelswift.com/app-tracking-transparency-framework-in-swift-and-ios-14-5-45f73697174a
+            if #available(iOS 14, *) {
+                ATTrackingManager.requestTrackingAuthorization(completionHandler: { status in
+                    print("got permission")
+                })
+            } else {
+                print("did not get permission")
+            }
+        })
 
+        
     }
+    
+    
+    /// Will check to see if the state or month have been changed, update those fields, and reload the data accordingly.
+    /// - Parameter animated: variable of whether the view animated or not
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        if (self.state != FoodInfo.sharedInstance.currentState ||
+            self.currentMonth != FoodInfo.sharedInstance.currentMonth) {
+            print("shared instance \(FoodInfo.sharedInstance.currentState)")
+            print("state:\(self.state)")
+            self.spinner.startAnimating()
+            
+            self.state = FoodInfo.sharedInstance.currentState
+            currentStateButton.setTitle(state, for: .normal)
+            self.currentMonth = FoodInfo.sharedInstance.currentMonth
+            currentMonthButton.setTitle(months[currentMonth-1], for: .normal)
+            self.setFoodsInSeason(completion: { success in
+
+                if success {
+                    print("setting was successful")
+                    self.foodTableView.reloadData()
+                    self.spinner.stopAnimating()
+
+                } else {
+                    print("setting was not successful")
+                }
+
+            })
+        }
+    }
+    
+    
     
     // MARK: Firebase Methods
         
@@ -246,10 +292,10 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     
 
     func setState() {
-        let locationManager = CLLocationManager()
-        locationManager.delegate = self
-        locationManager.requestLocation()
-//
+//        let locationManager = CLLocationManager()
+//        locationManager.delegate = self
+//        locationManager.requestLocation()
+        
         let defaults = UserDefaults.standard
         if let state = defaults.string(forKey: "currentState") {
             print("current state: \(state)")
@@ -292,6 +338,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             self.currentMonth = currentMonth
             let defaults = UserDefaults.standard
             defaults.set(self.months[currentMonth-1], forKey:"currentMonth")
+            currentMonthButton.setTitle(self.months[currentMonth-1], for: .normal)
             FoodInfo.sharedInstance.currentMonth = currentMonth
         }
 
@@ -548,7 +595,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         switch status {
                 case .notDetermined:
                     print("notDetermined")
-                    manager.requestWhenInUseAuthorization()
+//                    manager.requestWhenInUseAuthorization()
                 case .restricted:
                     print("restricted")
                     // Inform user about the restriction
