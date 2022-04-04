@@ -17,6 +17,7 @@ class NutrientCell: UITableViewCell {
     var nutrientValueAndUnits = UILabel()
     var nutrientDailyValues = UILabel()
     var dailyValFloat = 0.5
+    var checkIfVisited = false
     
     
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
@@ -30,7 +31,7 @@ class NutrientCell: UITableViewCell {
         
 //        configureBaseLayer()
 //        configureNutrientBar()
-////        configureDailyValBarOverlay()
+//        configureDailyValBarOverlay()
 //        configureNutrientName()
 //        configureNutrientValues()
     }
@@ -95,15 +96,21 @@ class NutrientCell: UITableViewCell {
         print ("testing here \(String(describing: nutrientValueAndUnits.text))")
     }
     func setBarAndLabels(name: String, valPercentage: Double, unitValues: String, dailyValues: String){
-        nutrientName.text = name
-        dailyValFloat = valPercentage
-        nutrientValueAndUnits.text = dailyValues
-        nutrientDailyValues.text = unitValues
-        print("val Percent in setBarAndLabels func \(valPercentage)")
-        configureBaseLayer()
-        configureNutrientBar()
-        configureDailyValBarOverlay()
-        configureNutrientName()
-        configureNutrientValues()
+
+        if (checkIfVisited == false){
+            nutrientName.text = name
+            dailyValFloat = valPercentage
+            nutrientValueAndUnits.text = dailyValues
+            nutrientDailyValues.text = unitValues
+            print("val Percent in setBarAndLabels func \(valPercentage)")
+            configureBaseLayer()
+            configureNutrientBar()
+            configureDailyValBarOverlay()
+            configureNutrientName()
+            configureNutrientValues()
+            checkIfVisited = true
+        } else{
+            print ("already visited")
+        }
     }
 }

@@ -95,7 +95,6 @@ extension DetailedFood: UITableViewDelegate, UITableViewDataSource{
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
         let cell = tableView.dequeueReusableCell(withIdentifier: "NutrientCell") as! NutrientCell
-//        let valPercentWithStringFormat: String = String(dDailyValPercentAray[indexPath.row])
         cell.setBarAndLabels(name: dNutrientList[indexPath.row], valPercentage: dDailyValPercentAray[indexPath.row], unitValues: dNutrientUnitList[indexPath.row], dailyValues: dNutrientValueList[indexPath.row])
         print("set bar and labels")
 
