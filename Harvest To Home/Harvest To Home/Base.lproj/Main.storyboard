@@ -238,29 +238,37 @@
                                                     </constraints>
                                                 </imageView>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="RecipeLabel" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" minimumFontSize="9" translatesAutoresizingMaskIntoConstraints="NO" id="JnD-Ie-xdZ">
-                                                    <rect key="frame" x="113.5" y="40" width="263" height="20"/>
+                                                    <rect key="frame" x="113.5" y="40" width="226" height="20"/>
                                                     <accessibility key="accessibilityConfiguration" identifier="Recipe Title"/>
                                                     <fontDescription key="fontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
-                                                <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="KDE-zq-yHl" userLabel="FavoritesButton" customClass="FavoritesButton" customModule="Harvest_To_Home" customModuleProvider="target">
-                                                    <rect key="frame" x="334" y="34" width="50" height="31"/>
-                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="KDE-zq-yHl" userLabel="FavoritesButton" customClass="FavoritesButton" customModule="Harvest_To_Home" customModuleProvider="target">
+                                                    <rect key="frame" x="344.5" y="40" width="30" height="20"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="20" id="Unz-Oo-gSe"/>
+                                                    </constraints>
                                                     <state key="normal" title="Button"/>
                                                     <buttonConfiguration key="configuration" style="plain" image="star" catalog="system"/>
                                                 </button>
                                             </subviews>
                                             <constraints>
+                                                <constraint firstItem="KDE-zq-yHl" firstAttribute="leading" secondItem="JnD-Ie-xdZ" secondAttribute="trailing" constant="5" id="5x6-Vk-zGn"/>
                                                 <constraint firstItem="LhE-Xr-TQn" firstAttribute="top" secondItem="VwS-h8-fdF" secondAttribute="topMargin" constant="-5" id="8Im-M9-cO8"/>
+                                                <constraint firstAttribute="trailing" secondItem="KDE-zq-yHl" secondAttribute="trailing" constant="10" id="FgS-80-ig4"/>
                                                 <constraint firstAttribute="bottom" secondItem="JnD-Ie-xdZ" secondAttribute="bottom" constant="40" id="RCV-St-yBA"/>
+                                                <constraint firstItem="KDE-zq-yHl" firstAttribute="top" secondItem="VwS-h8-fdF" secondAttribute="top" constant="40" id="XLk-ue-Pnz"/>
                                                 <constraint firstItem="JnD-Ie-xdZ" firstAttribute="leading" secondItem="LhE-Xr-TQn" secondAttribute="trailing" constant="8.5" id="exu-Vn-tbz"/>
                                                 <constraint firstItem="LhE-Xr-TQn" firstAttribute="leading" secondItem="VwS-h8-fdF" secondAttribute="leading" constant="15" id="mkx-s1-hj4"/>
                                                 <constraint firstItem="JnD-Ie-xdZ" firstAttribute="top" secondItem="VwS-h8-fdF" secondAttribute="top" constant="40" id="nPo-hT-Wm3"/>
-                                                <constraint firstItem="JnD-Ie-xdZ" firstAttribute="trailing" secondItem="VwS-h8-fdF" secondAttribute="trailingMargin" id="xL2-fh-cJV"/>
+                                                <constraint firstAttribute="bottom" secondItem="KDE-zq-yHl" secondAttribute="bottom" constant="40" id="rjo-s2-M9j"/>
                                                 <constraint firstAttribute="bottomMargin" secondItem="LhE-Xr-TQn" secondAttribute="bottom" constant="-5" id="y7N-Zh-HTm"/>
                                             </constraints>
                                         </tableViewCellContentView>
+                                        <constraints>
+                                            <constraint firstAttribute="trailing" secondItem="JnD-Ie-xdZ" secondAttribute="trailing" constant="74.5" id="I2g-A8-FBw"/>
+                                        </constraints>
                                         <connections>
                                             <outlet property="favoritesButton" destination="KDE-zq-yHl" id="pc2-22-wAi"/>
                                             <outlet property="recipeImageView" destination="LhE-Xr-TQn" id="1B2-jD-HOm"/>
@@ -294,7 +302,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dF0-Gr-uck" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-390" y="1623"/>
+            <point key="canvasLocation" x="-391.304347826087" y="1622.5446428571429"/>
         </scene>
         <!--Favorited Recipes-->
         <scene sceneID="fTz-Xz-Tp6">
@@ -303,14 +311,68 @@
                     <view key="view" contentMode="scaleToFill" id="3Ld-ED-BUp">
                         <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="AzE-kf-d1s">
+                                <rect key="frame" x="0.0" y="88" width="414" height="725"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="100" id="N2N-cT-suC" customClass="RecipeCell" customModule="Harvest_To_Home" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="44.5" width="414" height="100"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="N2N-cT-suC" id="GSD-3g-gc3">
+                                            <rect key="frame" x="0.0" y="0.0" width="414" height="100"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sfQ-iW-C4s">
+                                                    <rect key="frame" x="15" y="6" width="90" height="88"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="90" id="oFa-et-n8O"/>
+                                                    </constraints>
+                                                </imageView>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="RecipeLabel" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="crk-HM-PZE">
+                                                    <rect key="frame" x="113.5" y="40" width="226" height="20"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DfL-7l-OiC" customClass="FavoritesButton" customModule="Harvest_To_Home" customModuleProvider="target">
+                                                    <rect key="frame" x="344.5" y="40" width="30" height="20"/>
+                                                    <state key="normal" title="Button"/>
+                                                    <buttonConfiguration key="configuration" style="plain" image="star" catalog="system"/>
+                                                </button>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="DfL-7l-OiC" firstAttribute="top" secondItem="GSD-3g-gc3" secondAttribute="top" constant="40" id="4uV-fp-3YX"/>
+                                                <constraint firstItem="sfQ-iW-C4s" firstAttribute="leading" secondItem="GSD-3g-gc3" secondAttribute="leading" constant="15" id="5zN-Fe-fP6"/>
+                                                <constraint firstAttribute="bottom" secondItem="crk-HM-PZE" secondAttribute="bottom" constant="40" id="Co2-ps-I9N"/>
+                                                <constraint firstAttribute="trailing" secondItem="DfL-7l-OiC" secondAttribute="trailing" constant="10" id="D0k-Ez-9Ae"/>
+                                                <constraint firstAttribute="bottom" secondItem="DfL-7l-OiC" secondAttribute="bottom" constant="40" id="Iqf-nW-bM2"/>
+                                                <constraint firstAttribute="bottom" secondItem="sfQ-iW-C4s" secondAttribute="bottom" constant="-5" id="O2B-Wd-AjI"/>
+                                                <constraint firstItem="crk-HM-PZE" firstAttribute="top" secondItem="GSD-3g-gc3" secondAttribute="top" constant="40" id="SaN-d7-POr"/>
+                                                <constraint firstItem="DfL-7l-OiC" firstAttribute="leading" secondItem="crk-HM-PZE" secondAttribute="trailing" constant="5" id="d88-q9-s4Z"/>
+                                                <constraint firstAttribute="trailing" secondItem="crk-HM-PZE" secondAttribute="trailing" constant="74.5" id="nWr-oY-uNM"/>
+                                                <constraint firstItem="crk-HM-PZE" firstAttribute="leading" secondItem="sfQ-iW-C4s" secondAttribute="trailing" constant="8.5" id="pzP-WL-oa2"/>
+                                                <constraint firstItem="sfQ-iW-C4s" firstAttribute="top" secondItem="GSD-3g-gc3" secondAttribute="top" constant="-5" id="qwj-uO-EvC"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                </prototypes>
+                            </tableView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="w5l-qv-QO4"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="AzE-kf-d1s" firstAttribute="leading" secondItem="w5l-qv-QO4" secondAttribute="leading" id="Opj-5M-i37"/>
+                            <constraint firstItem="w5l-qv-QO4" firstAttribute="trailing" secondItem="AzE-kf-d1s" secondAttribute="trailing" id="PWJ-LS-26t"/>
+                            <constraint firstItem="AzE-kf-d1s" firstAttribute="top" secondItem="w5l-qv-QO4" secondAttribute="top" id="Vor-Q2-te9"/>
+                            <constraint firstItem="AzE-kf-d1s" firstAttribute="bottom" secondItem="w5l-qv-QO4" secondAttribute="bottom" id="i6a-L3-Hc8"/>
+                        </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="bSE-jf-hjb"/>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="710-eC-2e6" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1617" y="1623"/>
+            <point key="canvasLocation" x="1615.9420289855075" y="1622.5446428571429"/>
         </scene>
         <!--Settings-->
         <scene sceneID="rPE-Lm-NfX">
