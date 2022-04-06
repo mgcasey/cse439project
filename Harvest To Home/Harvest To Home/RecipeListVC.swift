@@ -104,8 +104,6 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         return self.recipesData?.count ?? 0
     }
     
-    
-    
     /// When generating a table cell program hits this method and sets the image and title of cell
     /// - Parameters:
     ///   - tableView: tableview

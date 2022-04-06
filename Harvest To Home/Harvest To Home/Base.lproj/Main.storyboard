@@ -316,7 +316,7 @@
                                 <rect key="frame" x="0.0" y="88" width="414" height="725"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="100" id="N2N-cT-suC" customClass="RecipeCell" customModule="Harvest_To_Home" customModuleProvider="target">
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="FavoritedRecipe" rowHeight="100" id="N2N-cT-suC" customClass="RecipeCell" customModule="Harvest_To_Home" customModuleProvider="target">
                                         <rect key="frame" x="0.0" y="44.5" width="414" height="100"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="N2N-cT-suC" id="GSD-3g-gc3">
@@ -369,6 +369,9 @@
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="bSE-jf-hjb"/>
+                    <connections>
+                        <outlet property="favoritedRecipesTableView" destination="AzE-kf-d1s" id="AN7-wd-rJg"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="710-eC-2e6" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
