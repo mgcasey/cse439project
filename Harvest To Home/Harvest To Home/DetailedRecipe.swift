@@ -31,9 +31,20 @@ class DetailedRecipe: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "Recipe Details"
-        let shareButton = UIBarButtonItem(barButtonSystemItem: .save, target: self, action: #selector(shareRecipe(sender:)))
+        let shareButton = UIBarButtonItem(title: "Share Recipe", style: .plain, target: self, action: #selector(shareRecipe(sender:)))
         self.navigationItem.rightBarButtonItem  = shareButton
         view.backgroundColor = UIColor.systemBackground
+        
+
+//        UIApplication.shared.open(url!) { (result) in
+//            if result {
+//               // The URL was delivered successfully!
+//                print("opened successfully")
+//            } else {
+//                failedToOpenUrl(view: self)
+//            }
+//        }
+        
 
         DispatchQueue.global(qos: .userInitiated).async {
             self.fetchDetailedRecipeInfo()
@@ -45,42 +56,49 @@ class DetailedRecipe: UIViewController {
     }
     
     @objc func shareRecipe(sender: UIView) {
+        //Citation: https://stackoverflow.com/questions/37938722/how-to-implement-share-button-in-swift
+        
         // Setting description
         let description = "Share Recipe"
 
         // Setting url
-        let url : NSURL = NSURL(string: "http://your-url.com/")!
+        let urlString = "harvestToHome:RecipeDetails?name=\(name)"
+        let url = URL(string: urlString)
         
-        let activityViewController : UIActivityViewController = UIActivityViewController(
-            activityItems: [description, url, self.image], applicationActivities: nil)
-        
-        // This lines is for the popover you need to show in iPad
-        activityViewController.popoverPresentationController?.sourceView = (self.view as! UIButton)
-        
-        // This line remove the arrow of the popover to show in iPad
-        activityViewController.popoverPresentationController?.permittedArrowDirections = UIPopoverArrowDirection.down
-        activityViewController.popoverPresentationController?.sourceRect = CGRect(x: 150, y: 150, width: 0, height: 0)
-        
-        // Pre-configuring activity items
-        activityViewController.activityItemsConfiguration = [
-        UIActivity.ActivityType.message
-        ] as? UIActivityItemsConfigurationReading
-        
-//        // Anything you want to exclude
-//        activityViewController.excludedActivityTypes = [
-//            UIActivity.ActivityType.postToWeibo,
-//            UIActivity.ActivityType.print,
-//            UIActivity.ActivityType.assignToContact,
-//            UIActivity.ActivityType.saveToCameraRoll,
-//            UIActivity.ActivityType.addToReadingList,
-//            UIActivity.ActivityType.postToFlickr,
-//            UIActivity.ActivityType.postToVimeo,
-//            UIActivity.ActivityType.postToTencentWeibo,
-//            UIActivity.ActivityType.postToFacebook
-//        ]
-        
-        activityViewController.isModalInPresentation = true
-        self.present(activityViewController, animated: true, completion: nil)
+        if let url = url {
+            let activityViewController : UIActivityViewController = UIActivityViewController(
+                activityItems: [description, url, self.image], applicationActivities: nil)
+            
+            // This lines is for the popover you need to show in iPad
+            activityViewController.popoverPresentationController?.sourceView = (self.view as! UIButton)
+            
+            // This line remove the arrow of the popover to show in iPad
+            activityViewController.popoverPresentationController?.permittedArrowDirections = UIPopoverArrowDirection.down
+            activityViewController.popoverPresentationController?.sourceRect = CGRect(x: 150, y: 150, width: 0, height: 0)
+            
+            // Pre-configuring activity items
+            activityViewController.activityItemsConfiguration = [
+            UIActivity.ActivityType.message
+            ] as? UIActivityItemsConfigurationReading
+            
+    //        // Anything you want to exclude
+    //        activityViewController.excludedActivityTypes = [
+    //            UIActivity.ActivityType.postToWeibo,
+    //            UIActivity.ActivityType.print,
+    //            UIActivity.ActivityType.assignToContact,
+    //            UIActivity.ActivityType.saveToCameraRoll,
+    //            UIActivity.ActivityType.addToReadingList,
+    //            UIActivity.ActivityType.postToFlickr,
+    //            UIActivity.ActivityType.postToVimeo,
+    //            UIActivity.ActivityType.postToTencentWeibo,
+    //            UIActivity.ActivityType.postToFacebook
+    //        ]
+            
+            activityViewController.isModalInPresentation = true
+            self.present(activityViewController, animated: true, completion: nil)
+        } else {
+            badUrl(view: self)
+        }
     }
     
     /// Sets up the title and image at the top of page

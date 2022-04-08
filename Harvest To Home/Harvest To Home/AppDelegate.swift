@@ -34,6 +34,32 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // Use this method to release any resources that were specific to the discarded scenes, as they will not return.
     }
 
+    func application(_ application: UIApplication,
+                     open url: URL,
+                     options: [UIApplication.OpenURLOptionsKey : Any] = [:] ) -> Bool {
+
+        // Determine who sent the URL.
+        let sendingAppID = options[.sourceApplication]
+        print("source application = \(sendingAppID ?? "Unknown")")
+
+        // Process the URL.
+        guard let components = NSURLComponents(url: url, resolvingAgainstBaseURL: true),
+            let urlPath = components.path,
+            let params = components.queryItems else {
+                print("Invalid URL or recipe details path missing")
+                return false
+        }
+        
+        //        "harvestToHome:RecipeDetails?name=\(recipeTitle)"
+        if let recipeTitle = params.first(where: { $0.name == "name" })?.value {
+            print("urlPath (should be recipeDetails?) = \(urlPath)")
+            print("recipeTitle = \(recipeTitle)")
+            return true
+        } else {
+            print("Recipe title missing")
+            return false
+        }
+    }
 
     
 }
