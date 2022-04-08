@@ -62,28 +62,13 @@ class DetailedRecipe: UIViewController {
         imageView.image = image.resizeTopAlignedToFill(newWidth: imageView.frame.width)
         
         imageView.contentMode = .top
-//        imageView.layer.position =
-        
         view.addSubview(imageView)
         imageView.translatesAutoresizingMaskIntoConstraints = false
 
         imageView.widthAnchor.constraint(equalTo: view.safeAreaLayoutGuide.widthAnchor, multiplier: 1.0).isActive = true
         imageView.heightAnchor.constraint(equalTo: view.safeAreaLayoutGuide.heightAnchor, multiplier: imageView.image!.size.height/imageView.image!.size.width).isActive = true
         imageView.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
-//        imageView.centerYAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
         imageView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 10).isActive = true
-//        imageView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor).isActive = true
-//        imageView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor).isActive = true
-        
-       
-//        imageView.heightAnchor.constraint(equalTo: imageView.widthAnchor).isActive = true
-//        let constraints = [
-////            imageView.widthAnchor.constraint(equalTo: view.widthAnchor),
-//            imageView.topAnchor.constraint(equalTo: view.topAnchor),
-//            imageView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-//            imageView.trailingAnchor.constraint(equalTo: view.leadingAnchor)
-//        ]
-//        NSLayoutConstraint.activate(constraints)
         self.view.sendSubviewToBack(imageView)
         return theImageFrame.height
     }
@@ -116,8 +101,6 @@ class DetailedRecipe: UIViewController {
         let scrollView = UIScrollView(frame: scrollFrame)
         scrollView.layer.cornerRadius = 30
         scrollView.backgroundColor = .systemBackground
-//        scrollView.setContentOffset(CGPoint(x: view.frame.midX, y: currentObjectHeight - 100), animated: true)
-        
 
         var currentHeight: CGFloat = 0
         view.addSubview(scrollView)
@@ -126,14 +109,7 @@ class DetailedRecipe: UIViewController {
         scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor).isActive=true
         scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor).isActive = true
         scrollView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor).isActive = true
-//        let constraints = [
-////            imageView.widthAnchor.constraint(equalTo: view.widthAnchor),
-//            scrollView.widthAnchor.constraint(equalTo: view.safeAreaLayoutGuide.widthAnchor),
-//            scrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
-//            scrollView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
-//            scrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor)
-//        ]
-//        NSLayoutConstraint.activate(constraints)
+        
         currentHeight = setupTitle(currentObjectHeight: currentHeight, scrollView: scrollView)
         currentHeight = createSummary(currentObjectHeight: currentHeight, scrollView: scrollView)
         currentHeight = createServingsAndTime(currentObjectHeight: currentHeight, scrollView: scrollView)
@@ -145,9 +121,6 @@ class DetailedRecipe: UIViewController {
         scrollView.contentSize = CGSize(width: view.frame.width, height: currentObjectHeight + currentHeight)
         scrollView.isScrollEnabled = true
         
-//        view.addConstraint(stack.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor))
-//        view.addConstraint(stack.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor))
-//        view.addConstraint(stack.widthAnchor.constraint(equalTo: scrollView.widthAnchor))
         self.view.bringSubviewToFront(scrollView)
 
     }
@@ -209,7 +182,6 @@ class DetailedRecipe: UIViewController {
             let imageView = UIImageView(frame: iconFrame)
             imageView.contentMode = .scaleAspectFit
             imageView.image = UIImage(named: "Timer")
-//            imageView.image.aspectRatio
             scrollView.addSubview(imageView)
             
             //load text
