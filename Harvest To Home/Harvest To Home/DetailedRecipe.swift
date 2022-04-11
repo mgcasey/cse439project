@@ -15,8 +15,13 @@ import Foundation
 
 import UIKit
 import SwiftUI
+import MessageUI
 
-class DetailedRecipe: UIViewController {
+class DetailedRecipe: UIViewController, MFMessageComposeViewControllerDelegate {
+    func messageComposeViewController(_ controller: MFMessageComposeViewController, didFinishWith result: MessageComposeResult) {
+        <#code#>
+    }
+    
     var name: String = ""
     var image: UIImage = UIImage(named: "BlankImage")!
     var recipeId: Int = 0
@@ -56,6 +61,8 @@ class DetailedRecipe: UIViewController {
     }
     
     @objc func shareRecipe(sender: UIView) {
+        let messageViewController = MFMessageComposeViewController()
+        messageViewController.body = "Look at this recipe"
         //Citation: https://stackoverflow.com/questions/37938722/how-to-implement-share-button-in-swift
         
         // Setting description
@@ -65,9 +72,21 @@ class DetailedRecipe: UIViewController {
         let urlString = "harvestToHome:RecipeDetails?name=\(name)"
         let url = URL(string: urlString)
         
+        UIApplication.shared.open(url!) { (result) in
+            if result {
+               // The URL was delivered successfully!
+                print("URL OPENeD")
+            } else {
+                print("URL not OPENeD")
+
+            }
+        }
+        
         if let url = url {
+            let activityViewItems = [description, url, self.image] as [Any]
+            
             let activityViewController : UIActivityViewController = UIActivityViewController(
-                activityItems: [description, url, self.image], applicationActivities: nil)
+                activityItems: activityViewItems, applicationActivities: nil)
             
             // This lines is for the popover you need to show in iPad
             activityViewController.popoverPresentationController?.sourceView = (self.view as! UIButton)
