@@ -359,9 +359,10 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         if let foodImage = UIImage(named: lowerCasedFood){
             food.foodImage.image = foodImage
         } else if let foodImage = UIImage(named: String(lowerCasedFood.dropLast(1))) {
-            let foodPadding: CGFloat = -15
-            food.foodImage.contentMode = .scaleAspectFill
-            food.foodImage.image = foodImage.withAlignmentRectInsets(UIEdgeInsets(top: foodPadding, left: foodPadding, bottom: foodPadding, right: foodPadding))
+            food.foodImage.image = foodImage
+//            let foodPadding: CGFloat = -15
+//            food.foodImage.contentMode = .scaleAspectFill
+//            food.foodImage.image = foodImage.withAlignmentRectInsets(UIEdgeInsets(top: foodPadding, left: foodPadding, bottom: foodPadding, right: foodPadding))
             //food.foodImage.image = foodImage.resizableImage(withCapInsets: UIEdgeInsets(top: foodPadding, left: foodPadding, bottom: foodPadding, right: foodPadding), resizingMode: .stretch)
 //            food.foodImage.image = foodImage
         } else{
