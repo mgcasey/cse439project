@@ -397,7 +397,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     ///   - tableView: tableview
     ///   - indexPath: index path
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        
+        foodTableView.deselectRow(at: indexPath, animated: true)
         if self.foodsInSeason.count > 0 {
             let detailedFood = DetailedFood()
             detailedFood.dFoodName = self.foodsInSeason[indexPath.row]

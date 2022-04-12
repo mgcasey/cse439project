@@ -126,7 +126,7 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
     ///   - tableView: tableview
     ///   - indexPath: index path
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        
+        recipeTableView.deselectRow(at: indexPath, animated: true)
         if let recipesData = self.recipesData {
             let detailedRecipe = DetailedRecipe()
             detailedRecipe.name = recipesData[indexPath.row].title
