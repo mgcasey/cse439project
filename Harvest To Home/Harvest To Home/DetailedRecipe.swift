@@ -94,18 +94,34 @@ class DetailedRecipe: UIViewController {
         //https://api.spoonacular.com/recipes/716429/information?includeNutrition=false
         let requestUrl = URL(string:"https://api.spoonacular.com/recipes/\(self.recipeId)/information?apiKey=\(self.apiKey)&includeNutrition=false")
         if let requestUrl = requestUrl {
-            guard let data = try? Data(contentsOf: requestUrl)
-            else {
-                invalidUrlError(view: self)
-                return
+            do {
+                let data = try Data(contentsOf: requestUrl)
+                let tempRecipeDetailsData = try JSONDecoder().decode(RecipeDetails.self, from: data)
+                self.recipeDetailsData = tempRecipeDetailsData
             }
-            guard let tempRecipeDetailsData = try? JSONDecoder().decode(RecipeDetails.self, from:data)
-            else {
-                failedToFetchDataError(view: self)
-                return
-            }
-            self.recipeDetailsData = tempRecipeDetailsData
+            catch let DecodingError.dataCorrupted(context) {
+                    print(context)
+                } catch let DecodingError.keyNotFound(key, context) {
+                    print("Key '\(key)' not found:", context.debugDescription)
+                    print("codingPath:", context.codingPath)
+                    failedToFetchDataError(view: self)
+                } catch let DecodingError.valueNotFound(value, context) {
+                    print("Value '\(value)' not found:", context.debugDescription)
+                    print("codingPath:", context.codingPath)
+                    failedToFetchDataError(view: self)
+                } catch let DecodingError.typeMismatch(type, context)  {
+                    print("Type '\(type)' mismatch:", context.debugDescription)
+                    print("codingPath:", context.codingPath)
+                    failedToFetchDataError(view: self)
+                } catch {
+                    print("error: ", error)
+                    invalidUrlError(view: self)
+                }
+            
+        } else {
+            invalidUrlError(view: self)
         }
+        
     }
     
     

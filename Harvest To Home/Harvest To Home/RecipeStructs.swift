@@ -83,7 +83,7 @@ struct RecipeDetails: Decodable, Equatable {
 struct Ingredient: Decodable {
     let aisle: String?
     let amount: Float?
-    let id: Int
+    let id: Int?
     let name: String?
     let image: String?
 //    let meta: []
