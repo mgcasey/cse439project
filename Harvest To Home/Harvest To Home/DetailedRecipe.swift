@@ -118,40 +118,10 @@ class DetailedRecipe: UIViewController {
                     invalidUrlError(view: self)
                 }
             
-//            guard let data = try? Data(contentsOf: requestUrl) else {
-//                invalidUrlError(view: self)
-//                return
-//            }
-//            guard let tempRecipeDetailsData = try? JSONDecoder().decode(RecipeDetails.self, from:data) else {
-//                failedToFetchDataError(view: self)
-//                return
-//            }
-//            self.recipeDetailsData = tempRecipeDetailsData
         } else {
             invalidUrlError(view: self)
         }
         
-//        do {
-//            let data = try Data(contentsOf: requestUrl!)
-//            print(data)
-//            let theData = try JSONDecoder().decode(NutritionAPIFDCIdResults.self, from:data)
-//            nutrients = theData.labelNutrients
-//            return nutrients
-//        }
-//        catch let DecodingError.dataCorrupted(context) {
-//                print(context)
-//            } catch let DecodingError.keyNotFound(key, context) {
-//                print("Key '\(key)' not found:", context.debugDescription)
-//                print("codingPath:", context.codingPath)
-//            } catch let DecodingError.valueNotFound(value, context) {
-//                print("Value '\(value)' not found:", context.debugDescription)
-//                print("codingPath:", context.codingPath)
-//            } catch let DecodingError.typeMismatch(type, context)  {
-//                print("Type '\(type)' mismatch:", context.debugDescription)
-//                print("codingPath:", context.codingPath)
-//            } catch {
-//                print("error: ", error)
-//            }
     }
     
     
