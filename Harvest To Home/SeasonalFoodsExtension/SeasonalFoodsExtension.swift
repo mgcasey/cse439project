@@ -10,13 +10,28 @@ import SwiftUI
 import Intents
 
 struct Provider: IntentTimelineProvider {
+    var hasFetchedSeasonalFoodData: Bool
+    
     func placeholder(in context: Context) -> SimpleEntry {
-        SimpleEntry(date: Date(), configuration: ConfigurationIntent())
+        SimpleEntry(date: Date(), configuration: ConfigurationIntent(), state: "Sample State")
     }
 
     func getSnapshot(for configuration: ConfigurationIntent, in context: Context, completion: @escaping (SimpleEntry) -> ()) {
-        let entry = SimpleEntry(date: Date(), configuration: configuration)
+        
+        let entry: SimpleEntry
+        
+        if context.isPreview && !hasFetchedSeasonalFoodData {
+                    entry = SimpleEntry(date: Date(),configuration: configuration, state: "-")
+        } else {
+            entry = SimpleEntry(date: Date(),configuration: configuration, state: "Missouri")
+            
+        }
+        
         completion(entry)
+        
+        
+//        let entry = SimpleEntry(date: Date(), configuration: configuration, state: "Missouri")
+//        completion(entry)
     }
 
     func getTimeline(for configuration: ConfigurationIntent, in context: Context, completion: @escaping (Timeline<Entry>) -> ()) {
@@ -26,7 +41,7 @@ struct Provider: IntentTimelineProvider {
         let currentDate = Date()
         for hourOffset in 0 ..< 5 {
             let entryDate = Calendar.current.date(byAdding: .hour, value: hourOffset, to: currentDate)!
-            let entry = SimpleEntry(date: entryDate, configuration: configuration)
+            let entry = SimpleEntry(date: entryDate, configuration: configuration, state: "Missouri")
             entries.append(entry)
         }
 
@@ -38,13 +53,18 @@ struct Provider: IntentTimelineProvider {
 struct SimpleEntry: TimelineEntry {
     let date: Date
     let configuration: ConfigurationIntent
+    let state: String
 }
 
 struct SeasonalFoodsExtensionEntryView : View {
     var entry: Provider.Entry
 
     var body: some View {
-        Text(entry.date, style: .time)
+        Text(entry.state).bold()
+        Text("Apple")
+        Image("apple")
+            .scaledToFit()
+//        Text(entry.date, style: .time)
     }
 }
 
@@ -53,17 +73,18 @@ struct SeasonalFoodsExtension: Widget {
     let kind: String = "SeasonalFoodsExtension"
 
     var body: some WidgetConfiguration {
-        IntentConfiguration(kind: kind, intent: ConfigurationIntent.self, provider: Provider()) { entry in
+        IntentConfiguration(kind: kind, intent: ConfigurationIntent.self, provider: Provider(hasFetchedSeasonalFoodData: false)) { entry in
             SeasonalFoodsExtensionEntryView(entry: entry)
         }
-        .configurationDisplayName("My Widget")
-        .description("This is an example widget.")
+        .configurationDisplayName("Seasonal Foods")
+        .description("Displays foods currently in season.")
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }
 }
 
 struct SeasonalFoodsExtension_Previews: PreviewProvider {
     static var previews: some View {
-        SeasonalFoodsExtensionEntryView(entry: SimpleEntry(date: Date(), configuration: ConfigurationIntent()))
+        SeasonalFoodsExtensionEntryView(entry: SimpleEntry(date: Date(), configuration: ConfigurationIntent(), state: "Missouri"))
             .previewContext(WidgetPreviewContext(family: .systemSmall))
     }
 }
