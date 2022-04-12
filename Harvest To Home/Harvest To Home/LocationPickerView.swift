@@ -25,7 +25,7 @@ struct LocationPickerView: View {
     var body: some View {
         
         
-        Text("Choose your state:").font(.title).foregroundColor(Color.black)
+        Text("Choose your state:").font(.title)
         
         
         Picker("State Selector", selection: $selectedState) {
@@ -36,7 +36,7 @@ struct LocationPickerView: View {
         }
         .pickerStyle(.wheel)
         
-        Text("Current state: **\(selectedState)**").font(.title2).foregroundColor(Color.black)
+        Text("Current state: **\(selectedState)**").font(.title2)
         
         Button("Press to confirm") {
             vm.self.closeAction(selectedState)

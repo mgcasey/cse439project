@@ -25,7 +25,7 @@ struct MonthPickerView: View {
     var body: some View {
         
         
-        Text("Choose a month:").font(.title).foregroundColor(Color.black)
+        Text("Choose a month:").font(.title)
         
         
         Picker("Month Selector", selection: $selectedMonth) {
@@ -36,7 +36,7 @@ struct MonthPickerView: View {
         }
         .pickerStyle(.wheel)
         
-        Text("Current month: **\(selectedMonth)**").font(.title2).foregroundColor(Color.black)
+        Text("Current month: **\(selectedMonth)**").font(.title2)
         
         Button("Press to confirm") {
             vm.self.closeAction(selectedMonth)
