@@ -23,6 +23,11 @@ func failedToFetchDataError(view: UIViewController) {
 
 func noFoodsInSeasonError(view: UIViewController) {
     let alertError = UIAlertController(title: "No Foods in Season", message: "Oh no! Looks like no foods are in season in your area. Please use the month selector to try a different season.", preferredStyle: .alert)
+    alertError.addAction(UIAlertAction(title: "Dismiss", style: .cancel, handler: { (_) in
+        
+        
+    }))
+    
     alertError.addAction(UIAlertAction(title: "OK", style: .default, handler: { (_) in
         
         guard let vc = view as? FoodListVC else { return }
