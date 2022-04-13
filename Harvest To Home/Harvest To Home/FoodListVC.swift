@@ -425,7 +425,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
                     percentList.append(Double(nutrient.value)/foundValue)
                 }
             }
-    
+            percentList.sort(by: >)
             detailedFood.dNutrientList = nutrientList
             detailedFood.dNutrientValueList = nutrientValueList
             detailedFood.dNutrientUnitList = nutrientUnitList

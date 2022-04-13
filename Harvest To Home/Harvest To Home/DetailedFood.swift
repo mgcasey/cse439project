@@ -59,10 +59,10 @@ class DetailedFood: UIViewController {
         
         let nutrientsTestView = UITextView()
         nutrientsTestView.text = "hi im a test"
-        print("here are nutrients: \(dNutrientList)")
-        print("here are all search nutrients: \(dSearchNutrientArray)")
-        print("here are nutrient values: \(dNutrientValueList)")
-        print("here are nutrient units: \(dNutrientUnitList)")
+//        print("here are nutrients: \(dNutrientList)")
+//        print("here are all search nutrients: \(dSearchNutrientArray)")
+//        print("here are nutrient values: \(dNutrientValueList)")
+//        print("here are nutrient units: \(dNutrientUnitList)")
 
     }
  
