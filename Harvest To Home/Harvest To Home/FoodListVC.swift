@@ -410,6 +410,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
 //        nutrientList = []
 //        nutrientUnitList = []
 //        nutrientValueList = []
+        foodNutrientsInfo = []
         if self.foodsInSeason.count > 0 {
             let detailedFood = DetailedFood()
             detailedFood.dFoodName = self.foodsInSeason[indexPath.row]
@@ -424,7 +425,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             } else{
                 detailedFood.dFoodImage = UIImage(named: "defaultFood")!
             }
-//            if(nutrientList.isEmpty) {
+//            if(foodNutrientsInfo.isEmpty) {
                 let allNutrients = self.getFoodNutrientData(forFood: self.foodsInSeason[indexPath.row] )
                 
                 for nutrient in allNutrients{
