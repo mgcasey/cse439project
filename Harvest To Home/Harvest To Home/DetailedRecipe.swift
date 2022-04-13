@@ -61,10 +61,14 @@ class DetailedRecipe: UIViewController, MFMessageComposeViewControllerDelegate {
     }
     
     @objc func shareRecipe(sender: UIView) {
-        let messageViewController = MFMessageComposeViewController()
-        messageViewController.body = "Look at this recipe"
-        //Citation: https://stackoverflow.com/questions/37938722/how-to-implement-share-button-in-swift
-        
+//        let messageViewController = MFMessageComposeViewController()
+//        messageViewController.body = "Look at this recipe"
+//        messageViewController.recipients = []
+//        messageViewController.addAttachmentData(image.pngData()!, typeIdentifier: "public.data", filename: "foodimage")
+//        messageViewController.messageComposeDelegate = self
+//        self.present(messageViewController, animated: true, completion: nil)
+//        //Citation: https://stackoverflow.com/questions/37938722/how-to-implement-share-button-in-swift
+//
         // Setting description
         let description = "Share Recipe"
 
