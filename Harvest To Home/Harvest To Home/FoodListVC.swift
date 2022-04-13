@@ -38,6 +38,14 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     var nutrientValueList: [String] = []
     var hasTriedLocation: Int = 0
     var percentList: [Double] = []
+    var foodNutrientsInfo: [FoodNutrient] = []
+    
+    struct FoodNutrient: Decodable {
+        let nutrient: String
+        let nutrientUnit: String
+        let nutrientValue: String
+        let nutrientPercent: Double
+    }
     
     //Source: https://www.fda.gov/media/135301/download
     let dailyValues = ["Protein": 50, "Total lipid (fat)":78, "Carbohydrate, by difference":275, "Energy": 2000, "Fiber, total dietary": 28, "Calcium, Ca": 1300, "Iron, Fe": 18, "Magnesium, Mg": 420, "Phosphorus, P": 1250, "Potassium, K": 4700, "Sodium, Na":2300, "Zinc, Zn":11, "Copper, Cu":0.9, "Selenium, Se":55, "Vitamin A, RAE":900, "Vitamin E (alpha-tocopherol)": 15, "Vitamin D (D2 + D3)": 20, "Vitamin C, total ascorbic acid":90, "Thiamin": 1.2, "Niacin": 16, "Vitamin B-6": 1.7, "Vitamin B-12": 2.4, "Choline, total": 550, "Vitamin K (phylloquinone)": 120, "Folic acid": 400, "Cholesterol": 300, "Fatty acids, total saturated": 20, "Riboflavin":1.3]
@@ -398,6 +406,10 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     ///   - indexPath: index path
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         foodTableView.deselectRow(at: indexPath, animated: true)
+        percentList = []
+        nutrientList = []
+        nutrientUnitList = []
+        nutrientValueList = []
         if self.foodsInSeason.count > 0 {
             let detailedFood = DetailedFood()
             detailedFood.dFoodName = self.foodsInSeason[indexPath.row]
@@ -412,24 +424,27 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             } else{
                 detailedFood.dFoodImage = UIImage(named: "defaultFood")!
             }
-            
-            let allNutrients = self.getFoodNutrientData(forFood: self.foodsInSeason[indexPath.row] )
-            
-            for nutrient in allNutrients{
-                if let foundValue = self.dailyValues[nutrient.nutrientName]{
-                    nutrientList.append(nutrient.nutrientName)
-                    nutrientUnitList.append(nutrient.unitName)
-                    let valueWithStringFormat: String = String(format: "%.1f", nutrient.value)
-                    let dvWithStringFormat: String = String(foundValue)
-                    nutrientValueList.append(valueWithStringFormat + " / " + dvWithStringFormat + " " + nutrient.unitName)
-                    percentList.append(Double(nutrient.value)/foundValue)
+//            if(nutrientList.isEmpty) {
+                let allNutrients = self.getFoodNutrientData(forFood: self.foodsInSeason[indexPath.row] )
+                
+                for nutrient in allNutrients{
+                    if let foundValue = self.dailyValues[nutrient.nutrientName]{
+                        nutrientList.append(nutrient.nutrientName)
+                        nutrientUnitList.append(nutrient.unitName)
+                        let valueWithStringFormat: String = String(format: "%.1f", nutrient.value)
+                        let dvWithStringFormat: String = String(foundValue)
+                        nutrientValueList.append(valueWithStringFormat + " / " + dvWithStringFormat + " " + nutrient.unitName)
+                        print("\(self.foodsInSeason[indexPath.row]) nutrient name \(nutrient.nutrientName) nutrient value \(nutrient.value) percent \(Double(nutrient.value)/Double(foundValue))")
+                        percentList.append(Double(nutrient.value)/Double(foundValue))
+                    }
                 }
-            }
-            percentList.sort(by: >)
+                percentList.sort(by: >)
+//            }
+            
             detailedFood.dNutrientList = nutrientList
             detailedFood.dNutrientValueList = nutrientValueList
             detailedFood.dNutrientUnitList = nutrientUnitList
-            detailedFood.dSearchNutrientArray = allNutrients
+//            detailedFood.dSearchNutrientArray = allNutrients
             detailedFood.dDailyValPercentAray = percentList
 
             navigationController?.pushViewController(detailedFood, animated: true)

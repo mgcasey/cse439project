@@ -59,6 +59,7 @@ class NutrientCell: UITableViewCell {
         dailyValBarOverlay.bottomAnchor.constraint(equalTo: nutrientBar.bottomAnchor).isActive = true
         dailyValBarOverlay.leftAnchor.constraint(equalTo: nutrientBar.leftAnchor).isActive = true
         dailyValBarOverlay.heightAnchor.constraint(equalTo: nutrientBar.heightAnchor).isActive = true
+//        dailyValBarOverlay.widthAnchor.constraint(equalToConstant: nutrientBar.frame.width * dailyValFloat).isActive = true
         dailyValBarOverlay.widthAnchor.constraint(equalTo: nutrientBar.widthAnchor, multiplier: dailyValFloat).isActive = true
         print("val Percent in configure func \(dailyValFloat)")
 
@@ -86,18 +87,20 @@ class NutrientCell: UITableViewCell {
     }
     func setBarAndLabels(name: String, valPercentage: Double, unitValues: String, dailyValues: String){
 
-        if (checkIfVisited == false){
+        if (!checkIfVisited){
+            print("VISITED")
+            checkIfVisited = true
             nutrientName.text = name
             dailyValFloat = valPercentage
             nutrientValueAndUnits.text = dailyValues
             nutrientDailyValues.text = unitValues
-            print("val Percent in setBarAndLabels func \(valPercentage)")
+//            print("val Percent in setBarAndLabels func \(valPercentage)")
             configureBaseLayer()
             configureNutrientBar()
             configureDailyValBarOverlay()
             configureNutrientName()
             configureNutrientValues()
-            checkIfVisited = true
+            
         } else{
             print ("already set constraints for nutrientcell")
         }
