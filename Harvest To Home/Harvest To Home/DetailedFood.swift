@@ -19,6 +19,9 @@ class DetailedFood: UIViewController {
     var dNutrientUnitList: [String] = []
     var dDailyValPercentAray: [Double] = []
     let testVal: Double = 0.5
+    var foodNutrientsInfo: [DetailedFoodNutrient] = []
+
+   
     
     
     var nutrientTableView = UITableView()
@@ -88,13 +91,15 @@ class DetailedFood: UIViewController {
 
 extension DetailedFood: UITableViewDelegate, UITableViewDataSource{
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return dNutrientList.count
+//        return dNutrientList.count
+        return foodNutrientsInfo.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
         let cell = tableView.dequeueReusableCell(withIdentifier: "NutrientCell") as! NutrientCell
-        cell.setBarAndLabels(name: dNutrientList[indexPath.row], valPercentage: dDailyValPercentAray[indexPath.row], unitValues: dNutrientUnitList[indexPath.row], dailyValues: dNutrientValueList[indexPath.row])
+//        cell.setBarAndLabels(name: dNutrientList[indexPath.row], valPercentage: dDailyValPercentAray[indexPath.row], unitValues: dNutrientUnitList[indexPath.row], dailyValues: dNutrientValueList[indexPath.row])
+        cell.setBarAndLabels(name: foodNutrientsInfo[indexPath.row].nutrient, valPercentage: foodNutrientsInfo[indexPath.row].nutrientPercent, unitValues: foodNutrientsInfo[indexPath.row].nutrientUnit, dailyValues: foodNutrientsInfo[indexPath.row].nutrientValue)
         print("set bar and labels")
 
         return cell
