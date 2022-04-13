@@ -8,6 +8,7 @@
 import WidgetKit
 import SwiftUI
 import Intents
+import Firebase
 
 struct Provider: IntentTimelineProvider {
     var hasFetchedSeasonalFoodData: Bool
@@ -70,6 +71,12 @@ struct SeasonalFoodsExtensionEntryView : View {
 
 @main
 struct SeasonalFoodsExtension: Widget {
+    
+    init() {
+        FirebaseApp.configure()
+    }
+    
+    
     let kind: String = "SeasonalFoodsExtension"
 
     var body: some WidgetConfiguration {
