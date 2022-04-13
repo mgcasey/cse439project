@@ -92,7 +92,7 @@ class NutrientCell: UITableViewCell {
     }
     func setBarAndLabels(name: String, valPercentage: Double, unitValues: String, dailyValues: String){
 
-        if (!checkIfVisited){
+        if (!checkIfVisited && valPercentage > 0){
             print("VISITED")
             checkIfVisited = true
             nutrientName.text = name
