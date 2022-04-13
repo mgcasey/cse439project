@@ -33,19 +33,8 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     var foodsInSeason: [String] = []
     lazy var geocoder = CLGeocoder()
     let locationManager = CLLocationManager()
-    var nutrientList: [String] = []
-    var nutrientUnitList: [String] = []
-    var nutrientValueList: [String] = []
     var hasTriedLocation: Int = 0
-    var percentList: [Double] = []
     var foodNutrientsInfo: [DetailedFoodNutrient] = []
-    
-//    struct FoodNutrient: Decodable {
-//        let nutrient: String
-//        let nutrientUnit: String
-//        let nutrientValue: String
-//        let nutrientPercent: Double
-//    }
     
     //Source: https://www.fda.gov/media/135301/download
     let dailyValues = ["Protein": 50, "Total lipid (fat)":78, "Carbohydrate, by difference":275, "Energy": 2000, "Fiber, total dietary": 28, "Calcium, Ca": 1300, "Iron, Fe": 18, "Magnesium, Mg": 420, "Phosphorus, P": 1250, "Potassium, K": 4700, "Sodium, Na":2300, "Zinc, Zn":11, "Copper, Cu":0.9, "Selenium, Se":55, "Vitamin A, RAE":900, "Vitamin E (alpha-tocopherol)": 15, "Vitamin D (D2 + D3)": 20, "Vitamin C, total ascorbic acid":90, "Thiamin": 1.2, "Niacin": 16, "Vitamin B-6": 1.7, "Vitamin B-12": 2.4, "Choline, total": 550, "Vitamin K (phylloquinone)": 120, "Folic acid": 400, "Cholesterol": 300, "Fatty acids, total saturated": 20, "Riboflavin":1.3]
@@ -63,22 +52,6 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         self.spinner.hidesWhenStopped = true
         self.spinner.center = CGPoint(x:self.view.bounds.size.width/2.0,y: self.view.bounds.size.height/2.0);
         self.spinner.startAnimating()
-        
-//        //---------------------------------------------------------
-//        let defaults = UserDefaults.standard
-//        let month = "April"
-//            self.currentMonth = self.months.firstIndex(of: month)!+1
-//            currentMonthButton.setTitle(month, for: .normal)
-//            FoodInfo.sharedInstance.currentMonth = self.currentMonth
-//        } else {
-//            let date = Date() // gets current date
-//            let calendar = Calendar.current
-//            let currentMonth = calendar.component(.month, from: date)
-//            self.currentMonth = currentMonth
-//            let defaults = UserDefaults.standard
-//            FoodInfo.sharedInstance.currentMonth = currentMonth
-//            defaults.set(self.months[currentMonth-1], forKey:"currentMonth")
-//        }
         
         setCurrentMonth()
         setState()
@@ -370,8 +343,6 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             let foodPadding: CGFloat = -15
             food.foodImage.contentMode = .scaleAspectFill
             food.foodImage.image = foodImage.withAlignmentRectInsets(UIEdgeInsets(top: foodPadding, left: foodPadding, bottom: foodPadding, right: foodPadding))
-            //food.foodImage.image = foodImage.resizableImage(withCapInsets: UIEdgeInsets(top: foodPadding, left: foodPadding, bottom: foodPadding, right: foodPadding), resizingMode: .stretch)
-//            food.foodImage.image = foodImage
         } else{
             food.foodImage.image = UIImage(named: "defaultFood")
         }
@@ -379,24 +350,9 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         food.foodImage.clipsToBounds = true
         food.foodImage.heightAnchor.constraint(equalTo: food.foodImage.widthAnchor).isActive = true
         
-        //food.foodImage.bounds = view.frame.inset(by: UIEdgeInsets(top: 15, left: 15, bottom: 15, right: 15))
         food.foodImage.layer.borderColor = UIColor.lightGray.cgColor
         food.foodImage.layer.borderWidth = 1.0
-        //food.foodImage.layer.backgroundColor = UIColor.red.cgColor
-        //food.foodImage.backgroundColor = UIColor.blue
-        
-//        let foodImageBG = UIView()
-//        view.addSubview(foodImageBG)
-//        foodImageBG.translatesAutoresizingMaskIntoConstraints = false
-//        foodImageBG.layer.cornerRadius = 50
-//        foodImageBG.clipsToBounds = true
-//        foodImageBG.translatesAutoresizingMaskIntoConstraints = false
-//        foodImageBG.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
-//        foodImageBG.topAnchor.constraint(equalTo: food.foodImage.topAnchor).isActive = true
-////        foodImageBG.widthAnchor.constraint(equalToConstant: 120).isActive = true
-////        foodImageBG.heightAnchor.constraint(equalTo: foodImageBG.widthAnchor).isActive = true
-//        foodImageBG.backgroundColor = .black
-        
+
         return food
     }
     
@@ -406,10 +362,6 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     ///   - indexPath: index path
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         foodTableView.deselectRow(at: indexPath, animated: true)
-//        percentList = []
-//        nutrientList = []
-//        nutrientUnitList = []
-//        nutrientValueList = []
         foodNutrientsInfo = []
         if self.foodsInSeason.count > 0 {
             let detailedFood = DetailedFood()
@@ -425,34 +377,22 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             } else{
                 detailedFood.dFoodImage = UIImage(named: "defaultFood")!
             }
-//            if(foodNutrientsInfo.isEmpty) {
                 let allNutrients = self.getFoodNutrientData(forFood: self.foodsInSeason[indexPath.row] )
                 
                 for nutrient in allNutrients{
                     if let foundValue = self.dailyValues[nutrient.nutrientName]{
-                        
-//                        nutrientInfoForFood.nutrient = nutrient.nutrientName
-//                        nutrientInfoForFood.nutrientUnit = nutrient.unitName
-//                        nutrientList.append(nutrient.nutrientName)
-//                        nutrientUnitList.append(nutrient.unitName)
                         let valueWithStringFormat: String = String(format: "%.1f", nutrient.value)
                         let dvWithStringFormat: String = String(foundValue)
                         let nutrientValue = valueWithStringFormat + " / " + dvWithStringFormat + " " + nutrient.unitName
-//                        nutrientValueList.append(valueWithStringFormat + " / " + dvWithStringFormat + " " + nutrient.unitName)
+
                         let nutrientInfoForFood: DetailedFoodNutrient = DetailedFoodNutrient(nutrient: nutrient.nutrientName, nutrientUnit: nutrient.unitName, nutrientValue: nutrientValue, nutrientPercent: Double(nutrient.value)/Double(foundValue))
                         foodNutrientsInfo.append(nutrientInfoForFood)
                         print("\(self.foodsInSeason[indexPath.row]) nutrient name \(nutrient.nutrientName) nutrient value \(nutrient.value) percent \(Double(nutrient.value)/Double(foundValue))")
-//                        percentList.append(Double(nutrient.value)/Double(foundValue))
                     }
                 }
-//                percentList.sort(by: >)
-//            }
+
             foodNutrientsInfo.sort(by: {$0.nutrientPercent > $1.nutrientPercent})
-            detailedFood.dNutrientList = nutrientList
-            detailedFood.dNutrientValueList = nutrientValueList
-            detailedFood.dNutrientUnitList = nutrientUnitList
-//            detailedFood.dSearchNutrientArray = allNutrients
-            detailedFood.dDailyValPercentAray = percentList
+
             detailedFood.foodNutrientsInfo = foodNutrientsInfo
             navigationController?.pushViewController(detailedFood, animated: true)
         }

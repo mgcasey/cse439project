@@ -60,7 +60,12 @@ class NutrientCell: UITableViewCell {
         dailyValBarOverlay.leftAnchor.constraint(equalTo: nutrientBar.leftAnchor).isActive = true
         dailyValBarOverlay.heightAnchor.constraint(equalTo: nutrientBar.heightAnchor).isActive = true
 //        dailyValBarOverlay.widthAnchor.constraint(equalToConstant: nutrientBar.frame.width * dailyValFloat).isActive = true
-        dailyValBarOverlay.widthAnchor.constraint(equalTo: nutrientBar.widthAnchor, multiplier: dailyValFloat).isActive = true
+        if(dailyValFloat > 1){
+            dailyValBarOverlay.widthAnchor.constraint(equalTo: nutrientBar.widthAnchor, multiplier: 1).isActive = true
+        } else {
+            dailyValBarOverlay.widthAnchor.constraint(equalTo: nutrientBar.widthAnchor, multiplier: dailyValFloat).isActive = true
+        }
+        
         print("val Percent in configure func \(dailyValFloat)")
 
         dailyValBarOverlay.backgroundColor = UIColor(red: 101/255, green: 188/255, blue: 73/255, alpha: 1.0)
