@@ -36,32 +36,32 @@ struct Provider: IntentTimelineProvider {
     }
 
     func getTimeline(for configuration: ConfigurationIntent, in context: Context, completion: @escaping (Timeline<Entry>) -> ()) {
-        var entries: [SimpleEntry] = []
+        
+        let state = configuration.state
 
-        // Generate a timeline consisting of five entries an hour apart, starting from the current date.
-        let currentDate = Date()
-        for hourOffset in 0 ..< 5 {
-            let entryDate = Calendar.current.date(byAdding: .hour, value: hourOffset, to: currentDate)!
-            let entry = SimpleEntry(date: entryDate, configuration: configuration, state: "Missouri")
-            entries.append(entry)
-        }
+        // https://stackoverflow.com/questions/64220533/ios-14-widget-auto-refresh-every-day
+        // Updating widget every day
+        let now = Date()
+        let nextUpdate = Calendar.autoupdatingCurrent.date(byAdding: .day, value: 1, to: Calendar.autoupdatingCurrent.startOfDay(for: Date()))!
+        
+        let entries = [SimpleEntry(date: now, configuration: configuration, state: state)]
+        
+        completion(Timeline(entries: entries, policy: .after(nextUpdate)))
 
-        let timeline = Timeline(entries: entries, policy: .atEnd)
-        completion(timeline)
     }
 }
 
 struct SimpleEntry: TimelineEntry {
     let date: Date
     let configuration: ConfigurationIntent
-    let state: String
+    let state: StatesForWidget
 }
 
 struct SeasonalFoodsExtensionEntryView : View {
     var entry: Provider.Entry
 
     var body: some View {
-        Text(entry.state).bold()
+        Text(entry.state.sortValue).bold()
         Text("Apple")
         Image("apple")
             .scaledToFit()
