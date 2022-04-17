@@ -20,10 +20,8 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     @IBOutlet weak var currentMonthButton: UIButton!
     let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
     
-    //    var foodsInSeason: [String]?
     private let db = Firestore.firestore()
-    private let recipeAPIKey = "a5c5ba3605644bdda0cdd175fcd4416f"
-    private let nutritionAPIKey = "cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy"
+ 
     
     // Name of food, month that begins season, month that ends season
     typealias FoodDataInfo = (String, Int, Int)
@@ -177,7 +175,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
         /// - Parameter fdcId: An Int representing a unique identifier for a food item in the USDA's API system.
         /// - Returns: A list of LabelNutrients, which includes the name of the nutrients as well as their values.
         func getNutrientData(withFdcID fdcId: Int) -> LabelNutrients {
-            let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/food/\(fdcId)?api_key=\(nutritionAPIKey)")
+            let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/food/\(fdcId)?api_key=\(APIKeys.sharedInstance.nutritionAPIKey)")
             var nutrients: LabelNutrients = LabelNutrients(fat: nil, saturatedFat: nil, transFat: nil, cholesterol: nil, sodium: nil, carbohydrates: nil, fiber: nil, sugars: nil, protein: nil, calcium: nil, iron: nil, potassium: nil, calories: nil)
             do {
                 let data = try Data(contentsOf: requestUrl!)
@@ -209,7 +207,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     /// - Returns: An array of SearchNutrients that contains information about common nutrients in the food
     func getFoodNutrientData(forFood food:String) -> [SearchNutrient] {
         let foodNameNoSpaces = food.replacingOccurrences(of: " ", with: "%20")
-        let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/foods/search?api_key=\(nutritionAPIKey)&query=\(foodNameNoSpaces)&pageSize=1")
+        let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/foods/search?api_key=\(APIKeys.sharedInstance.nutritionAPIKey)&query=\(foodNameNoSpaces)&pageSize=1")
         
         var nutrientList = [SearchNutrient]()
 
@@ -251,7 +249,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
 
         let foodNameNoSpaces = food.replacingOccurrences(of: " ", with: "%20")
         
-        let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/foods/search?api_key=\(nutritionAPIKey)&query=\(foodNameNoSpaces)&pageSize=1")
+        let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/foods/search?api_key=\(APIKeys.sharedInstance.nutritionAPIKey)&query=\(foodNameNoSpaces)&pageSize=1")
         
         var nutritionSearchResults: NutritionAPIFoodSearchResults
 
