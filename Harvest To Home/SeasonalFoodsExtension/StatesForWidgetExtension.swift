@@ -8,7 +8,7 @@
 import Foundation
 
 extension StatesForWidget {
-    var sortValue: String {
+    var stringValue: String {
         switch self {
         case .alaska:
             return "Alaska"

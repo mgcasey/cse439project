@@ -11,42 +11,57 @@ import Intents
 import Firebase
 
 struct Provider: IntentTimelineProvider {
-    var hasFetchedSeasonalFoodData: Bool
+    
+    static var hasFetchedSeasonalFoodData: Bool = false
+    var seasonalFoods: [String]
+    
+    let firebase = FirebaseFunctions()
     
     func placeholder(in context: Context) -> SimpleEntry {
-        SimpleEntry(date: Date(), configuration: ConfigurationIntent(), state: "Sample State")
+        SimpleEntry(date: Date(), configuration: ConfigurationIntent(), state: .missouri, foods: [])
     }
 
     func getSnapshot(for configuration: ConfigurationIntent, in context: Context, completion: @escaping (SimpleEntry) -> ()) {
         
         let entry: SimpleEntry
         
-        if context.isPreview && !hasFetchedSeasonalFoodData {
-                    entry = SimpleEntry(date: Date(),configuration: configuration, state: "-")
+        if context.isPreview && !Provider.hasFetchedSeasonalFoodData {
+            entry = SimpleEntry(date: Date(),configuration: configuration, state: .unknown, foods: [])
         } else {
-            entry = SimpleEntry(date: Date(),configuration: configuration, state: "Missouri")
+            entry = SimpleEntry(date: Date(),configuration: configuration, state: .missouri, foods: seasonalFoods)
             
         }
         
         completion(entry)
         
-        
-//        let entry = SimpleEntry(date: Date(), configuration: configuration, state: "Missouri")
-//        completion(entry)
+
     }
 
     func getTimeline(for configuration: ConfigurationIntent, in context: Context, completion: @escaping (Timeline<Entry>) -> ()) {
         
-        let state = configuration.state
-
         // https://stackoverflow.com/questions/64220533/ios-14-widget-auto-refresh-every-day
         // Updating widget every day
         let now = Date()
+        let state = configuration.state
+        let currentMonth = Calendar.current.component(.month, from: now)
+        
         let nextUpdate = Calendar.autoupdatingCurrent.date(byAdding: .day, value: 1, to: Calendar.autoupdatingCurrent.startOfDay(for: Date()))!
         
-        let entries = [SimpleEntry(date: now, configuration: configuration, state: state)]
+        // getting foods in season
+        firebase.getFoodsInSeason(forState: state.stringValue, currentMonth: currentMonth, completion: {foods in
+            
+            DispatchQueue.main.async {
+                Provider.hasFetchedSeasonalFoodData = true
+                let entries = [SimpleEntry(date: now, configuration: configuration, state: state, foods: foods)]
+                
+                completion(Timeline(entries: entries, policy: .after(nextUpdate)))
+            }
+            
+            
+            
+        })
         
-        completion(Timeline(entries: entries, policy: .after(nextUpdate)))
+    
 
     }
 }
@@ -55,15 +70,16 @@ struct SimpleEntry: TimelineEntry {
     let date: Date
     let configuration: ConfigurationIntent
     let state: StatesForWidget
+    let foods: [String]
 }
 
 struct SeasonalFoodsExtensionEntryView : View {
     var entry: Provider.Entry
 
     var body: some View {
-        Text(entry.state.sortValue).bold()
-        Text("Apple")
-        Image("apple")
+        Text(entry.state.stringValue).bold()
+        Text(entry.foods[0])
+        Image(entry.foods[0].lowercased())
             .scaledToFit()
 //        Text(entry.date, style: .time)
     }
@@ -80,7 +96,7 @@ struct SeasonalFoodsExtension: Widget {
     let kind: String = "SeasonalFoodsExtension"
 
     var body: some WidgetConfiguration {
-        IntentConfiguration(kind: kind, intent: ConfigurationIntent.self, provider: Provider(hasFetchedSeasonalFoodData: false)) { entry in
+        IntentConfiguration(kind: kind, intent: ConfigurationIntent.self, provider: Provider(seasonalFoods: [])) { entry in
             SeasonalFoodsExtensionEntryView(entry: entry)
         }
         .configurationDisplayName("Seasonal Foods")
@@ -91,7 +107,7 @@ struct SeasonalFoodsExtension: Widget {
 
 struct SeasonalFoodsExtension_Previews: PreviewProvider {
     static var previews: some View {
-        SeasonalFoodsExtensionEntryView(entry: SimpleEntry(date: Date(), configuration: ConfigurationIntent(), state: "Missouri"))
+        SeasonalFoodsExtensionEntryView(entry: SimpleEntry(date: Date(), configuration: ConfigurationIntent(), state: .missouri, foods: ["Asparagus"]))
             .previewContext(WidgetPreviewContext(family: .systemSmall))
     }
 }
