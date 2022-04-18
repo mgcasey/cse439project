@@ -107,7 +107,7 @@ class NutrientCell: UITableViewCell {
             configureNutrientValues()
             
         } else{
-            print ("already set constraints for nutrientcell")
+//            print ("already set constraints for nutrientcell")
         }
     }
 }
