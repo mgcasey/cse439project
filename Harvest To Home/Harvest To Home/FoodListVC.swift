@@ -54,22 +54,6 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
         self.spinner.center = CGPoint(x:self.view.bounds.size.width/2.0,y: self.view.bounds.size.height/2.0);
         self.spinner.startAnimating()
         
-//        //---------------------------------------------------------
-//        let defaults = UserDefaults.standard
-//        let month = "April"
-//            self.currentMonth = self.months.firstIndex(of: month)!+1
-//            currentMonthButton.setTitle(month, for: .normal)
-//            FoodInfo.sharedInstance.currentMonth = self.currentMonth
-//        } else {
-//            let date = Date() // gets current date
-//            let calendar = Calendar.current
-//            let currentMonth = calendar.component(.month, from: date)
-//            self.currentMonth = currentMonth
-//            let defaults = UserDefaults.standard
-//            FoodInfo.sharedInstance.currentMonth = currentMonth
-//            defaults.set(self.months[currentMonth-1], forKey:"currentMonth")
-//        }
-        
         setCurrentMonth()
         setState()
         

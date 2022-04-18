@@ -45,6 +45,8 @@
 		7FC20C93280E2E2F0068F4CC /* NutritionAPIFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FC20C92280E2E2F0068F4CC /* NutritionAPIFunctions.swift */; };
 		7FC20C94280E2E2F0068F4CC /* NutritionAPIFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FC20C92280E2E2F0068F4CC /* NutritionAPIFunctions.swift */; };
 		7FC20C95280E2E6F0068F4CC /* APIKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F54D05E280CD71500CF12B7 /* APIKeys.swift */; };
+		7FC20C97280E32800068F4CC /* RecipeAPIFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FC20C96280E32800068F4CC /* RecipeAPIFunctions.swift */; };
+		7FC20C98280E32800068F4CC /* RecipeAPIFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FC20C96280E32800068F4CC /* RecipeAPIFunctions.swift */; };
 		7FDC669F27C4852E00307C04 /* FirebaseStructs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FDC669E27C4852E00307C04 /* FirebaseStructs.swift */; };
 		7FF2FB5027CFFBFE00719F14 /* StringStateExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FF2FB4F27CFFBFE00719F14 /* StringStateExtension.swift */; };
 		9452002727C95E1200D9CBDD /* ErrorDisplays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9452002627C95E1200D9CBDD /* ErrorDisplays.swift */; };
@@ -129,6 +131,7 @@
 		7F7CB7C327F75430008F9D4D /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		7FA4EBDE27F23877006F73DF /* FoodInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodInfo.swift; sourceTree = "<group>"; };
 		7FC20C92280E2E2F0068F4CC /* NutritionAPIFunctions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionAPIFunctions.swift; sourceTree = "<group>"; };
+		7FC20C96280E32800068F4CC /* RecipeAPIFunctions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeAPIFunctions.swift; sourceTree = "<group>"; };
 		7FDC669E27C4852E00307C04 /* FirebaseStructs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseStructs.swift; sourceTree = "<group>"; };
 		7FF2FB4F27CFFBFE00719F14 /* StringStateExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringStateExtension.swift; sourceTree = "<group>"; };
 		9452002627C95E1200D9CBDD /* ErrorDisplays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorDisplays.swift; sourceTree = "<group>"; };
@@ -301,6 +304,7 @@
 				948432CF27F8CF5500422A17 /* UIImage Extension.swift */,
 				7F54D05E280CD71500CF12B7 /* APIKeys.swift */,
 				7FC20C92280E2E2F0068F4CC /* NutritionAPIFunctions.swift */,
+				7FC20C96280E32800068F4CC /* RecipeAPIFunctions.swift */,
 			);
 			path = "Harvest To Home";
 			sourceTree = "<group>";
@@ -503,6 +507,7 @@
 				7F54D05C280C9C5800CF12B7 /* FirebaseFunctions.swift in Sources */,
 				7F6AD10728062639002F1A50 /* SeasonalFoodsExtension.intentdefinition in Sources */,
 				7FC20C95280E2E6F0068F4CC /* APIKeys.swift in Sources */,
+				7FC20C98280E32800068F4CC /* RecipeAPIFunctions.swift in Sources */,
 				7F6AD10228062638002F1A50 /* SeasonalFoodsExtension.swift in Sources */,
 				7F54D05D280C9D7000CF12B7 /* FirebaseStructs.swift in Sources */,
 				7F54D059280B297400CF12B7 /* StatesForWidgetExtension.swift in Sources */,
@@ -517,6 +522,7 @@
 			files = (
 				948432D027F8CF5500422A17 /* UIImage Extension.swift in Sources */,
 				7F54D05F280CD71500CF12B7 /* APIKeys.swift in Sources */,
+				7FC20C97280E32800068F4CC /* RecipeAPIFunctions.swift in Sources */,
 				2439EBAE27B9D4B200C4DB4E /* RecipeListVC.swift in Sources */,
 				7FA4EBDF27F23877006F73DF /* FoodInfo.swift in Sources */,
 				7F2CA8DF27CDC3CE0074D528 /* LocationPickerView.swift in Sources */,
