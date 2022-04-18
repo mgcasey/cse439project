@@ -22,6 +22,7 @@
 		7F54D05B280C9C5800CF12B7 /* FirebaseFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F54D05A280C9C5800CF12B7 /* FirebaseFunctions.swift */; };
 		7F54D05C280C9C5800CF12B7 /* FirebaseFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F54D05A280C9C5800CF12B7 /* FirebaseFunctions.swift */; };
 		7F54D05D280C9D7000CF12B7 /* FirebaseStructs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FDC669E27C4852E00307C04 /* FirebaseStructs.swift */; };
+		7F54D05F280CD71500CF12B7 /* APIKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F54D05E280CD71500CF12B7 /* APIKeys.swift */; };
 		7F56CEB327F8D2350066AB39 /* SettingsListVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F56CEB227F8D2350066AB39 /* SettingsListVC.swift */; };
 		7F56CEB427F8D2350066AB39 /* SettingsListVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F56CEB227F8D2350066AB39 /* SettingsListVC.swift */; };
 		7F56CEB527F8D2350066AB39 /* SettingsListVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F56CEB227F8D2350066AB39 /* SettingsListVC.swift */; };
@@ -108,6 +109,7 @@
 		7F2CA8DE27CDC3CE0074D528 /* LocationPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationPickerView.swift; sourceTree = "<group>"; };
 		7F54D057280B297400CF12B7 /* StatesForWidgetExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatesForWidgetExtension.swift; sourceTree = "<group>"; };
 		7F54D05A280C9C5800CF12B7 /* FirebaseFunctions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseFunctions.swift; sourceTree = "<group>"; };
+		7F54D05E280CD71500CF12B7 /* APIKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIKeys.swift; sourceTree = "<group>"; };
 		7F56CEB227F8D2350066AB39 /* SettingsListVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsListVC.swift; sourceTree = "<group>"; };
 		7F56CEB627FA155B0066AB39 /* DetailedSetting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailedSetting.swift; sourceTree = "<group>"; };
 		7F6A126227F50F82002027D5 /* MonthPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthPickerView.swift; sourceTree = "<group>"; };
@@ -283,6 +285,7 @@
 				7FA4EBDE27F23877006F73DF /* FoodInfo.swift */,
 				7F6A126227F50F82002027D5 /* MonthPickerView.swift */,
 				948432CF27F8CF5500422A17 /* UIImage Extension.swift */,
+				7F54D05E280CD71500CF12B7 /* APIKeys.swift */,
 			);
 			path = "Harvest To Home";
 			sourceTree = "<group>";
@@ -494,6 +497,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				948432D027F8CF5500422A17 /* UIImage Extension.swift in Sources */,
+				7F54D05F280CD71500CF12B7 /* APIKeys.swift in Sources */,
 				2439EBAE27B9D4B200C4DB4E /* RecipeListVC.swift in Sources */,
 				7FA4EBDF27F23877006F73DF /* FoodInfo.swift in Sources */,
 				7F2CA8DF27CDC3CE0074D528 /* LocationPickerView.swift in Sources */,

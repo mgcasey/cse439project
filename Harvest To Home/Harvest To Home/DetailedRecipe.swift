@@ -20,7 +20,6 @@ class DetailedRecipe: UIViewController {
     var name: String = ""
     var image: UIImage = UIImage(named: "BlankImage")!
     var recipeId: Int = 0
-    let apiKey = "a5c5ba3605644bdda0cdd175fcd4416f"
     var recipeDetailsData: RecipeDetails?
     
     
@@ -92,7 +91,7 @@ class DetailedRecipe: UIViewController {
     /// Gets the information for a specific recipe so that the detailed view can be filled in
     func fetchDetailedRecipeInfo() {
         //https://api.spoonacular.com/recipes/716429/information?includeNutrition=false
-        let requestUrl = URL(string:"https://api.spoonacular.com/recipes/\(self.recipeId)/information?apiKey=\(self.apiKey)&includeNutrition=false")
+        let requestUrl = URL(string:"https://api.spoonacular.com/recipes/\(self.recipeId)/information?apiKey=\(APIKeys.sharedInstance.recipeAPIKey)&includeNutrition=false")
         if let requestUrl = requestUrl {
             do {
                 let data = try Data(contentsOf: requestUrl)
