@@ -11,15 +11,11 @@ import SwiftUI
 
 class FirebaseFunctions {
     private let db = Firestore.firestore()
-//    private let recipeAPIKey = "a5c5ba3605644bdda0cdd175fcd4416f"
-//    private let nutritionAPIKey = "cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy"
-//    var state: String
-//    var currentMonth: Int
-//    var foodsInSeason: [String]
     
-//    init() {
-//
-//    }
+    // Name of food, month that begins season, month that ends season
+    typealias FoodDataInfo = (String, Int, Int)
+
+
     
     // MARK: Firebase Methods
         
@@ -48,4 +44,29 @@ class FirebaseFunctions {
                 }
             }
         }
+    
+    
+    
+    /// This function writes data to the Firebase database, specifically foods and the beginning and end months to their seasons
+    /// - Parameters:
+    ///   - forState: String representing the state that the data is for
+    ///   - foodData: array of FoodInfo tuples representing the data to be written to the database
+    func writeFoodDataToFirebase(forState state:String, foodData:[FoodDataInfo]) {
+        for food in foodData {
+            let name = food.0
+            let begin_month = food.1
+            let end_month = food.2
+            db.collection("States").document(state).collection("Produce").document(name).setData([
+                "name": name,
+                "begin": begin_month,
+                "end": end_month
+            ]) { err in
+                if let err = err {
+                    print("Error writing document: \(err)")
+                } else {
+                    print("Document successfully written!")
+                }
+            }
+        }
+    }
 }

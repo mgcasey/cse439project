@@ -82,8 +82,7 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         seasonal = seasonal.replacingOccurrences(of: " ", with: "%20")
         
         let numberOfFoods = self.foodsInSeason.count
-        let apiKey = "a5c5ba3605644bdda0cdd175fcd4416f"
-        let requestUrl = URL(string: "https://api.spoonacular.com/recipes/findByIngredients?apiKey=\(apiKey)&ingredients=\(seasonal)&number=\(numberOfFoods)")
+        let requestUrl = URL(string: "https://api.spoonacular.com/recipes/findByIngredients?apiKey=\(APIKeys.sharedInstance.recipeAPIKey)&ingredients=\(seasonal)&number=\(numberOfFoods)")
         
         if let requestUrl = requestUrl {
             guard let data = try? Data(contentsOf: requestUrl)
