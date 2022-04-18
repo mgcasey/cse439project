@@ -10,7 +10,50 @@ import Firebase
 import CoreLocation
 import SwiftUI
 import AppTrackingTransparency
+import QuartzCore
 
+extension CALayer{
+    @IBInspectable var borderUIColor: UIColor? {
+        get{
+            guard let borderColor = borderColor else{ return nil}
+            return UIColor(cgColor: borderColor)
+        }
+        set{
+            borderColor = newValue?.cgColor
+        }
+    }
+}
+
+extension UIView{
+    @IBInspectable var shadowOffset: CGSize{
+        get{
+            return self.layer.shadowOffset
+        } set{
+            self.layer.shadowOffset = newValue
+        }
+    }
+    @IBInspectable var shadowColor: UIColor{
+        get{
+            return UIColor(cgColor: self.layer.shadowColor!)
+        } set{
+            self.layer.shadowColor = newValue.cgColor
+        }
+    }
+    @IBInspectable var shadowRadius: CGFloat{
+        get{
+            return self.layer.shadowRadius
+        }set{
+            self.layer.shadowRadius = newValue
+        }
+    }
+    @IBInspectable var shadowOpacity: Float{
+        get{
+            return self.layer.shadowOpacity
+        } set{
+            self.layer.shadowOpacity = newValue
+        }
+    }
+}
 
 class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, CLLocationManagerDelegate {
     
@@ -18,6 +61,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     @IBOutlet weak var currentStateButton: UIButton!
     @IBOutlet weak var spinner: UIActivityIndicatorView!
     @IBOutlet weak var currentMonthButton: UIButton!
+    @IBOutlet weak var buttonBgView: UIView!
     let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
     
     //    var foodsInSeason: [String]?
@@ -55,6 +99,13 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         self.spinner.hidesWhenStopped = true
         self.spinner.center = CGPoint(x:self.view.bounds.size.width/2.0,y: self.view.bounds.size.height/2.0);
         self.spinner.startAnimating()
+        
+        buttonBgView.layer.cornerRadius = 25
+        buttonBgView.layer.masksToBounds = true
+        
+        self.foodTableView.separatorStyle = .none
+
+        
         
 //        //---------------------------------------------------------
 //        let defaults = UserDefaults.standard
@@ -360,35 +411,15 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             food.foodImage.image = foodImage
         } else if let foodImage = UIImage(named: String(lowerCasedFood.dropLast(1))) {
             food.foodImage.image = foodImage
-//            let foodPadding: CGFloat = -15
-//            food.foodImage.contentMode = .scaleAspectFill
-//            food.foodImage.image = foodImage.withAlignmentRectInsets(UIEdgeInsets(top: foodPadding, left: foodPadding, bottom: foodPadding, right: foodPadding))
-            //food.foodImage.image = foodImage.resizableImage(withCapInsets: UIEdgeInsets(top: foodPadding, left: foodPadding, bottom: foodPadding, right: foodPadding), resizingMode: .stretch)
-//            food.foodImage.image = foodImage
         } else{
             food.foodImage.image = UIImage(named: "defaultFood")
         }
-        food.foodImage.layer.cornerRadius = 10
-        food.foodImage.clipsToBounds = true
+        //food.foodImage.layer.cornerRadius = 10
+        //food.foodImage.clipsToBounds = true
         food.foodImage.heightAnchor.constraint(equalTo: food.foodImage.widthAnchor).isActive = true
         
-        //food.foodImage.bounds = view.frame.inset(by: UIEdgeInsets(top: 15, left: 15, bottom: 15, right: 15))
-        food.foodImage.layer.borderColor = UIColor.lightGray.cgColor
-        food.foodImage.layer.borderWidth = 1.0
-        //food.foodImage.layer.backgroundColor = UIColor.red.cgColor
-        //food.foodImage.backgroundColor = UIColor.blue
-        
-//        let foodImageBG = UIView()
-//        view.addSubview(foodImageBG)
-//        foodImageBG.translatesAutoresizingMaskIntoConstraints = false
-//        foodImageBG.layer.cornerRadius = 50
-//        foodImageBG.clipsToBounds = true
-//        foodImageBG.translatesAutoresizingMaskIntoConstraints = false
-//        foodImageBG.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
-//        foodImageBG.topAnchor.constraint(equalTo: food.foodImage.topAnchor).isActive = true
-////        foodImageBG.widthAnchor.constraint(equalToConstant: 120).isActive = true
-////        foodImageBG.heightAnchor.constraint(equalTo: foodImageBG.widthAnchor).isActive = true
-//        foodImageBG.backgroundColor = .black
+        //food.foodImage.layer.borderColor = UIColor.lightGray.cgColor
+        //food.foodImage.layer.borderWidth = 1.0
         
         return food
     }
