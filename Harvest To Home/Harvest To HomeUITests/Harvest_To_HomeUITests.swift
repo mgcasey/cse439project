@@ -32,9 +32,6 @@ class Harvest_To_HomeUITests: XCTestCase {
     }
 
     func testRecipeTab() throws {
-        // UI tests must launch the application that they test.
-//        let app = XCUIApplication()
-//        app.launch()
         
         let app = XCUIApplication()
         app.launch()

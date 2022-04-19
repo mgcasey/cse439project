@@ -105,9 +105,9 @@ struct SeasonalFoodsExtension: Widget {
     }
 }
 
-struct SeasonalFoodsExtension_Previews: PreviewProvider {
-    static var previews: some View {
-        SeasonalFoodsExtensionEntryView(entry: SimpleEntry(date: Date(), configuration: ConfigurationIntent(), state: .missouri, foods: ["Asparagus"]))
-            .previewContext(WidgetPreviewContext(family: .systemSmall))
-    }
-}
+//struct SeasonalFoodsExtension_Previews: PreviewProvider {
+//    static var previews: some View {
+//        SeasonalFoodsExtensionEntryView(entry: SimpleEntry(date: Date(), configuration: ConfigurationIntent(), state: .missouri, foods: ["Asparagus"]))
+//            .previewContext(WidgetPreviewContext(family: .systemSmall))
+//    }
+//}
