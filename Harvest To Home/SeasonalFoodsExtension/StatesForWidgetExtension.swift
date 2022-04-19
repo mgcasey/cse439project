@@ -110,9 +110,8 @@ extension StatesForWidget {
             return "West Virginia"
         case .wyoming:
             return "Wyoming"
-
         case .unknown:
-            return "Missouri"
+            return "Unknown"
         }
     }
 }

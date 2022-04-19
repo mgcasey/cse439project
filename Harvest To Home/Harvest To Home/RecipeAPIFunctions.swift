@@ -6,6 +6,8 @@
 //
 
 import Foundation
+import UIKit
+import SwiftUI
 
 class RecipeAPIFunctions {
     
@@ -14,7 +16,7 @@ class RecipeAPIFunctions {
     ///   - foods: array of strings representing all the foods in season
     ///   - numberOfFoods: number of foods in season, to be passed to recipe API call
     /// - Returns: Array of Recipe API Results
-    func fetchRecipesData(forFoodsInSeason foods: [String], numberOfFoods: Int) -> [RecipeAPIResults] {
+    func fetchRecipesData(forFoodsInSeason foods: [String], numberOfRecipes: Int) -> [RecipeAPIResults] {
         var seasonal = ""
         
         var recipeList = [RecipeAPIResults]()
@@ -24,21 +26,20 @@ class RecipeAPIFunctions {
         seasonal = String(seasonal.dropLast(2))
         seasonal = seasonal.replacingOccurrences(of: " ", with: "%20")
         
-        let requestUrl = URL(string: "https://api.spoonacular.com/recipes/findByIngredients?apiKey=\(APIKeys.sharedInstance.recipeAPIKey)&ingredients=\(seasonal)&number=\(numberOfFoods)")
+        let requestUrl = URL(string: "https://api.spoonacular.com/recipes/findByIngredients?apiKey=\(APIKeys.sharedInstance.recipeAPIKey)&ingredients=\(seasonal)&number=\(numberOfRecipes)")
         
         if let requestUrl = requestUrl {
             guard let data = try? Data(contentsOf: requestUrl)
             else {
-                invalidUrlError(view: self)
                 return recipeList
             }
             guard let tempRecipesData = try? JSONDecoder().decode([RecipeAPIResults].self, from:data)
             else {
-                failedToFetchDataError(view: self)
                 return recipeList
             }
             recipeList = tempRecipesData
-            return recipeList
         }
+        
+        return recipeList
     }
 }

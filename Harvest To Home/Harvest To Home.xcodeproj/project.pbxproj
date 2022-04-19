@@ -13,6 +13,8 @@
 		47A5FD1A27C6C95E008F1FB4 /* FoodListVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47A5FD1927C6C95D008F1FB4 /* FoodListVC.swift */; };
 		47A5FD2027C6CCAE008F1FB4 /* FoodCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47A5FD1F27C6CCAE008F1FB4 /* FoodCell.swift */; };
 		47D38AC727F14D3F003E0EBC /* NutrientCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47D38AC627F14D3F003E0EBC /* NutrientCell.swift */; };
+		7F144BD3280E373000A5A704 /* RecipeAPIFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FC20C96280E32800068F4CC /* RecipeAPIFunctions.swift */; };
+		7F144BD4280E373000A5A704 /* RecipeAPIFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FC20C96280E32800068F4CC /* RecipeAPIFunctions.swift */; };
 		7F19FDAE280754A800D495A1 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 7F7CB7C327F75430008F9D4D /* GoogleService-Info.plist */; };
 		7F19FDB42807584B00D495A1 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 7F19FDB32807584B00D495A1 /* FirebaseFirestore */; };
 		7F19FDB52807590B00D495A1 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 7F7CB7C327F75430008F9D4D /* GoogleService-Info.plist */; };
@@ -47,6 +49,8 @@
 		7FC20C95280E2E6F0068F4CC /* APIKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F54D05E280CD71500CF12B7 /* APIKeys.swift */; };
 		7FC20C97280E32800068F4CC /* RecipeAPIFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FC20C96280E32800068F4CC /* RecipeAPIFunctions.swift */; };
 		7FC20C98280E32800068F4CC /* RecipeAPIFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FC20C96280E32800068F4CC /* RecipeAPIFunctions.swift */; };
+		7FC20C99280E34890068F4CC /* ErrorDisplays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9452002627C95E1200D9CBDD /* ErrorDisplays.swift */; };
+		7FC20C9A280E348A0068F4CC /* ErrorDisplays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9452002627C95E1200D9CBDD /* ErrorDisplays.swift */; };
 		7FDC669F27C4852E00307C04 /* FirebaseStructs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FDC669E27C4852E00307C04 /* FirebaseStructs.swift */; };
 		7FF2FB5027CFFBFE00719F14 /* StringStateExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FF2FB4F27CFFBFE00719F14 /* StringStateExtension.swift */; };
 		9452002727C95E1200D9CBDD /* ErrorDisplays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9452002627C95E1200D9CBDD /* ErrorDisplays.swift */; };
@@ -556,8 +560,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				94D3D9C327AB2E8D005BA0FC /* Harvest_To_HomeTests.swift in Sources */,
+				7FC20C99280E34890068F4CC /* ErrorDisplays.swift in Sources */,
 				7F56CEB827FA155B0066AB39 /* DetailedSetting.swift in Sources */,
 				7F56CEB427F8D2350066AB39 /* SettingsListVC.swift in Sources */,
+				7F144BD3280E373000A5A704 /* RecipeAPIFunctions.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -566,8 +572,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				94D3D9CE27AB2E8D005BA0FC /* Harvest_To_HomeUITests.swift in Sources */,
+				7FC20C9A280E348A0068F4CC /* ErrorDisplays.swift in Sources */,
 				7F56CEB927FA155B0066AB39 /* DetailedSetting.swift in Sources */,
 				7F56CEB527F8D2350066AB39 /* SettingsListVC.swift in Sources */,
+				7F144BD4280E373000A5A704 /* RecipeAPIFunctions.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

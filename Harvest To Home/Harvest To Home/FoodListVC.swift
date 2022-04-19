@@ -154,7 +154,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
             self.foodsInSeason = foods
             FoodInfo.sharedInstance.foodsInSeason = foods
             if self.foodsInSeason.isEmpty {
-                noFoodsInSeasonError(view: self)
+                self.noFoodsInSeasonError(view: self)
                 completion(false)
             } else {
                 completion(true)

@@ -38,7 +38,12 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         self.currentMonth = FoodInfo.sharedInstance.currentMonth
         DispatchQueue.global(qos: .userInitiated).async {
 
-            self.recipesData = self.recipeAPIFunctions.fetchRecipesData(forFoodsInSeason: self.foodsInSeason, numberOfFoods: self.foodsInSeason.count)
+            self.recipesData = self.recipeAPIFunctions.fetchRecipesData(forFoodsInSeason: self.foodsInSeason, numberOfRecipes: 10)
+            
+            if self.recipesData?.isEmpty != nil {
+                self.failedToFetchDataError(view: self)
+            }
+            
             self.cacheRecipeImages()
             DispatchQueue.main.async {
                 self.recipeTableView.reloadData()
@@ -63,7 +68,7 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
             self.currentMonth = FoodInfo.sharedInstance.currentMonth
             DispatchQueue.global(qos: .userInitiated).async {
 
-                self.recipesData = self.recipeAPIFunctions.fetchRecipesData(forFoodsInSeason: self.foodsInSeason, numberOfFoods: self.foodsInSeason.count)
+                self.recipesData = self.recipeAPIFunctions.fetchRecipesData(forFoodsInSeason: self.foodsInSeason, numberOfRecipes: 10)
                 self.cacheRecipeImages()
                 DispatchQueue.main.async {
                     self.recipeTableView.reloadData()

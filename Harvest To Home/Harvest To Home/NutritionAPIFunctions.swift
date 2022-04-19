@@ -23,7 +23,6 @@ class NutritionAPIFunctions {
             let data = try Data(contentsOf: requestUrl!)
             let theData = try JSONDecoder().decode(NutritionAPIFoodSearchResults.self, from:data)
             if theData.foods.isEmpty {
-                // NEED TO HANDLE ERROR
                 return nutrientList
             }
             
