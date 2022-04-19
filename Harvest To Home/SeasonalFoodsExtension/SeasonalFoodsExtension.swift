@@ -68,24 +68,41 @@ struct Provider: IntentTimelineProvider {
             DispatchQueue.global(qos: .userInitiated).async {
                 Provider.dailyRecipes = recipeAPI.fetchRecipesData(forFoodsInSeason: foods, numberOfRecipes: 30)
                 
-                Provider.randomRecipe = getRandomRecipe()
-                var recipeImage: UIImage
-                if Provider.randomRecipe.isEmpty {
-                    recipeImage = UIImage(named:"BlankImage")!
-                } else {
-                    guard let url = URL(string: Provider.randomRecipe[0].image) else { return }
-                    let data = try? Data(contentsOf: url)
-                    if let image = data {
-                        recipeImage = UIImage(data:image)!
-
-                    } else {
-                        recipeImage = UIImage(named:"BlankImage")!
-                    }
-                }
+                
+//                Provider.randomRecipe = getRandomRecipe()
+//                var recipeImage: UIImage
+//                if Provider.randomRecipe.isEmpty {
+//                    recipeImage = UIImage(named:"BlankImage")!
+//                } else {
+//                    guard let url = URL(string: Provider.randomRecipe[0].image) else { return }
+//                    let data = try? Data(contentsOf: url)
+//                    if let image = data {
+//                        recipeImage = UIImage(data:image)!
+//
+//                    } else {
+//                        recipeImage = UIImage(named:"BlankImage")!
+//                    }
+//                }
                 
                 DispatchQueue.main.async {
+                    
+//                    let recipeImage = UIImage(named:"BlankImage")!
+
+                    var recipeImage: UIImage
+                    if Provider.dailyRecipes.isEmpty {
+                        recipeImage = UIImage(named:"BlankImage")!
+                    } else {
+                        guard let url = URL(string: Provider.dailyRecipes[0].image) else { return }
+                        let data = try? Data(contentsOf: url)
+                        if let image = data {
+                            recipeImage = UIImage(data:image)!
+
+                        } else {
+                            recipeImage = UIImage(named:"BlankImage")!
+                        }
+                    }
                     Provider.hasFetchedSeasonalFoodData = true
-                    let entries = [SimpleEntry(date: now, configuration: configuration, state: state, foods: foods, recipes: Provider.randomRecipe, recipeImage: recipeImage)]
+                    let entries = [SimpleEntry(date: now, configuration: configuration, state: state, foods: foods, recipes: Provider.dailyRecipes, recipeImage: recipeImage)]
 
                     completion(Timeline(entries: entries, policy: .after(nextUpdate)))
                 }
@@ -144,11 +161,13 @@ struct DailyRecipeWidgetSmallView: View {
                 
                 if entry.recipes.isEmpty {
                     Image("BlankImage")
+                        .resizable()
+                        .scaledToFill()
                         .frame(height: 64)
                         .cornerRadius(10)
+                        .clipped()
                     
-                    
-                    Text("Recipe Ingredients")
+                    Text("Recipe")
                         .font(.system(size: 10, weight: .regular, design: .default))
 
                     Text("Recipe Title")
@@ -157,12 +176,16 @@ struct DailyRecipeWidgetSmallView: View {
                     
                     
                 } else {
-//                    Image(uiImage: entry.recipeImage)
-//                        .frame(height: 64)
-//                        .cornerRadius(10)
-                    Image("BlankImage")
+                    Image(uiImage: entry.recipeImage)
+                        .resizable()
+                        .scaledToFill()
                         .frame(height: 64)
                         .cornerRadius(10)
+                        .clipped()
+                    
+//                    Image("BlankImages")
+//                        .frame(height: 64)
+//                        .cornerRadius(10)
                     
                     Text(entry.recipes[0].usedIngredients[0].name ?? "")
                         .font(.system(size: 10, weight: .regular, design: .default))
@@ -171,10 +194,7 @@ struct DailyRecipeWidgetSmallView: View {
                         .font(.system(size: 12, weight: .semibold, design: .default))
                         .multilineTextAlignment(.leading)
                 }
-                
-                
-                
-                
+
             }
             .padding()
         }
