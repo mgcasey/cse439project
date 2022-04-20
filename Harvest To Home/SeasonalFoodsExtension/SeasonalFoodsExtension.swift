@@ -43,13 +43,35 @@ struct Provider: IntentTimelineProvider {
 
     }
     // code stub adapted from https://gits.id/blog/ios-build-recipe-app-widget-extensions-swiftui/
-    func getRandomRecipe() -> [RecipeAPIResults] {
-        guard (Provider.dailyRecipes.isEmpty) else {
-            return [RecipeAPIResults]()
+//    func getRandomRecipe() -> ([RecipeAPIResults], UIImage) {
+    func setRandomRecipe() {
+        print("begin set recipe")
+        guard !(Provider.dailyRecipes.isEmpty) else {
+//            return ([RecipeAPIResults](), UIImage(named:"BlankImage")!)
+//            return [RecipeAPIResults]()
+            return
         }
         
+//        guard let url = URL(string: Provider.dailyRecipes[randomIndex].image) else {
+//            return (randomRecipe, UIImage(named:"BlankImage")!)
+//        }
+//
+//        let data = try? Data(contentsOf: url)
+//        if let image = data {
+//            recipeImage = UIImage(data:image)!
+//
+//        } else {
+//            recipeImage = UIImage(named:"BlankImage")!
+//        }
+//
+//        Provider.randomRecipe = randomRecipe
+//
+//        return (randomRecipe, recipeImage)
+        
         let randomIndex = Int.random(in: 0..<Provider.dailyRecipes.count)
-        return [Provider.dailyRecipes[randomIndex]]
+        Provider.randomRecipe = [Provider.dailyRecipes[randomIndex]]
+        print("random set")
+//        return [Provider.dailyRecipes[randomIndex]]
     }
 
     func getTimeline(for configuration: ConfigurationIntent, in context: Context, completion: @escaping (Timeline<Entry>) -> ()) {
@@ -66,7 +88,7 @@ struct Provider: IntentTimelineProvider {
         firebase.getFoodsInSeason(forState: state.stringValue, currentMonth: currentMonth, completion: {foods in
             
             DispatchQueue.global(qos: .userInitiated).async {
-                Provider.dailyRecipes = recipeAPI.fetchRecipesData(forFoodsInSeason: foods, numberOfRecipes: 30)
+                Provider.dailyRecipes = recipeAPI.fetchRecipesData(forFoodsInSeason: foods, numberOfRecipes: 5)
                 
                 
 //                Provider.randomRecipe = getRandomRecipe()
@@ -86,13 +108,18 @@ struct Provider: IntentTimelineProvider {
                 
                 DispatchQueue.main.async {
                     
-//                    let recipeImage = UIImage(named:"BlankImage")!
-
+//                    Provider.randomRecipe = getRandomRecipe()
+                 
+                    setRandomRecipe()
+                    print("after set recipe call")
                     var recipeImage: UIImage
-                    if Provider.dailyRecipes.isEmpty {
+                    print(Provider.randomRecipe)
+                    if Provider.randomRecipe.isEmpty {
+                        print("in empty")
                         recipeImage = UIImage(named:"BlankImage")!
                     } else {
-                        guard let url = URL(string: Provider.dailyRecipes[0].image) else { return }
+                        print("in else statement")
+                        guard let url = URL(string: Provider.randomRecipe[0].image) else { return }
                         let data = try? Data(contentsOf: url)
                         if let image = data {
                             recipeImage = UIImage(data:image)!
@@ -101,24 +128,29 @@ struct Provider: IntentTimelineProvider {
                             recipeImage = UIImage(named:"BlankImage")!
                         }
                     }
+//                    let recipeImage = UIImage(named:"BlankImage")!
+
+//                    var recipeImage: UIImage
+//                    if Provider.dailyRecipes.isEmpty {
+//                        recipeImage = UIImage(named:"BlankImage")!
+//                    } else {
+//                        guard let url = URL(string: Provider.dailyRecipes[0].image) else { return }
+//                        let data = try? Data(contentsOf: url)
+//                        if let image = data {
+//                            recipeImage = UIImage(data:image)!
+//
+//                        } else {
+//                            recipeImage = UIImage(named:"BlankImage")!
+//                        }
+//                    }
                     Provider.hasFetchedSeasonalFoodData = true
-                    let entries = [SimpleEntry(date: now, configuration: configuration, state: state, foods: foods, recipes: Provider.dailyRecipes, recipeImage: recipeImage)]
+//                    let entries = [SimpleEntry(date: now, configuration: configuration, state: state, foods: foods, recipes: Provider.dailyRecipes, recipeImage: recipeImage)]
+                    let entries = [SimpleEntry(date: now, configuration: configuration, state: state, foods: foods, recipes: Provider.randomRecipe, recipeImage: recipeImage)]
 
                     completion(Timeline(entries: entries, policy: .after(nextUpdate)))
                 }
             }
             
-//            let url = URL(string: recipe.image)
-//            let image = try? Data(contentsOf: url!)
-//            if let image = image {
-//                let recipeImage = UIImage(data: image)
-//                recipeImageCache.append(recipeImage!)
-//            } else {
-//                let blankImage = UIImage(named: "BlankImage")
-//                if let blankImage = blankImage {
-//                    recipeImageCache.append(blankImage)
-//                }
-//            }
             
         })
         
@@ -159,7 +191,7 @@ struct DailyRecipeWidgetSmallView: View {
             Color(.white)
             VStack(alignment: .leading) {
                 
-                if entry.recipes.isEmpty {
+                if entry.recipes.count == 0 {
                     Image("BlankImage")
                         .resizable()
                         .scaledToFill()
@@ -182,10 +214,7 @@ struct DailyRecipeWidgetSmallView: View {
                         .frame(height: 64)
                         .cornerRadius(10)
                         .clipped()
-                    
-//                    Image("BlankImages")
-//                        .frame(height: 64)
-//                        .cornerRadius(10)
+                
                     
                     Text(entry.recipes[0].usedIngredients[0].name ?? "")
                         .font(.system(size: 10, weight: .regular, design: .default))
@@ -219,7 +248,8 @@ struct SeasonalFoodsExtension: Widget {
         }
         .configurationDisplayName("Seasonal Foods")
         .description("Displays foods currently in season.")
-        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+        .supportedFamilies([.systemSmall])
+//        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }
 }
 
