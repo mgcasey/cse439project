@@ -43,35 +43,14 @@ struct Provider: IntentTimelineProvider {
 
     }
     // code stub adapted from https://gits.id/blog/ios-build-recipe-app-widget-extensions-swiftui/
-//    func getRandomRecipe() -> ([RecipeAPIResults], UIImage) {
+    
+    
+    /// Sets the Provider's randomRecipe based on random Int in the range of the number of daily recipes.
     func setRandomRecipe() {
-        print("begin set recipe")
-        guard !(Provider.dailyRecipes.isEmpty) else {
-//            return ([RecipeAPIResults](), UIImage(named:"BlankImage")!)
-//            return [RecipeAPIResults]()
-            return
-        }
-        
-//        guard let url = URL(string: Provider.dailyRecipes[randomIndex].image) else {
-//            return (randomRecipe, UIImage(named:"BlankImage")!)
-//        }
-//
-//        let data = try? Data(contentsOf: url)
-//        if let image = data {
-//            recipeImage = UIImage(data:image)!
-//
-//        } else {
-//            recipeImage = UIImage(named:"BlankImage")!
-//        }
-//
-//        Provider.randomRecipe = randomRecipe
-//
-//        return (randomRecipe, recipeImage)
-        
+        guard !(Provider.dailyRecipes.isEmpty) else { return }
+
         let randomIndex = Int.random(in: 0..<Provider.dailyRecipes.count)
         Provider.randomRecipe = [Provider.dailyRecipes[randomIndex]]
-        print("random set")
-//        return [Provider.dailyRecipes[randomIndex]]
     }
 
     func getTimeline(for configuration: ConfigurationIntent, in context: Context, completion: @escaping (Timeline<Entry>) -> ()) {
@@ -88,37 +67,22 @@ struct Provider: IntentTimelineProvider {
         firebase.getFoodsInSeason(forState: state.stringValue, currentMonth: currentMonth, completion: {foods in
             
             DispatchQueue.global(qos: .userInitiated).async {
+                // fetching recipes
                 Provider.dailyRecipes = recipeAPI.fetchRecipesData(forFoodsInSeason: foods, numberOfRecipes: 5)
                 
-                
-//                Provider.randomRecipe = getRandomRecipe()
-//                var recipeImage: UIImage
-//                if Provider.randomRecipe.isEmpty {
-//                    recipeImage = UIImage(named:"BlankImage")!
-//                } else {
-//                    guard let url = URL(string: Provider.randomRecipe[0].image) else { return }
-//                    let data = try? Data(contentsOf: url)
-//                    if let image = data {
-//                        recipeImage = UIImage(data:image)!
-//
-//                    } else {
-//                        recipeImage = UIImage(named:"BlankImage")!
-//                    }
-//                }
+            
                 
                 DispatchQueue.main.async {
                     
-//                    Provider.randomRecipe = getRandomRecipe()
-                 
+                    // setting random recipe
                     setRandomRecipe()
-                    print("after set recipe call")
                     var recipeImage: UIImage
-                    print(Provider.randomRecipe)
+                    
+                    // checking that random recipe isn't empty. If it is, set image to BlankImage
                     if Provider.randomRecipe.isEmpty {
-                        print("in empty")
                         recipeImage = UIImage(named:"BlankImage")!
                     } else {
-                        print("in else statement")
+                        // getting UIImage to display in widget
                         guard let url = URL(string: Provider.randomRecipe[0].image) else { return }
                         let data = try? Data(contentsOf: url)
                         if let image = data {
@@ -128,23 +92,8 @@ struct Provider: IntentTimelineProvider {
                             recipeImage = UIImage(named:"BlankImage")!
                         }
                     }
-//                    let recipeImage = UIImage(named:"BlankImage")!
 
-//                    var recipeImage: UIImage
-//                    if Provider.dailyRecipes.isEmpty {
-//                        recipeImage = UIImage(named:"BlankImage")!
-//                    } else {
-//                        guard let url = URL(string: Provider.dailyRecipes[0].image) else { return }
-//                        let data = try? Data(contentsOf: url)
-//                        if let image = data {
-//                            recipeImage = UIImage(data:image)!
-//
-//                        } else {
-//                            recipeImage = UIImage(named:"BlankImage")!
-//                        }
-//                    }
                     Provider.hasFetchedSeasonalFoodData = true
-//                    let entries = [SimpleEntry(date: now, configuration: configuration, state: state, foods: foods, recipes: Provider.dailyRecipes, recipeImage: recipeImage)]
                     let entries = [SimpleEntry(date: now, configuration: configuration, state: state, foods: foods, recipes: Provider.randomRecipe, recipeImage: recipeImage)]
 
                     completion(Timeline(entries: entries, policy: .after(nextUpdate)))
@@ -216,7 +165,7 @@ struct DailyRecipeWidgetSmallView: View {
                         .clipped()
                 
                     
-                    Text(entry.recipes[0].usedIngredients[0].name ?? "")
+                    Text(entry.recipes[0].usedIngredients[0].name?.capitalized ?? "")
                         .font(.system(size: 10, weight: .regular, design: .default))
 
                     Text(entry.recipes[0].title)
