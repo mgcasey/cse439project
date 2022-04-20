@@ -18,33 +18,26 @@ struct MonthPickerView: View {
     @Environment(\.presentationMode) var presentationMode
     
     let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-    
     @State var selectedMonth = UserDefaults.standard.string(forKey: "currentMonth") ?? "January"
     
     var vm: ViewModel
     var body: some View {
         
-        
         Text("Choose a month:").font(.title).foregroundColor(Color.black)
-        
-        
         Picker("Month Selector", selection: $selectedMonth) {
             ForEach(months, id: \.self) {
                 Text("\($0)").font(.title3)
             }
-            
         }
         .pickerStyle(.wheel)
         
         Text("Current month: **\(selectedMonth)**").font(.title2).foregroundColor(Color.black)
-        
         Button("Press to confirm") {
             vm.self.closeAction(selectedMonth)
             presentationMode.wrappedValue.dismiss()
         }
         .font(.title3)
         .padding()
-            
     }
 }
 

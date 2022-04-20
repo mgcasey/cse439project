@@ -43,14 +43,6 @@ class DetailedRecipe: UIViewController {
         }
     }
     
-//    override func viewWillAppear(_ animated: Bool) {
-//        print("detailed appear")
-//    }
-//    override func viewWillDisappear(_ animated: Bool) {
-//        print("detailed gone")
-//    }
-    
-    
     /// Sets up the title and image at the top of page
     /// - Returns: The height that the title and image take up so the area to place the next component can be determined
     func setupImage() -> CGFloat {

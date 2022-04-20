@@ -12,6 +12,12 @@ import SwiftUI
 import AppTrackingTransparency
 import QuartzCore
 
+let lightGreen: UIColor = UIColor(red: 236/255.0, green: 243/255.0, blue: 209/255.0, alpha: 1.0)
+let darkGreen: UIColor = UIColor(red: 20.0/255.0, green: 100.0/255.0, blue: 0.0/255.0, alpha: 1)
+let mediumGreen: UIColor = UIColor(red: 88.0/255.0, green: 163.0/255.0, blue: 29.0/255.0, alpha: 1)
+let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
 extension CALayer{
     @IBInspectable var borderUIColor: UIColor? {
         get{
@@ -62,7 +68,6 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     @IBOutlet weak var spinner: UIActivityIndicatorView!
     @IBOutlet weak var currentMonthButton: UIButton!
     @IBOutlet weak var buttonBgView: UIView!
-    let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
     
     //    var foodsInSeason: [String]?
     private let db = Firestore.firestore()
@@ -105,23 +110,6 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         
         self.foodTableView.separatorStyle = .none
 
-        
-        
-//        //---------------------------------------------------------
-//        let defaults = UserDefaults.standard
-//        let month = "April"
-//            self.currentMonth = self.months.firstIndex(of: month)!+1
-//            currentMonthButton.setTitle(month, for: .normal)
-//            FoodInfo.sharedInstance.currentMonth = self.currentMonth
-//        } else {
-//            let date = Date() // gets current date
-//            let calendar = Calendar.current
-//            let currentMonth = calendar.component(.month, from: date)
-//            self.currentMonth = currentMonth
-//            let defaults = UserDefaults.standard
-//            FoodInfo.sharedInstance.currentMonth = currentMonth
-//            defaults.set(self.months[currentMonth-1], forKey:"currentMonth")
-//        }
         
         setCurrentMonth()
         setState()
@@ -174,15 +162,14 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     
     
     // MARK: Firebase Methods
-        
-        /// This function queries Firestore to retrieve all of the seasonal foods for the passed in month and state. The return will be an array of strings of all of the foods' names.
-        /// - Parameters:
-        ///   - state: a String representing the state that the user is currently in
-        ///   - currentMonth: an Int representing the current month of where the user is
-        /// - Returns: an array of Strings that consists of the names of all the foods currently in season
-        func getFoodsInSeason(forState state: String,
-                                currentMonth: Int,
-                                completion: @escaping (_ foods:[String]) -> Void) {
+    /// This function queries Firestore to retrieve all of the seasonal foods for the passed in month and state. The return will be an array of strings of all of the foods' names.
+    /// - Parameters:
+    ///   - state: a String representing the state that the user is currently in
+    ///   - currentMonth: an Int representing the current month of where the user is
+    /// - Returns: an array of Strings that consists of the names of all the foods currently in season
+    func getFoodsInSeason(forState state: String,
+                            currentMonth: Int,
+                            completion: @escaping (_ foods:[String]) -> Void) {
 
             var foodsInSeason = [String]()
             db.collection("States").document(state).collection("Produce").whereField("begin", isLessThanOrEqualTo: currentMonth).getDocuments() { (querySnapshot, err) in
@@ -360,7 +347,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     func setCurrentMonth() {
         let defaults = UserDefaults.standard
         if let month = defaults.string(forKey: "currentMonth") {
-            self.currentMonth = self.months.firstIndex(of: month)!+1
+            self.currentMonth = months.firstIndex(of: month)!+1
             currentMonthButton.setTitle(month, for: .normal)
             FoodInfo.sharedInstance.currentMonth = self.currentMonth
         } else {
@@ -369,8 +356,8 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             let currentMonth = calendar.component(.month, from: date)
             self.currentMonth = currentMonth
             let defaults = UserDefaults.standard
-            defaults.set(self.months[currentMonth-1], forKey:"currentMonth")
-            currentMonthButton.setTitle(self.months[currentMonth-1], for: .normal)
+            defaults.set(months[currentMonth-1], forKey:"currentMonth")
+            currentMonthButton.setTitle(months[currentMonth-1], for: .normal)
             FoodInfo.sharedInstance.currentMonth = currentMonth
         }
     }
@@ -470,8 +457,6 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     
     
     // MARK: Location Picker Method
-
-    
     /// This function presents the SwiftUI view LocationPickerView so that the user can select the state for which they want
     /// to see seasonal foods. Upon the view's dismissal, the `closeAction` method will be called to reset the
     /// UserDefaults as well as set `self.state` with the updated state.
@@ -502,13 +487,10 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             })
         }
         self.present(statePickerView, animated: true, completion: nil)
-
     }
     
     
     // MARK: Month Picker Method
-
-    
     /// This function presents the SwiftUI view MonthPickerView so that the user can select the month  they want to see seasonal foods. Upon the view's dismissal, the `closeAction` method will be called to reset the
     /// UserDefaults as well as set `self.currentMonth` with the updated state.
     @objc func presentMonthPickerView() {
@@ -519,9 +501,9 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
 
             let defaults = UserDefaults.standard
             defaults.set(month, forKey:"currentMonth")
-            self.currentMonth = self.months.firstIndex(of: month)!+1
+            self.currentMonth = months.firstIndex(of: month)!+1
             self.currentMonthButton.setTitle(month, for: .normal)
-            FoodInfo.sharedInstance.currentMonth = self.months.firstIndex(of: month)!+1
+            FoodInfo.sharedInstance.currentMonth = months.firstIndex(of: month)!+1
             self.setFoodsInSeason(completion: { success in
                 
                 if success {
@@ -537,14 +519,10 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
             })
         }
         self.present(monthPickerView, animated: true, completion: nil)
-
     }
     
     // MARK: CLLocationManagerDelegate
-    
     // Location manager function stubs taken from: https://www.advancedswift.com/user-location-in-swift/
-    
-    
     /// This function is part of the `CLLocationManagerDelegate` and it is used to reverse geocode the location returned from the request. This allows us to set the view controller's state variable as an understandable and printable String instead of a coordinate of latitude and longitude.
     /// - Parameters:
     ///   - manager: CLLocationManager

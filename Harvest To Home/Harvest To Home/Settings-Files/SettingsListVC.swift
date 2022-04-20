@@ -91,14 +91,9 @@ class SettingsListVC: UIViewController, UITableViewDataSource, UITableViewDelega
         default:
             print("default - none selected")
         }
-        
-
     }
 
-    
     // MARK: Location Picker Method
-
-    
     /// This function presents the SwiftUI view LocationPickerView so that the user can select the state for which they want
     /// to see seasonal foods. Upon the view's dismissal, the `closeAction` method will be called to reset the
     /// UserDefaults as well as set `self.state` with the updated state.
@@ -111,31 +106,12 @@ class SettingsListVC: UIViewController, UITableViewDataSource, UITableViewDelega
             let defaults = UserDefaults.standard
             defaults.set(state, forKey:"currentState")
             print("CURRENT STATE: \(state)")
-//            self.state = state
-//            self.currentStateButton.setTitle(self.state, for: .normal)
             FoodInfo.sharedInstance.currentState = state
-//            self.setFoodsInSeason(completion: { success in
-//
-//                if success {
-//                    print("setting was successful")
-//                    self.foodTableView.reloadData()
-//                    self.spinner.stopAnimating()
-//                } else {
-//                    print("setting was not successful")
-//                    self.foodTableView.reloadData()
-//                    self.spinner.stopAnimating()
-//                }
-//
-//            })
         }
         self.present(statePickerView, animated: true, completion: nil)
-
     }
     
-    
     // MARK: Month Picker Method
-
-    
     /// This function presents the SwiftUI view MonthPickerView so that the user can select the month  they want to see seasonal foods. Upon the view's dismissal, the `closeAction` method will be called to reset the
     /// UserDefaults as well as set `self.currentMonth` with the updated state.
     @objc func presentMonthPickerView() {
@@ -146,34 +122,9 @@ class SettingsListVC: UIViewController, UITableViewDataSource, UITableViewDelega
 
             let defaults = UserDefaults.standard
             defaults.set(month, forKey:"currentMonth")
-//            self.currentMonth = self.months.firstIndex(of: month)!+1
-//            self.currentMonthButton.setTitle(month, for: .normal)
             FoodInfo.sharedInstance.currentMonth = self.months.firstIndex(of: month)!+1
-//            self.setFoodsInSeason(completion: { success in
-//
-//                if success {
-//                    print("setting was successful")
-//                    self.foodTableView.reloadData()
-//                    self.spinner.stopAnimating()
-//                } else {
-//                    print("setting was not successful")
-//                    self.foodTableView.reloadData()
-//                    self.spinner.stopAnimating()
-//                }
-//
-//            })
         }
         self.present(monthPickerView, animated: true, completion: nil)
 
     }
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
-    }
-    */
-
 }

@@ -26,9 +26,13 @@ class DetailedFood: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "Nutrition Information"
+
+        let textAttributes = [NSAttributedString.Key.foregroundColor:darkGreen]
+        navigationController?.navigationBar.titleTextAttributes = textAttributes
+        navigationController?.navigationBar.tintColor = darkGreen
         configureTableView()
         
-        view.backgroundColor = .white
+        view.backgroundColor = lightGreen
         let foodImageView = UIImageView(image: dFoodImage)
         view.addSubview(foodImageView)
         foodImageView.translatesAutoresizingMaskIntoConstraints = false
