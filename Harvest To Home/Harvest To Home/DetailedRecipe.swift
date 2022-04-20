@@ -17,10 +17,10 @@ import UIKit
 import SwiftUI
 import MessageUI
 
-class DetailedRecipe: UIViewController, MFMessageComposeViewControllerDelegate {
-    func messageComposeViewController(_ controller: MFMessageComposeViewController, didFinishWith result: MessageComposeResult) {
-        <#code#>
-    }
+class DetailedRecipe: UIViewController {
+//    func messageComposeViewController(_ controller: MFMessageComposeViewController, didFinishWith result: MessageComposeResult) {
+//        <#code#>
+//    }
     
     var name: String = ""
     var image: UIImage = UIImage(named: "BlankImage")!
@@ -75,16 +75,16 @@ class DetailedRecipe: UIViewController, MFMessageComposeViewControllerDelegate {
         // Setting url
         let urlString = "harvestToHome:RecipeDetails?name=\(name)"
         let url = URL(string: urlString)
-        
-        UIApplication.shared.open(url!) { (result) in
-            if result {
-               // The URL was delivered successfully!
-                print("URL OPENeD")
-            } else {
-                print("URL not OPENeD")
-
-            }
-        }
+//
+//        UIApplication.shared.open(url!) { (result) in
+//            if result {
+//               // The URL was delivered successfully!
+//                print("URL OPENeD")
+//            } else {
+//                print("URL not OPENeD")
+//
+//            }
+//        }
         
         if let url = url {
             let activityViewItems = [description, url, self.image] as [Any]
