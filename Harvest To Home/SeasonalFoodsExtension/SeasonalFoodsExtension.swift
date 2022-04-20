@@ -19,12 +19,13 @@ struct Provider: IntentTimelineProvider {
     static var dailyRecipes: [RecipeAPIResults] = [RecipeAPIResults]()
     static var randomRecipe: [RecipeAPIResults] = [RecipeAPIResults]()
     static var recipeImage: UIImage = UIImage(named:"BlankImage")!
+    static var recipeDetails: RecipeDetails? = nil
     
     let firebase = FirebaseFunctions()
     let recipeAPI = RecipeAPIFunctions()
     
     func placeholder(in context: Context) -> SimpleEntry {
-        SimpleEntry(date: Date(), configuration: ConfigurationIntent(), state: .missouri, foods: [], recipes: [RecipeAPIResults](), recipeImage: UIImage(named:"BlankImage")! )
+        SimpleEntry(date: Date(), configuration: ConfigurationIntent(), state: .missouri, foods: [], recipes: [RecipeAPIResults](), recipeImage: UIImage(named:"BlankImage")!, recipeDetails: nil )
     }
 
     func getSnapshot(for configuration: ConfigurationIntent, in context: Context, completion: @escaping (SimpleEntry) -> ()) {
@@ -32,10 +33,10 @@ struct Provider: IntentTimelineProvider {
         let entry: SimpleEntry
         
         if context.isPreview && !Provider.hasFetchedSeasonalFoodData {
-            entry = SimpleEntry(date: Date(),configuration: configuration, state: .unknown, foods: [], recipes: [RecipeAPIResults](), recipeImage: UIImage(named:"BlankImage")!)
+            entry = SimpleEntry(date: Date(),configuration: configuration, state: .unknown, foods: [], recipes: [RecipeAPIResults](), recipeImage: UIImage(named:"BlankImage")!, recipeDetails: nil)
         } else {
             
-            entry = SimpleEntry(date: Date(),configuration: configuration, state: .missouri, foods: Provider.seasonalFoods, recipes: Provider.randomRecipe, recipeImage: Provider.recipeImage)
+            entry = SimpleEntry(date: Date(),configuration: configuration, state: .missouri, foods: Provider.seasonalFoods, recipes: Provider.randomRecipe, recipeImage: Provider.recipeImage, recipeDetails: Provider.recipeDetails)
             
         }
         
@@ -47,14 +48,16 @@ struct Provider: IntentTimelineProvider {
     
     
     /// Sets the Provider's randomRecipe based on random Int in the range of the number of daily recipes.
-//    func setRandomRecipe(completion: @escaping (_ success: Bool) -> Void) {
-    func setRandomRecipe() {
+    func setRandomRecipe(completion: @escaping (_ success: RecipeDetails?) -> Void) {
+//    func setRandomRecipe() {
         guard !(Provider.dailyRecipes.isEmpty) else { return }
 
         let randomIndex = Int.random(in: 0..<Provider.dailyRecipes.count)
         Provider.randomRecipe = [Provider.dailyRecipes[randomIndex]]
         
+        Provider.recipeDetails = self.recipeAPI.fetchDetailedRecipeInfo(forRecipeId: Provider.randomRecipe[0].id)
         
+        completion(Provider.recipeDetails)
         
     }
 
@@ -80,28 +83,30 @@ struct Provider: IntentTimelineProvider {
                 DispatchQueue.main.async {
                     
                     // setting random recipe
-                    setRandomRecipe()
-                    var recipeImage: UIImage
-                    
-                    // checking that random recipe isn't empty. If it is, set image to BlankImage
-                    if Provider.randomRecipe.isEmpty {
-                        recipeImage = UIImage(named:"BlankImage")!
-                    } else {
-                        // getting UIImage to display in widget
-                        guard let url = URL(string: Provider.randomRecipe[0].image) else { return }
-                        let data = try? Data(contentsOf: url)
-                        if let image = data {
-                            recipeImage = UIImage(data:image)!
-
-                        } else {
+                    setRandomRecipe(completion: { details in
+                        var recipeImage: UIImage
+                        
+                        // checking that random recipe isn't empty. If it is, set image to BlankImage
+                        if Provider.randomRecipe.isEmpty {
                             recipeImage = UIImage(named:"BlankImage")!
+                        } else {
+                            // getting UIImage to display in widget
+                            guard let url = URL(string: Provider.randomRecipe[0].image) else { return }
+                            let data = try? Data(contentsOf: url)
+                            if let image = data {
+                                recipeImage = UIImage(data:image)!
+
+                            } else {
+                                recipeImage = UIImage(named:"BlankImage")!
+                            }
                         }
-                    }
 
-                    Provider.hasFetchedSeasonalFoodData = true
-                    let entries = [SimpleEntry(date: now, configuration: configuration, state: state, foods: foods, recipes: Provider.randomRecipe, recipeImage: recipeImage)]
+                        Provider.hasFetchedSeasonalFoodData = true
+                        let entries = [SimpleEntry(date: now, configuration: configuration, state: state, foods: foods, recipes: Provider.randomRecipe, recipeImage: recipeImage, recipeDetails: details)]
 
-                    completion(Timeline(entries: entries, policy: .after(nextUpdate)))
+                        completion(Timeline(entries: entries, policy: .after(nextUpdate)))
+                    })
+                    
                 }
             }
             
@@ -120,6 +125,7 @@ struct SimpleEntry: TimelineEntry {
     let foods: [String]
     let recipes: [RecipeAPIResults]
     let recipeImage: UIImage
+    let recipeDetails: RecipeDetails?
 }
 
 struct SeasonalFoodsExtensionEntryView : View {
@@ -230,16 +236,25 @@ struct DailyRecipeWidgetMediumView: View {
                                 .font(.system(size: 14, weight: .semibold, design: .default))
                                 .multilineTextAlignment(.leading)
                             
-                            Text(entry.recipes[0].usedIngredients[0].name?.capitalized ?? "")
-                                .font(.system(size: 12, weight: .regular, design: .default))
+                            if let details = entry.recipeDetails  {
+                                Text("\(details.readyInMinutes) mins • \(details.servings) servings")
+                                    .font(.system(size: 12, weight: .regular, design: .default))
+                            }
                             
-                            let array: [String] = entry.recipes[0].usedIngredients.map({
-                                $0.name ?? ""
-                            })
-                            let joinedString  = array.joined(separator: "; ")
-                            Text("\(joinedString)")
+                            (Text("Seasonal Ingredients: ").fontWeight(.bold) + Text("\(entry.recipes[0].usedIngredients[0].name?.capitalized ?? "")"))
                                 .font(.system(size: 12, weight: .regular, design: .default))
-                                .padding(.top, 1)
+                                .padding(.top, 2)
+
+                            if let extendedIngredients = entry.recipeDetails?.extendedIngredients {
+                                let array: [String] = extendedIngredients.map({
+                                    $0.name ?? ""
+                                })
+                                let joinedString  = array.joined(separator: "; ")
+                                (Text("Other Ingredients: ").fontWeight(.bold) + Text("\(joinedString)"))
+                                    .font(.system(size: 12, weight: .regular, design: .default))
+                                    .padding(.top, 1)
+                            }
+                            
                         }
                     }
                     
@@ -293,22 +308,25 @@ struct DailyRecipeWidgetLargeView: View {
                         
                             
                         VStack(alignment: .leading, spacing: 2) {
-                            HStack(alignment: .top, spacing: 2) {
-                                Text("Ready in: ")
-                                    .font(.system(size: 12, weight: .semibold, design: .default))
-                                    .fontWeight(.semibold)
-                                Text("30 mins")
-    //                            Text("\(recipe?.getTime() ?? "30 mins")")
-                                    .font(.system(size: 12, weight: .regular, design: .default))
+                            if let details = entry.recipeDetails  {
+                                HStack(alignment: .top, spacing: 2) {
+                                    Text("Ready in: ")
+                                        .font(.system(size: 12, weight: .semibold, design: .default))
+                                        .fontWeight(.semibold)
+                                    Text("\(details.readyInMinutes) mins")
+                                        .font(.system(size: 12, weight: .regular, design: .default))
+                                    
+                                    HStack(alignment: .top, spacing: 2) {
+                                        Text("Serves: ")
+                                            .font(.system(size: 12, weight: .semibold, design: .default))
+                                            .fontWeight(.semibold)
+                                        Text("\(details.servings)")
+                                            .font(.system(size: 12, weight: .regular, design: .default))
+                                    }
+                                }
                             }
-                            HStack(alignment: .top, spacing: 2) {
-                                Text("Serves: ")
-                                    .font(.system(size: 12, weight: .semibold, design: .default))
-                                    .fontWeight(.semibold)
-                                Text("1 portion")
-    //                            Text("\(recipe?.serving ?? "1 portion")")
-                                    .font(.system(size: 12, weight: .regular, design: .default))
-                            }
+                            
+                            
                         }
 
                         // ingredients string
@@ -321,11 +339,20 @@ struct DailyRecipeWidgetLargeView: View {
                             .font(.system(size: 12, weight: .regular, design: .default))
                             .padding(.top, 2)
                         
-    //                    // instruction string
-    //                    let steps = (recipe?.steps ?? []).joined(separator: " • ")
-    //                    (Text("Instructions: ").fontWeight(.bold) + Text("\(steps)"))
-    //                        .font(.system(size: 12, weight: .regular, design: .default))
-    //                        .padding(.top, 2)
+                        // instruction string
+                        if let instructions = entry.recipeDetails?.analyzedInstructions?[0].steps  {
+                            
+                            if instructions.count >= 2 {
+                                let stepArray = [instructions[0].step, instructions[1].step]
+                                let steps = (stepArray).joined(separator: " • ")
+                                (Text("Instructions: ").fontWeight(.bold) + Text("\(steps)"))
+                                    .font(.system(size: 12, weight: .regular, design: .default))
+                                    .padding(.top, 2)
+                            }
+                            
+                        }
+                        
+                        
                     }
                     
                     
