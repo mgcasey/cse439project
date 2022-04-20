@@ -21,6 +21,7 @@
 		7F56CEB727FA155B0066AB39 /* DetailedSetting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F56CEB627FA155B0066AB39 /* DetailedSetting.swift */; };
 		7F56CEB827FA155B0066AB39 /* DetailedSetting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F56CEB627FA155B0066AB39 /* DetailedSetting.swift */; };
 		7F56CEB927FA155B0066AB39 /* DetailedSetting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F56CEB627FA155B0066AB39 /* DetailedSetting.swift */; };
+		7F57203A28108C6600020262 /* LocationPickerFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F57203928108C6600020262 /* LocationPickerFunctions.swift */; };
 		7F6A126327F50F82002027D5 /* MonthPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F6A126227F50F82002027D5 /* MonthPickerView.swift */; };
 		7F7CB7C427F75430008F9D4D /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 7F7CB7C327F75430008F9D4D /* GoogleService-Info.plist */; };
 		7F7CB7C527F75430008F9D4D /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 7F7CB7C327F75430008F9D4D /* GoogleService-Info.plist */; };
@@ -75,6 +76,7 @@
 		7F54D05E280CD71500CF12B7 /* APIKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIKeys.swift; sourceTree = "<group>"; };
 		7F56CEB227F8D2350066AB39 /* SettingsListVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsListVC.swift; sourceTree = "<group>"; };
 		7F56CEB627FA155B0066AB39 /* DetailedSetting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailedSetting.swift; sourceTree = "<group>"; };
+		7F57203928108C6600020262 /* LocationPickerFunctions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationPickerFunctions.swift; sourceTree = "<group>"; };
 		7F6A126227F50F82002027D5 /* MonthPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthPickerView.swift; sourceTree = "<group>"; };
 		7F6A126627F5493F002027D5 /* Harvest To Home.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Harvest To Home.entitlements"; sourceTree = "<group>"; };
 		7F7CB7C327F75430008F9D4D /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
@@ -207,6 +209,7 @@
 				7F6A126227F50F82002027D5 /* MonthPickerView.swift */,
 				948432CF27F8CF5500422A17 /* UIImage Extension.swift */,
 				7F54D05E280CD71500CF12B7 /* APIKeys.swift */,
+				7F57203928108C6600020262 /* LocationPickerFunctions.swift */,
 			);
 			path = "Harvest To Home";
 			sourceTree = "<group>";
@@ -378,6 +381,7 @@
 				7FDC669F27C4852E00307C04 /* FirebaseStructs.swift in Sources */,
 				94D3D9DE27ACE05E005BA0FC /* RecipeStructs.swift in Sources */,
 				7F56CEB327F8D2350066AB39 /* SettingsListVC.swift in Sources */,
+				7F57203A28108C6600020262 /* LocationPickerFunctions.swift in Sources */,
 				4738B2E427D6500200E1963A /* DetailedFood.swift in Sources */,
 				9452002927CF2F7F00D9CBDD /* CheckBox.swift in Sources */,
 				94D3D9B027AB2E8C005BA0FC /* ViewController.swift in Sources */,
