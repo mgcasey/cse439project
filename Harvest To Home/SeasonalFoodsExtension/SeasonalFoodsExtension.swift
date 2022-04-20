@@ -5,6 +5,7 @@
 //  Created by Michael Casey on 4/12/22.
 //
 
+import Foundation
 import WidgetKit
 import SwiftUI
 import Intents
@@ -46,11 +47,15 @@ struct Provider: IntentTimelineProvider {
     
     
     /// Sets the Provider's randomRecipe based on random Int in the range of the number of daily recipes.
+//    func setRandomRecipe(completion: @escaping (_ success: Bool) -> Void) {
     func setRandomRecipe() {
         guard !(Provider.dailyRecipes.isEmpty) else { return }
 
         let randomIndex = Int.random(in: 0..<Provider.dailyRecipes.count)
         Provider.randomRecipe = [Provider.dailyRecipes[randomIndex]]
+        
+        
+        
     }
 
     func getTimeline(for configuration: ConfigurationIntent, in context: Context, completion: @escaping (Timeline<Entry>) -> ()) {
@@ -119,13 +124,24 @@ struct SimpleEntry: TimelineEntry {
 
 struct SeasonalFoodsExtensionEntryView : View {
     var entry: Provider.Entry
-
+    
+    @Environment (\.widgetFamily) var family: WidgetFamily
+    
+    
+    @ViewBuilder
     var body: some View {
-        Text(entry.state.stringValue).bold()
-        Text(entry.foods[0])
-        Image(entry.foods[0].lowercased())
-            .scaledToFit()
-//        Text(entry.date, style: .time)
+        switch family {
+        case .systemSmall:
+            DailyRecipeWidgetSmallView(entry: entry)
+        case .systemMedium:
+            DailyRecipeWidgetMediumView(entry: entry)
+        case .systemLarge:
+            DailyRecipeWidgetLargeView(entry: entry)
+        case .systemExtraLarge:
+            DailyRecipeWidgetLargeView(entry: entry)
+        @unknown default:
+            EmptyView()
+        }
     }
 }
 
@@ -134,12 +150,11 @@ struct DailyRecipeWidgetSmallView: View {
     
     var entry: Provider.Entry
     
-    
     var body: some View {
         ZStack(alignment: .top) {
             Color(.white)
             VStack(alignment: .leading) {
-                
+
                 if entry.recipes.count == 0 {
                     Image("BlankImage")
                         .resizable()
@@ -150,11 +165,10 @@ struct DailyRecipeWidgetSmallView: View {
                     
                     Text("Recipe")
                         .font(.system(size: 10, weight: .regular, design: .default))
-
+                    
                     Text("Recipe Title")
                         .font(.system(size: 12, weight: .semibold, design: .default))
                         .multilineTextAlignment(.leading)
-                    
                     
                 } else {
                     Image(uiImage: entry.recipeImage)
@@ -163,7 +177,6 @@ struct DailyRecipeWidgetSmallView: View {
                         .frame(height: 64)
                         .cornerRadius(10)
                         .clipped()
-                
                     
                     Text(entry.recipes[0].usedIngredients[0].name?.capitalized ?? "")
                         .font(.system(size: 10, weight: .regular, design: .default))
@@ -179,6 +192,154 @@ struct DailyRecipeWidgetSmallView: View {
     }
 }
 
+struct DailyRecipeWidgetMediumView: View {
+    
+    var entry: Provider.Entry
+    
+    var body: some View {
+        ZStack(alignment: .top) {
+            Color(.white)
+            GeometryReader { geometry in
+                HStack(alignment: .top) {
+                    
+                    if entry.recipes.count == 0 {
+                        Image("BlankImage")
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: geometry.size.height)
+                            .cornerRadius(10)
+                            .clipped()
+                        
+                        Text("Recipe")
+                            .font(.system(size: 10, weight: .regular, design: .default))
+                        
+                        Text("Recipe Title")
+                            .font(.system(size: 12, weight: .semibold, design: .default))
+                            .multilineTextAlignment(.leading)
+                    } else {
+                        Image(uiImage: entry.recipeImage)
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: geometry.size.height)
+                            .cornerRadius(10)
+                            .clipped()
+                    
+                        VStack(alignment: .leading) {
+                            
+                            Text(entry.recipes[0].title)
+                                .font(.system(size: 14, weight: .semibold, design: .default))
+                                .multilineTextAlignment(.leading)
+                            
+                            Text(entry.recipes[0].usedIngredients[0].name?.capitalized ?? "")
+                                .font(.system(size: 12, weight: .regular, design: .default))
+                            
+                            let array: [String] = entry.recipes[0].usedIngredients.map({
+                                $0.name ?? ""
+                            })
+                            let joinedString  = array.joined(separator: "; ")
+                            Text("\(joinedString)")
+                                .font(.system(size: 12, weight: .regular, design: .default))
+                                .padding(.top, 1)
+                        }
+                    }
+                    
+                }
+            }
+            .padding()
+        }
+        
+    }
+}
+
+
+struct DailyRecipeWidgetLargeView: View {
+    
+    var entry: Provider.Entry
+    
+    var body: some View {
+        
+        ZStack(alignment: .top) {
+            Color(.white)
+            GeometryReader { geometry in
+                VStack(alignment: .leading) {
+                    
+                    if entry.recipes.count == 0 {
+                        Image("BlankImage")
+                            .resizable()
+                            .scaledToFill()
+                            .frame(height: geometry.size.width/2)
+                            .cornerRadius(10)
+                            .clipped()
+                        
+                        Text("Recipe")
+                            .font(.system(size: 10, weight: .regular, design: .default))
+                        
+                        Text("Recipe Title")
+                            .font(.system(size: 12, weight: .semibold, design: .default))
+                            .multilineTextAlignment(.leading)
+                    } else {
+                        
+                        Text(entry.recipes[0].title)
+                            .font(.system(size: 16, weight: .semibold, design: .default))
+                            .multilineTextAlignment(.leading)
+                        
+                        
+                        Image(uiImage: entry.recipeImage)
+                            .resizable()
+                            .scaledToFill()
+                            .frame(height: geometry.size.width/2)
+                            .cornerRadius(10)
+                            .clipped()
+                        
+                            
+                        VStack(alignment: .leading, spacing: 2) {
+                            HStack(alignment: .top, spacing: 2) {
+                                Text("Ready in: ")
+                                    .font(.system(size: 12, weight: .semibold, design: .default))
+                                    .fontWeight(.semibold)
+                                Text("30 mins")
+    //                            Text("\(recipe?.getTime() ?? "30 mins")")
+                                    .font(.system(size: 12, weight: .regular, design: .default))
+                            }
+                            HStack(alignment: .top, spacing: 2) {
+                                Text("Serves: ")
+                                    .font(.system(size: 12, weight: .semibold, design: .default))
+                                    .fontWeight(.semibold)
+                                Text("1 portion")
+    //                            Text("\(recipe?.serving ?? "1 portion")")
+                                    .font(.system(size: 12, weight: .regular, design: .default))
+                            }
+                        }
+
+                        // ingredients string
+                        let array: [String] = entry.recipes[0].usedIngredients.map({
+                            $0.name ?? ""
+                        })
+                        let ingredients  = array.joined(separator: "; ")
+                                            
+                        (Text("Seasonal Ingredients: ").fontWeight(.bold) + Text("\(ingredients)"))
+                            .font(.system(size: 12, weight: .regular, design: .default))
+                            .padding(.top, 2)
+                        
+    //                    // instruction string
+    //                    let steps = (recipe?.steps ?? []).joined(separator: " • ")
+    //                    (Text("Instructions: ").fontWeight(.bold) + Text("\(steps)"))
+    //                        .font(.system(size: 12, weight: .regular, design: .default))
+    //                        .padding(.top, 2)
+                    }
+                    
+                    
+                }
+            }
+            .padding()
+        }
+        
+        
+        
+        
+      
+    }
+}
 
 
 @main
@@ -193,13 +354,30 @@ struct SeasonalFoodsExtension: Widget {
 
     var body: some WidgetConfiguration {
         IntentConfiguration(kind: kind, intent: ConfigurationIntent.self, provider: Provider()) { entry in
-            DailyRecipeWidgetSmallView(entry: entry)
+            SeasonalFoodsExtensionEntryView(entry: entry)
         }
         .configurationDisplayName("Seasonal Foods")
         .description("Displays foods currently in season.")
-        .supportedFamilies([.systemSmall])
-//        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }
+    
+    
+    
+//    @Environment(\.widgetFamily) var family: WidgetFamily
+//
+//        @ViewBuilder
+//        var body: some View {
+//            switch family {
+//            case .systemSmall:
+//                DailyRecipeWidgetSmallView(entry: entry)
+//            case .systemMedium:
+//                DailyRecipeWidgetMediumView(entry: entry)
+//            case .systemLarge:
+//                DailyRecipeWidgetLargeView(entry: entry)
+//            @unknown default:
+//                EmptyView()
+//            }
+//        }
 }
 
 

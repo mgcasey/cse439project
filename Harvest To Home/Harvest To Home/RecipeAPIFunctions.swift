@@ -42,4 +42,45 @@ class RecipeAPIFunctions {
         
         return recipeList
     }
+    
+    
+    /// Gets the information for a specific recipe so that the detailed view can be filled in
+    /// - Parameter recipeId: id for the desired detail view
+    /// - Returns: all the details associated with the recipe, like the steps, ingredients, and more
+    func fetchDetailedRecipeInfo(forRecipeId recipeId: Int) -> RecipeDetails? {
+        //https://api.spoonacular.com/recipes/716429/information?includeNutrition=false
+        
+        var recipeDetailsData: RecipeDetails? = nil
+        
+        let requestUrl = URL(string:"https://api.spoonacular.com/recipes/\(recipeId)/information?apiKey=\(APIKeys.sharedInstance.recipeAPIKey)&includeNutrition=false")
+        if let requestUrl = requestUrl {
+            do {
+                let data = try Data(contentsOf: requestUrl)
+                recipeDetailsData = try JSONDecoder().decode(RecipeDetails.self, from: data)
+            }
+            catch let DecodingError.dataCorrupted(context) {
+                    print(context)
+                } catch let DecodingError.keyNotFound(key, context) {
+                    print("Key '\(key)' not found:", context.debugDescription)
+                    print("codingPath:", context.codingPath)
+//                    failedToFetchDataError(view: self)
+                } catch let DecodingError.valueNotFound(value, context) {
+                    print("Value '\(value)' not found:", context.debugDescription)
+                    print("codingPath:", context.codingPath)
+//                    failedToFetchDataError(view: self)
+                } catch let DecodingError.typeMismatch(type, context)  {
+                    print("Type '\(type)' mismatch:", context.debugDescription)
+                    print("codingPath:", context.codingPath)
+//                    failedToFetchDataError(view: self)
+                } catch {
+                    print("error: ", error)
+//                    invalidUrlError(view: self)
+                }
+            
+        }
+        
+        return recipeDetailsData
+        
+    }
+    
 }

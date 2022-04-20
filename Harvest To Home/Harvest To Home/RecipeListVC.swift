@@ -40,12 +40,15 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
 
             self.recipesData = self.recipeAPIFunctions.fetchRecipesData(forFoodsInSeason: self.foodsInSeason, numberOfRecipes: 10)
             
-            if self.recipesData?.isEmpty != nil {
-                self.failedToFetchDataError(view: self)
-            }
+            
             
             self.cacheRecipeImages()
             DispatchQueue.main.async {
+                
+                if self.recipesData == nil {
+                    self.failedToFetchDataError(view: self)
+                }
+                
                 self.recipeTableView.reloadData()
                 self.spinner.stopAnimating()
             }
