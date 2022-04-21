@@ -12,7 +12,7 @@ import SwiftUI
 import AppTrackingTransparency
 
 
-class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, CLLocationManagerDelegate {
+class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     
     @IBOutlet weak var foodTableView: UITableView!
     @IBOutlet weak var currentStateButton: UIButton!
@@ -20,10 +20,8 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     @IBOutlet weak var currentMonthButton: UIButton!
     let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
     
-    //    var foodsInSeason: [String]?
     private let db = Firestore.firestore()
-    private let recipeAPIKey = "a5c5ba3605644bdda0cdd175fcd4416f"
-    private let nutritionAPIKey = "cmlR0xEcRQc8O1hWXiOfOmAX4HJwL7sYmFthRUBy"
+ 
     
     // Name of food, month that begins season, month that ends season
     typealias FoodDataInfo = (String, Int, Int)
@@ -160,7 +158,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         /// - Parameter fdcId: An Int representing a unique identifier for a food item in the USDA's API system.
         /// - Returns: A list of LabelNutrients, which includes the name of the nutrients as well as their values.
         func getNutrientData(withFdcID fdcId: Int) -> LabelNutrients {
-            let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/food/\(fdcId)?api_key=\(nutritionAPIKey)")
+            let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/food/\(fdcId)?api_key=\(APIKeys.sharedInstance.nutritionAPIKey)")
             var nutrients: LabelNutrients = LabelNutrients(fat: nil, saturatedFat: nil, transFat: nil, cholesterol: nil, sodium: nil, carbohydrates: nil, fiber: nil, sugars: nil, protein: nil, calcium: nil, iron: nil, potassium: nil, calories: nil)
             do {
                 let data = try Data(contentsOf: requestUrl!)
@@ -192,7 +190,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     /// - Returns: An array of SearchNutrients that contains information about common nutrients in the food
     func getFoodNutrientData(forFood food:String) -> [SearchNutrient] {
         let foodNameNoSpaces = food.replacingOccurrences(of: " ", with: "%20")
-        let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/foods/search?api_key=\(nutritionAPIKey)&query=\(foodNameNoSpaces)&pageSize=1")
+        let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/foods/search?api_key=\(APIKeys.sharedInstance.nutritionAPIKey)&query=\(foodNameNoSpaces)&pageSize=1")
         
         var nutrientList = [SearchNutrient]()
 
@@ -234,7 +232,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
 
         let foodNameNoSpaces = food.replacingOccurrences(of: " ", with: "%20")
         
-        let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/foods/search?api_key=\(nutritionAPIKey)&query=\(foodNameNoSpaces)&pageSize=1")
+        let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/foods/search?api_key=\(APIKeys.sharedInstance.nutritionAPIKey)&query=\(foodNameNoSpaces)&pageSize=1")
         
         var nutritionSearchResults: NutritionAPIFoodSearchResults
 
@@ -260,10 +258,6 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
     
     // MARK: Location and Time Setter Methods
     func setState() {
-
-//        let locationManager = CLLocationManager()
-//        locationManager.delegate = self
-//        locationManager.requestLocation()
         
         let defaults = UserDefaults.standard
         if let state = defaults.string(forKey: "currentState") {
@@ -470,140 +464,4 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
 
     }
     
-    // MARK: CLLocationManagerDelegate
-    
-    // Location manager function stubs taken from: https://www.advancedswift.com/user-location-in-swift/
-    
-    
-    /// This function is part of the `CLLocationManagerDelegate` and it is used to reverse geocode the location returned from the request. This allows us to set the view controller's state variable as an understandable and printable String instead of a coordinate of latitude and longitude.
-    /// - Parameters:
-    ///   - manager: CLLocationManager
-    ///   - locations: [CLLocation]
-    func locationManager(
-        _ manager: CLLocationManager,
-        didUpdateLocations locations: [CLLocation]
-    ) {
-        if let location = locations.first {
-            // Handle location update
-            
-            geocoder.reverseGeocodeLocation(location, completionHandler: { (placemarks, error) in
-                if let error = error {
-                    print("Unable to reverse geocode location.")
-                    print("\(error.localizedDescription)")
-                } else {
-                    if let placemarks = placemarks {
-                        let placemark = placemarks.first
-                        if let state = placemark?.administrativeArea {
-                            // set state
-                            self.state = state.longStateName()
-                            FoodInfo.sharedInstance.currentState = state.longStateName()
-                            self.setFoodsInSeason(completion: { success in
-                                
-                                if success {
-                                    print("setting was successful")
-                                    self.foodTableView.reloadData()
-                                    self.spinner.stopAnimating()
-                                } else {
-                                    print("setting was not successful")
-                                }
-                                
-                            })
-                            return
-                            
-                        }
-    
-                    }
-                }
-                couldNotFindLocationError(view:self)
-
-            })
-        } else {
-            couldNotFindLocationError(view:self)
-        }
-    }
-    
-    func locationManager(
-        _ manager: CLLocationManager,
-        didFailWithError error: Error
-    ) {
-        guard let err = error as? CLError else { return }
-        if err.code == CLError.locationUnknown {
-            print("error: \(err.localizedDescription)")
-        } else if err.code == CLError.headingFailure {
-            couldNotFindLocationError(view:self)
-        }
-        else if err.code == CLError.denied {
-
-            if (((UserDefaults.standard.string(forKey: "currentState")?.isEmpty) == nil)) {
-//                && self.hasTriedLocation > 0) {
-                couldNotFindLocationError(view:self)
-            }
-        }
-        self.hasTriedLocation =  self.hasTriedLocation + 1
-
-        // Handle failure to get a user’s location
-//        couldNotFindLocationError(view: self)
-    }
-    
-    // stub from https://sarunw.com/posts/how-to-request-user-location/
-    /// This function checks the user's location settings for the app. If the location has not been determined, the user is prompted for their preference with Apple's built-in dialog box. If the location has been denied, a picker view will pop up and have the user input their state, which will be stored in User Defaults. If the location has been granted, the backend automatically requests the user's location and updates the `state` field.
-    /// - Parameters:
-    ///   - manager: CLLocationManager
-    ///   - status: CLAuthorizationStatus representing the user's settings for location access
-    func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
-        switch status {
-                case .notDetermined:
-                    print("notDetermined")
-//                    manager.requestWhenInUseAuthorization()
-                case .restricted:
-                    print("restricted")
-                    // Inform user about the restriction
-//                    presentLocationPickerView()
-                    break
-                case .denied:
-                    print("denied")
-            
-//                    let defaults = UserDefaults.standard
-//                    if let state = defaults.string(forKey: "currentState") {
-//                        print("current state: \(state)")
-//                        self.state = state
-//                        FoodInfo.sharedInstance.currentState = state
-//                        self.setFoodsInSeason(completion: { success in
-//
-//                            if success {
-//                                print("setting was successful")
-//                                self.foodTableView.reloadData()
-//                                self.spinner.stopAnimating()
-//
-//                            } else {
-//                                print("setting was not successful")
-//                            }
-//
-//                        })
-//                    } else {
-//                        presentLocationPickerView()
-//                    }
-                    break
-                case .authorizedAlways, .authorizedWhenInUse:
-                    print("authorized")
-//                    manager.requestLocation()
-        @unknown default:
-            // handle other cases
-            self.state = "Missouri"
-//            self.setFoodsInSeason(completion: { success in
-//
-//                if success {
-//                    print("setting was successful")
-//                    self.foodTableView.reloadData()
-//                    self.spinner.stopAnimating()
-//
-//                } else {
-//                    print("setting was not successful")
-//                }
-//
-//            })
-////            couldNotFindLocationError(view: self)
-        }
-    }
-
 }
