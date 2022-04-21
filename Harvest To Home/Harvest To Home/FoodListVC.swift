@@ -20,7 +20,9 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     @IBOutlet weak var currentMonthButton: UIButton!
     let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
     
-    private let db = Firestore.firestore()
+    private let firebaseFunctions = FirebaseFunctions()
+    
+    private let nutritionAPIFunctions = NutritionAPIFunctions()
  
     
     // Name of food, month that begins season, month that ends season
@@ -51,22 +53,6 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
         self.spinner.hidesWhenStopped = true
         self.spinner.center = CGPoint(x:self.view.bounds.size.width/2.0,y: self.view.bounds.size.height/2.0);
         self.spinner.startAnimating()
-        
-//        //---------------------------------------------------------
-//        let defaults = UserDefaults.standard
-//        let month = "April"
-//            self.currentMonth = self.months.firstIndex(of: month)!+1
-//            currentMonthButton.setTitle(month, for: .normal)
-//            FoodInfo.sharedInstance.currentMonth = self.currentMonth
-//        } else {
-//            let date = Date() // gets current date
-//            let calendar = Calendar.current
-//            let currentMonth = calendar.component(.month, from: date)
-//            self.currentMonth = currentMonth
-//            let defaults = UserDefaults.standard
-//            FoodInfo.sharedInstance.currentMonth = currentMonth
-//            defaults.set(self.months[currentMonth-1], forKey:"currentMonth")
-//        }
         
         setCurrentMonth()
         setState()
@@ -117,162 +103,6 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     }
     
     
-    
-    // MARK: Firebase Methods
-        
-        /// This function queries Firestore to retrieve all of the seasonal foods for the passed in month and state. The return will be an array of strings of all of the foods' names.
-        /// - Parameters:
-        ///   - state: a String representing the state that the user is currently in
-        ///   - currentMonth: an Int representing the current month of where the user is
-        /// - Returns: an array of Strings that consists of the names of all the foods currently in season
-        func getFoodsInSeason(forState state: String,
-                                currentMonth: Int,
-                                completion: @escaping (_ foods:[String]) -> Void) {
-
-            var foodsInSeason = [String]()
-            db.collection("States").document(state).collection("Produce").whereField("begin", isLessThanOrEqualTo: currentMonth).getDocuments() { (querySnapshot, err) in
-                if let err = err {
-                    print("Error getting documents: \(err)")
-                } else {
-                    for document in querySnapshot!.documents {
-                        guard let data = try?  JSONSerialization.data(withJSONObject: document.data(), options: []) else { return }
-                        guard let food = try? JSONDecoder().decode(FBSeasonalFood.self, from: data) else { return }
-                        if food.end > currentMonth {
-                            foodsInSeason.append(food.name)
-                        }
-                    }
-                    completion(foodsInSeason)
-                }
-            }
-        }
-    
-    
-    /// This function writes data to the Firebase database, specifically foods and the beginning and end months to their seasons
-    /// - Parameters:
-    ///   - forState: String representing the state that the data is for
-    ///   - foodData: array of FoodInfo tuples representing the data to be written to the database
-    func writeFoodDataToFirebase(forState state:String, foodData:[FoodDataInfo]) {
-        for food in foodData {
-            let name = food.0
-            let begin_month = food.1
-            let end_month = food.2
-            db.collection("States").document(state).collection("Produce").document(name).setData([
-                "name": name,
-                "begin": begin_month,
-                "end": end_month
-            ]) { err in
-                if let err = err {
-                    print("Error writing document: \(err)")
-                } else {
-                    print("Document successfully written!")
-                }
-            }
-        }
-    }
-    
-    // MARK: Nutrition API Methods
-        /// This function calls the USDA Nutrition API using an FDC ID, which is a unique Int that represents a unique item of food in the USDA's API system.
-        /// - Parameter fdcId: An Int representing a unique identifier for a food item in the USDA's API system.
-        /// - Returns: A list of LabelNutrients, which includes the name of the nutrients as well as their values.
-        func getNutrientData(withFdcID fdcId: Int) -> LabelNutrients {
-            let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/food/\(fdcId)?api_key=\(APIKeys.sharedInstance.nutritionAPIKey)")
-            var nutrients: LabelNutrients = LabelNutrients(fat: nil, saturatedFat: nil, transFat: nil, cholesterol: nil, sodium: nil, carbohydrates: nil, fiber: nil, sugars: nil, protein: nil, calcium: nil, iron: nil, potassium: nil, calories: nil)
-            do {
-                let data = try Data(contentsOf: requestUrl!)
-                print(data)
-                let theData = try JSONDecoder().decode(NutritionAPIFDCIdResults.self, from:data)
-                nutrients = theData.labelNutrients
-                return nutrients
-            }
-            catch let DecodingError.dataCorrupted(context) {
-                    print(context)
-                } catch let DecodingError.keyNotFound(key, context) {
-                    print("Key '\(key)' not found:", context.debugDescription)
-                    print("codingPath:", context.codingPath)
-                } catch let DecodingError.valueNotFound(value, context) {
-                    print("Value '\(value)' not found:", context.debugDescription)
-                    print("codingPath:", context.codingPath)
-                } catch let DecodingError.typeMismatch(type, context)  {
-                    print("Type '\(type)' mismatch:", context.debugDescription)
-                    print("codingPath:", context.codingPath)
-                } catch {
-                    print("error: ", error)
-                }
-            // catch block from: https://stackoverflow.com/questions/55389926/error-handling-using-jsondecoder-in-swift
-            return nutrients
-        }
-    
-    /// This function gets the nutrient data for a given food.
-    /// - Parameter food: String representing the food whose nutrients are to be found
-    /// - Returns: An array of SearchNutrients that contains information about common nutrients in the food
-    func getFoodNutrientData(forFood food:String) -> [SearchNutrient] {
-        let foodNameNoSpaces = food.replacingOccurrences(of: " ", with: "%20")
-        let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/foods/search?api_key=\(APIKeys.sharedInstance.nutritionAPIKey)&query=\(foodNameNoSpaces)&pageSize=1")
-        
-        var nutrientList = [SearchNutrient]()
-
-        do {
-            let data = try Data(contentsOf: requestUrl!)
-            let theData = try JSONDecoder().decode(NutritionAPIFoodSearchResults.self, from:data)
-            if theData.foods.isEmpty {
-                // NEED TO HANDLE ERROR
-                return nutrientList
-            }
-            
-            if let nutrientData = theData.foods[0].foodNutrients {
-                nutrientList = nutrientData
-            }
-        }
-        catch let DecodingError.dataCorrupted(context) {
-                print(context)
-            } catch let DecodingError.keyNotFound(key, context) {
-                print("Key '\(key)' not found:", context.debugDescription)
-                print("codingPath:", context.codingPath)
-            } catch let DecodingError.valueNotFound(value, context) {
-                print("Value '\(value)' not found:", context.debugDescription)
-                print("codingPath:", context.codingPath)
-            } catch let DecodingError.typeMismatch(type, context)  {
-                print("Type '\(type)' mismatch:", context.debugDescription)
-                print("codingPath:", context.codingPath)
-            } catch {
-                print("error: ", error)
-            }
-        return nutrientList
-    }
-    
-    /// This function is similar to `getFoodNutrientData` except that it gets *all* nutrition data associated with the food. This includes packaging details, brand information, and other pieces of data.
-    /// - Parameter food: A String representing the food for which the nutrition data should be returned
-    /// - Returns: A struct containing all of the relevant information returned from the USDA API call
-    func getAllNutritionData(forFood food:String ) -> NutritionAPIFoodSearchResults {
-        //usda nutrition api used, homepage: https://fdc.nal.usda.gov/
-        //documentation: https://fdc.nal.usda.gov/api-guide.html#bkmk-6
-
-        let foodNameNoSpaces = food.replacingOccurrences(of: " ", with: "%20")
-        
-        let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/foods/search?api_key=\(APIKeys.sharedInstance.nutritionAPIKey)&query=\(foodNameNoSpaces)&pageSize=1")
-        
-        var nutritionSearchResults: NutritionAPIFoodSearchResults
-
-        do {
-            let data = try Data(contentsOf: requestUrl!)
-            let theData = try JSONDecoder().decode(NutritionAPIFoodSearchResults.self, from:data)
-            nutritionSearchResults = theData
-        }
-        catch DecodingError.keyNotFound( _ , let context) {
-                   fatalError("Failed to decode file from bundle due to missing key not found – \(context.debugDescription)")
-               } catch DecodingError.typeMismatch(_, let context) {
-                   fatalError("Failed to decode file from bundle due to type mismatch – \(context.debugDescription)")
-               } catch DecodingError.valueNotFound(let type, let context) {
-                   fatalError("Failed to decode file from bundle due to missing \(type) value – \(context.debugDescription)")
-               } catch DecodingError.dataCorrupted(_) {
-                   fatalError("Failed to decode file from bundle because it appears to be invalid JSON")
-               } catch {
-                   fatalError("Failed to decode file from bundle: \(error.localizedDescription)")
-               }
-        return nutritionSearchResults
-    }
-    
-    
     // MARK: Location and Time Setter Methods
     func setState() {
         
@@ -320,11 +150,11 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     // MARK: View Population Methods
     /// This function sets the foods in season variable once the state has been set.
     func setFoodsInSeason(completion: @escaping (_ success: Bool) -> Void) {
-        self.getFoodsInSeason(forState: self.state, currentMonth: self.currentMonth, completion: {foods in
+        firebaseFunctions.getFoodsInSeason(forState: self.state, currentMonth: self.currentMonth, completion: {foods in
             self.foodsInSeason = foods
             FoodInfo.sharedInstance.foodsInSeason = foods
             if self.foodsInSeason.isEmpty {
-                noFoodsInSeasonError(view: self)
+                self.noFoodsInSeasonError(view: self)
                 completion(false)
             } else {
                 completion(true)
@@ -405,7 +235,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
                 detailedFood.dFoodImage = UIImage(named: "defaultFood")!
             }
             
-            let allNutrients = self.getFoodNutrientData(forFood: self.foodsInSeason[indexPath.row] )
+            let allNutrients = nutritionAPIFunctions.getFoodNutrientData(forFood: self.foodsInSeason[indexPath.row] )
             
             for nutrient in allNutrients{
                 if let foundValue = self.dailyValues[nutrient.nutrientName]{

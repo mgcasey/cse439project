@@ -6,12 +6,6 @@
 //
 
 import Foundation
-//
-//  RecipeListVC.swift
-//  Harvest To Home
-//
-//  Created by Ashley Lin on 2/13/22.
-//
 
 import UIKit
 import SwiftUI
@@ -21,6 +15,7 @@ class DetailedRecipe: UIViewController {
     var image: UIImage = UIImage(named: "BlankImage")!
     var recipeId: Int = 0
     var recipeDetailsData: RecipeDetails?
+    let recipeAPIFunctions = RecipeAPIFunctions()
     
     
     @IBOutlet weak var recipeTitle: UILabel!
@@ -34,8 +29,15 @@ class DetailedRecipe: UIViewController {
         print("IN RECIPE DETAILS")
 
         DispatchQueue.global(qos: .userInitiated).async {
-            self.fetchDetailedRecipeInfo()
+            self.recipeDetailsData = self.recipeAPIFunctions.fetchDetailedRecipeInfo(forRecipeId: self.recipeId)
+            
+
+            
             DispatchQueue.main.async {
+                if self.recipeDetailsData == nil {
+                    self.failedToFetchDataError(view: self)
+                }
+                
                 let currentHeight = self.setupImage()
                 self.setupDetailedRecipeInfo(currentObjectHeight: currentHeight)
             }
@@ -85,42 +87,6 @@ class DetailedRecipe: UIViewController {
 //        NSLayoutConstraint.activate(constraints)
         self.view.sendSubviewToBack(imageView)
         return theImageFrame.height
-    }
-    
-    
-    /// Gets the information for a specific recipe so that the detailed view can be filled in
-    func fetchDetailedRecipeInfo() {
-        //https://api.spoonacular.com/recipes/716429/information?includeNutrition=false
-        let requestUrl = URL(string:"https://api.spoonacular.com/recipes/\(self.recipeId)/information?apiKey=\(APIKeys.sharedInstance.recipeAPIKey)&includeNutrition=false")
-        if let requestUrl = requestUrl {
-            do {
-                let data = try Data(contentsOf: requestUrl)
-                let tempRecipeDetailsData = try JSONDecoder().decode(RecipeDetails.self, from: data)
-                self.recipeDetailsData = tempRecipeDetailsData
-            }
-            catch let DecodingError.dataCorrupted(context) {
-                    print(context)
-                } catch let DecodingError.keyNotFound(key, context) {
-                    print("Key '\(key)' not found:", context.debugDescription)
-                    print("codingPath:", context.codingPath)
-                    failedToFetchDataError(view: self)
-                } catch let DecodingError.valueNotFound(value, context) {
-                    print("Value '\(value)' not found:", context.debugDescription)
-                    print("codingPath:", context.codingPath)
-                    failedToFetchDataError(view: self)
-                } catch let DecodingError.typeMismatch(type, context)  {
-                    print("Type '\(type)' mismatch:", context.debugDescription)
-                    print("codingPath:", context.codingPath)
-                    failedToFetchDataError(view: self)
-                } catch {
-                    print("error: ", error)
-                    invalidUrlError(view: self)
-                }
-            
-        } else {
-            invalidUrlError(view: self)
-        }
-        
     }
     
     
