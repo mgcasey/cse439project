@@ -159,6 +159,7 @@ class DetailedRecipe: UIViewController {
         
         if let minutes = recipeDetailsData?.readyInMinutes {
             //load image
+            recipeToCopy.append("***")
             recipeToCopy.append("\(minutes) minutes")
             let iconFrame = CGRect(x: 10, y: currentObjectHeight, width: 30, height: 30)
             let imageView = UIImageView(frame: iconFrame)
@@ -180,6 +181,7 @@ class DetailedRecipe: UIViewController {
         }
         
         if let servings = recipeDetailsData?.servings {
+            recipeToCopy.append("***")
             recipeToCopy.append("\(servings) servings")
 
             let iconFrame = CGRect(x: (scrollView.frame.width - 80)/2 + 10, y: currentObjectHeight, width: 30, height: 30)
@@ -233,8 +235,8 @@ class DetailedRecipe: UIViewController {
         if let extendedIngredients = recipeDetailsData?.extendedIngredients {
             var stepHeight = currentObjectHeight + 10
             let emptyString = ""
-            recipeToCopy.append("")
-            recipeToCopy.append("Ingredients:")
+            recipeToCopy.append("***")
+            recipeToCopy.append("Ingredients: ")
 
                 for ingredient in extendedIngredients {
                     let checkboxFrame = CGRect(x: 10, y: stepHeight + 10, width: 40, height: 20)
@@ -278,8 +280,8 @@ class DetailedRecipe: UIViewController {
     ///   - scrollView: scrollable container to add instructions to 
     /// - Returns: The new height that the current components take up so the place to put the next component can be determined
     func createInstructionsSteps(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
-        recipeToCopy.append("")
-        recipeToCopy.append("Instructions:")
+        recipeToCopy.append("***")
+        recipeToCopy.append("Instructions: ")
 
         if let analyzedInstructions = recipeDetailsData?.analyzedInstructions {
             var stepHeight = currentObjectHeight + 10
