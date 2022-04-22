@@ -14,32 +14,51 @@ class TutorialViewModel {
     var closeAction: (String) -> Void = {_ in }
 }
 
+// define env key to store our modal mode values
+struct ModalModeKey: EnvironmentKey {
+    static let defaultValue = Binding<Bool>.constant(false) // < required
+}
 
+// define modalMode value
+extension EnvironmentValues {
+    var modalMode: Binding<Bool> {
+        get {
+            return self[ModalModeKey.self]
+        }
+        set {
+            self[ModalModeKey.self] = newValue
+        }
+    }
+}
 
 struct IntroTutorialView: View {
 //    @Environment(\.dismiss) var dismiss
     @Environment(\.presentationMode) var presentationMode
-
+    @State var showModal: Bool = false
 //    var vm: TutorialViewModel
     var vm: ViewModel
 
     var body: some View {
         NavigationView{
-            
+            VStack{
+                Text("Welcome to Harvest To Home").font(.title)
+                
+                Text("Harvest To Home is intended to help you eat healthier, cheaper, more more environmentally friendly. Use our app to see what foods are in season in your state and to find recipe suggestions using the in season foods.").font(.title2)
+                Spacer()
+                NavigationLink(destination:
+                                TutorialFeaturesView(vm: ViewModel())
+                                
+                ){
+                                  Text("Next")
+//                                  .frame(minWidth: 0, maxWidth: 300)
+//                                  .padding()
+//                                  .foregroundColor(.white)
+//                                  .background(LinearGradient(gradient: Gradient(colors: [Color.red, Color.blue]), startPoint: .leading, endPoint: .trailing))
+//                                  .cornerRadius(40)
+//                                  .font(.title)
+                }
+            }
         
-        Text("Welcome to Harvest To Home").font(.title)
-        
-        Text("Harvest To Home is intended to help you eat healthier, cheaper, more more environmentally friendly. Use our app to see what foods are in season in your state and to find recipe suggestions using the in season foods.").font(.title2)
-        
-        NavigationLink(destination: TutorialFeaturesView(vm: ViewModel())) {
-                          Text("Next")
-                          .frame(minWidth: 0, maxWidth: 300)
-                          .padding()
-                          .foregroundColor(.white)
-                          .background(LinearGradient(gradient: Gradient(colors: [Color.red, Color.blue]), startPoint: .leading, endPoint: .trailing))
-                          .cornerRadius(40)
-                          .font(.title)
-        }
         }
 //        Button("Next") {
 //            presentationMode.wrappedValue.dismiss()
@@ -55,7 +74,8 @@ struct IntroTutorialView: View {
 
 struct TutorialFeaturesView: View {
 //    @Environment(\.dismiss) var dismiss
-    @Environment(\.presentationMode) var presentationMode
+//    @Environment(\.presentationMode) var presentationMode
+//    @State var showModal: Bool
 
 //    var vm: TutorialViewModel
     var vm: ViewModel
