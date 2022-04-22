@@ -18,6 +18,7 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
     var state: String = "Missouri"
     var currentMonth: Int = 7
     var foodsInSeason: [String] = []
+    let recipeAPIFunctions = RecipeAPIFunctions()
     
 
     @IBOutlet weak var recipeTableView: UITableView!
@@ -37,9 +38,17 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         self.currentMonth = FoodInfo.sharedInstance.currentMonth
         DispatchQueue.global(qos: .userInitiated).async {
 
-            self.fetchRecipesData()
+            self.recipesData = self.recipeAPIFunctions.fetchRecipesData(forFoodsInSeason: self.foodsInSeason, numberOfRecipes: 10)
+            
+            
+            
             self.cacheRecipeImages()
             DispatchQueue.main.async {
+                
+                if self.recipesData == nil {
+                    self.failedToFetchDataError(view: self)
+                }
+                
                 self.recipeTableView.reloadData()
                 self.spinner.stopAnimating()
             }
@@ -62,7 +71,7 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
             self.currentMonth = FoodInfo.sharedInstance.currentMonth
             DispatchQueue.global(qos: .userInitiated).async {
 
-                self.fetchRecipesData()
+                self.recipesData = self.recipeAPIFunctions.fetchRecipesData(forFoodsInSeason: self.foodsInSeason, numberOfRecipes: 10)
                 self.cacheRecipeImages()
                 DispatchQueue.main.async {
                     self.recipeTableView.reloadData()
@@ -72,33 +81,6 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         }
     }
     
-    /// Fetches the general recipe data for all recipes that match some of the seasonal ingredients passed in
-    func fetchRecipesData() {
-        var seasonal = ""
-        for food in self.foodsInSeason {
-            seasonal = seasonal + food.lowercased() + ",+"
-        }
-        seasonal = String(seasonal.dropLast(2))
-        seasonal = seasonal.replacingOccurrences(of: " ", with: "%20")
-        
-        let numberOfFoods = self.foodsInSeason.count
-        let apiKey = "a5c5ba3605644bdda0cdd175fcd4416f"
-        let requestUrl = URL(string: "https://api.spoonacular.com/recipes/findByIngredients?apiKey=\(apiKey)&ingredients=\(seasonal)&number=\(numberOfFoods)")
-        
-        if let requestUrl = requestUrl {
-            guard let data = try? Data(contentsOf: requestUrl)
-            else {
-                invalidUrlError(view: self)
-                return
-            }
-            guard let tempRecipesData = try? JSONDecoder().decode([RecipeAPIResults].self, from:data)
-            else {
-                failedToFetchDataError(view: self)
-                return
-            }
-            self.recipesData = tempRecipesData
-        }
-    }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return self.recipesData?.count ?? 0

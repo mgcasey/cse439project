@@ -55,12 +55,11 @@ class Harvest_To_HomeTests: XCTestCase {
     func testGetFoodsInSeason() throws {
         
         let expectation = self.expectation(description: "Getting foods in season from Firebase")
+        let firebaseFunctions = FirebaseFunctions()
         
         let foodsInSeason = ["Asparagus", "Spinach", "Green Onions", "Green Peas", "Lettuce", "Beets", "Broccoli", "Brussels Sprouts", "Cabbage", "Cauliflower", "Cherries", "Cucumbers", "Dry Onions", "Gooseberries", "Greens", "Kohlrabi", "Leeks", "Radishes", "Rhubarb", "Strawberries", "Summer Squash", "Tomatoes", "Turnips"]
-        
-        let vc = FoodListVC()
-        
-        vc.getFoodsInSeason(forState: "Missouri", currentMonth: 5, completion: {functionFoods in
+                
+        firebaseFunctions.getFoodsInSeason(forState: "Missouri", currentMonth: 5, completion: {functionFoods in
             XCTAssertEqual(foodsInSeason, functionFoods)
             
             expectation.fulfill()
@@ -118,10 +117,11 @@ class Harvest_To_HomeTests: XCTestCase {
     // MARK: Nutrition API Tests
     func testGetNutrientDataWithFdcIdSuccess() throws {
         let fdcId = 577833
-        let vc = FoodListVC()
+        
+        let nutritionAPI = NutritionAPIFunctions()
         
         
-        let result = vc.getNutrientData(withFdcID: fdcId)
+        let result = nutritionAPI.getNutrientData(withFdcID: fdcId)
         XCTAssertNotNil(result)
         
         let requestUrl = URL(string: "https://api.nal.usda.gov/fdc/v1/food/\(fdcId)?api_key=\(nutritionAPIKey)")
@@ -139,10 +139,10 @@ class Harvest_To_HomeTests: XCTestCase {
     
     func testGetNutrientDataWithFdcIdFail() throws {
         let fdcId = 0
-        let vc = FoodListVC()
+        let nutritionAPI = NutritionAPIFunctions()
         let nutrients = LabelNutrients(fat: nil, saturatedFat: nil, transFat: nil, cholesterol: nil, sodium: nil, carbohydrates: nil, fiber: nil, sugars: nil, protein: nil, calcium: nil, iron: nil, potassium: nil, calories: nil)
         
-        let nutrientData = vc.getNutrientData(withFdcID: fdcId)
+        let nutrientData = nutritionAPI.getNutrientData(withFdcID: fdcId)
         XCTAssertEqual(nutrients, nutrientData)
         
         let notNutrients = LabelNutrients(fat: nil, saturatedFat: nil, transFat: nil, cholesterol: nil, sodium: nil, carbohydrates: nil, fiber: nil, sugars: nil, protein: nil, calcium: nil, iron: nil, potassium: nil, calories: NutrientValue(value: 10))
@@ -154,9 +154,9 @@ class Harvest_To_HomeTests: XCTestCase {
     
     func testGetFoodNutrientDataSuccess() throws {
         let food = "green apples"
-        let vc = FoodListVC()
-        
-        let result = vc.getFoodNutrientData(forFood: food)
+        let nutritionAPI = NutritionAPIFunctions()
+
+        let result = nutritionAPI.getFoodNutrientData(forFood: food)
         XCTAssertNotNil(result)
         XCTAssertGreaterThan(result.count,0)
         
@@ -183,10 +183,11 @@ class Harvest_To_HomeTests: XCTestCase {
     
     func testGetFoodNutrientDataFail() throws {
         let food = "qwerdfghjkl"
-        let vc = FoodListVC()
         var nutrients = [SearchNutrient]()
+        let nutritionAPI = NutritionAPIFunctions()
+
         
-        let nutrientData = vc.getFoodNutrientData(forFood: food)
+        let nutrientData = nutritionAPI.getFoodNutrientData(forFood: food)
         XCTAssertEqual(nutrients.count, nutrientData.count)
         
         nutrients.append(SearchNutrient(nutrientId: 0, nutrientName: "Example", nutrientNumber: nil, unitName: "g", value: 10.0, rank: nil, foodNutrientId: nil))

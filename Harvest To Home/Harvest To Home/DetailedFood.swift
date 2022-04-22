@@ -89,7 +89,7 @@ extension DetailedFood: UITableViewDelegate, UITableViewDataSource{
         let cell = tableView.dequeueReusableCell(withIdentifier: "NutrientCell") as! NutrientCell
         
         cell.setBarAndLabels(name: foodNutrientsInfo[indexPath.row].nutrient, valPercentage: foodNutrientsInfo[indexPath.row].nutrientPercent, unitValues: foodNutrientsInfo[indexPath.row].nutrientUnit, dailyValues: foodNutrientsInfo[indexPath.row].nutrientValue)
-        print("set bar and labels")
+//        print("set bar and labels")
 
         return cell
     }

@@ -304,7 +304,7 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
             self.getFoodsInSeason(forState: self.state, currentMonth: self.currentMonth, completion: {foods in
                 self.foodsInSeason = foods
                 if self.foodsInSeason.isEmpty {
-                    noFoodsInSeasonError(view: self)
+                    self.noFoodsInSeasonError(view: self)
                     completion(false)
                 } else {
                     // should i have main inside a completion block?
@@ -415,7 +415,7 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
     
                     }
                 }
-                couldNotFindLocationError(view:self)
+                self.couldNotFindLocationError(view:self)
 
             })
         }
