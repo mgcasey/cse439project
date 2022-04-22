@@ -56,6 +56,7 @@
 		9452002727C95E1200D9CBDD /* ErrorDisplays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9452002627C95E1200D9CBDD /* ErrorDisplays.swift */; };
 		9452002927CF2F7F00D9CBDD /* CheckBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9452002827CF2F7F00D9CBDD /* CheckBox.swift */; };
 		948432D027F8CF5500422A17 /* UIImage Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 948432CF27F8CF5500422A17 /* UIImage Extension.swift */; };
+		948432D62812537C00422A17 /* IntroTutorial.swift in Sources */ = {isa = PBXBuildFile; fileRef = 948432D52812537C00422A17 /* IntroTutorial.swift */; };
 		94D3D9AC27AB2E8C005BA0FC /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D3D9AB27AB2E8C005BA0FC /* AppDelegate.swift */; };
 		94D3D9AE27AB2E8C005BA0FC /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D3D9AD27AB2E8C005BA0FC /* SceneDelegate.swift */; };
 		94D3D9B027AB2E8C005BA0FC /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D3D9AF27AB2E8C005BA0FC /* ViewController.swift */; };
@@ -141,6 +142,7 @@
 		9452002627C95E1200D9CBDD /* ErrorDisplays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorDisplays.swift; sourceTree = "<group>"; };
 		9452002827CF2F7F00D9CBDD /* CheckBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckBox.swift; sourceTree = "<group>"; };
 		948432CF27F8CF5500422A17 /* UIImage Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage Extension.swift"; sourceTree = "<group>"; };
+		948432D52812537C00422A17 /* IntroTutorial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntroTutorial.swift; sourceTree = "<group>"; };
 		94D3D9A827AB2E8C005BA0FC /* Harvest To Home.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Harvest To Home.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		94D3D9AB27AB2E8C005BA0FC /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		94D3D9AD27AB2E8C005BA0FC /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -254,7 +256,6 @@
 			isa = PBXGroup;
 			children = (
 				7FDC669E27C4852E00307C04 /* FirebaseStructs.swift */,
-				94D3D9DB27ACE02F005BA0FC /* NutritionStructs.swift */,
 				94D3D9DD27ACE05E005BA0FC /* RecipeStructs.swift */,
 			);
 			name = Structs;
@@ -310,6 +311,7 @@
 				7F54D05E280CD71500CF12B7 /* APIKeys.swift */,
 				7FC20C92280E2E2F0068F4CC /* NutritionAPIFunctions.swift */,
 				7FC20C96280E32800068F4CC /* RecipeAPIFunctions.swift */,
+				948432D52812537C00422A17 /* IntroTutorial.swift */,
 			);
 			path = "Harvest To Home";
 			sourceTree = "<group>";
@@ -529,6 +531,7 @@
 				7F54D05F280CD71500CF12B7 /* APIKeys.swift in Sources */,
 				7FC20C97280E32800068F4CC /* RecipeAPIFunctions.swift in Sources */,
 				2439EBAE27B9D4B200C4DB4E /* RecipeListVC.swift in Sources */,
+				948432D62812537C00422A17 /* IntroTutorial.swift in Sources */,
 				7FA4EBDF27F23877006F73DF /* FoodInfo.swift in Sources */,
 				7F2CA8DF27CDC3CE0074D528 /* LocationPickerView.swift in Sources */,
 				7F6AD10828062639002F1A50 /* SeasonalFoodsExtension.intentdefinition in Sources */,

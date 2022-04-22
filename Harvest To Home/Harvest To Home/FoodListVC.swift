@@ -249,7 +249,9 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     @objc func presentLocationPickerView() {
         let bridge = ViewModel()
         
-        let statePickerView = UIHostingController(rootView: LocationPickerView(vm: bridge))
+//        let statePickerView = UIHostingController(rootView: LocationPickerView(vm: bridge))
+        let statePickerView = UIHostingController(rootView: TutorialView(vm: bridge))
+
         statePickerView.rootView.vm.closeAction = { state in
 
             let defaults = UserDefaults.standard
