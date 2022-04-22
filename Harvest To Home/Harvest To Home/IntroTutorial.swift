@@ -38,8 +38,9 @@ struct ParentModalTest: View {
 
   @State var showModal: Bool = false
 //  @State var selectedState = UserDefaults.standard.string(forKey: "currentState") ?? "Alaska"
+ @State var finished = "finished"
 
-    var vm: ViewModel
+  var vm: ViewModel
 
   var body: some View {
     Button(action: {
@@ -49,8 +50,11 @@ struct ParentModalTest: View {
           Text("Welcome to Harvest To Home! Click to continue").font(.title)
     }
       .sheet(isPresented: self.$showModal, onDismiss: {
-          FoodInfo.sharedInstance.stateHasChanged = true
+//          FoodInfo.sharedInstance.stateHasChanged = true
+//          FoodListVC.finishTutorial()
+          vm.self.closeAction(finished)
           presentationMode.wrappedValue.dismiss()
+
     }) {
         IntroTutorialView(vm: ViewModel())
         .environment(\.modalMode, self.$showModal) // < bind modalMode
@@ -63,7 +67,7 @@ struct ParentModalTest: View {
 
 
 struct IntroTutorialView: View {
-    @Environment(\.presentationMode) var presentationMode
+//    @Environment(\.presentationMode) var presentationMode
     var vm: ViewModel
 
     var body: some View {
@@ -88,20 +92,17 @@ struct IntroTutorialView: View {
 
 struct TutorialFeaturesView: View {
     var vm: ViewModel
+    @Environment (\.modalMode) var modalMode // << extract modalMode
 
     var body: some View {
         Text("Exploring Harvest to Home").font(.title).padding()
         
         Text("Explore foods in season on the foods tab of the app. Explore recipes using in season foods on the recipes tab. Recipes using more in season foods will be found at the top of the page. If you would like to change your state or explore foods in season in a different month in your location use the 'Choose State' and 'Choose Month; buttons at the top of the page or go to settings to adjust your information.").font(.title2).padding()
 
-        NavigationLink(destination: LocationPickerView(vm: ViewModel())) {
-                          Text("Next")
-//                          .frame(minWidth: 0, maxWidth: 300)
-//                          .padding()
-//                          .foregroundColor(.white)
-//                          .background(LinearGradient(gradient: Gradient(colors: [Color.red, Color.blue]), startPoint: .leading, endPoint: .trailing))
-//                          .cornerRadius(40)
-//                          .font(.title)
-    }
+        Button("Done") {
+            self.modalMode.wrappedValue = false // << close modal
+        }
+        .font(.title3)
+        .padding()
 }
 }

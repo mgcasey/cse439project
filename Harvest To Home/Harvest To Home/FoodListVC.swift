@@ -125,7 +125,10 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
             })
         } else {
 //            presentLocationPickerView()
-            presentTutorialView()
+            presentTutorialView(completion: { success in
+                self.presentLocationPickerView()
+            })
+//
         }
     }
     
@@ -259,48 +262,46 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     /// This function presents the SwiftUI view LocationPickerView so that the user can select the state for which they want
     /// to see seasonal foods. Upon the view's dismissal, the `closeAction` method will be called to reset the
     /// UserDefaults as well as set `self.state` with the updated state.
-    @objc func presentTutorialView() {
+    @objc func presentTutorialView(completion: @escaping (_ success: Bool) -> Void) {
         let bridge = ViewModel()
-        
 //        let statePickerView = UIHostingController(rootView: LocationPickerView(vm: bridge))
-        let statePickerView = UIHostingController(rootView: ParentModalTest(vm: bridge))
-        self.present(statePickerView, animated: true, completion: nil)
-//        if(!FoodInfo.sharedInstance.stateHasChanged) {
-            //wait for completion
-        let secondsToDelay = 1.0
-            DispatchQueue.main.asyncAfter(deadline: .now() + secondsToDelay) {
-               print("This message is delayed")
-               // Put any code you want to be delayed here
-                print("closing \(statePickerView.rootView.vm.closeAction)")
-        //        statePickerView.rootView.vm.closeAction = { state in
-                    print("in state setting return")
-                let defaults = UserDefaults.standard
-                defaults.set(FoodInfo.sharedInstance.currentState, forKey:"currentState")
-                self.state = FoodInfo.sharedInstance.currentState
-                self.currentStateButton.setTitle(self.state, for: .normal)
-        //            FoodInfo.sharedInstance.currentState = state
-                self.setFoodsInSeason(completion: { success in
-                    if success {
-                        self.foodTableView.reloadData()
-                        self.spinner.stopAnimating()
-                    } else {
-                        self.foodTableView.reloadData()
-                        self.spinner.stopAnimating()
-                    }
-                    
-                })
-            }
-//        }
+        let tutorialView = UIHostingController(rootView: ParentModalTest(vm: bridge))
         
-       
-//        FoodInfo.sharedInstance.stateHasChanged = false
-//        }
 
-//        FoodInfo.sharedInstance.currentState = { state in
-            
-            
+        self.present(tutorialView, animated: true, completion: nil)
+        
+//        tutorialView.rootView.vm.closeAction = { finish in
+//            completion(true)
+//
+////            self.presentLocationPickerView()
 //        }
     }
+    
+//    func finishTutorial() {
+////        let secondsToDelay = 1.5
+//            DispatchQueue.main.asyncAfter(deadline: .now() + secondsToDelay) {
+//               print("This message is delayed")
+//               // Put any code you want to be delayed here
+//                print("closing \(statePickerView.rootView.vm.closeAction)")
+//        //        statePickerView.rootView.vm.closeAction = { state in
+//                    print("in state setting return")
+//                let defaults = UserDefaults.standard
+//                defaults.set(FoodInfo.sharedInstance.currentState, forKey:"currentState")
+//                self.state = FoodInfo.sharedInstance.currentState
+//                self.currentStateButton.setTitle(self.state, for: .normal)
+//        //            FoodInfo.sharedInstance.currentState = state
+//                self.setFoodsInSeason(completion: { success in
+//                    if success {
+//                        self.foodTableView.reloadData()
+//                        self.spinner.stopAnimating()
+//                    } else {
+//                        self.foodTableView.reloadData()
+//                        self.spinner.stopAnimating()
+//                    }
+//                    
+//                })
+//            }
+//    }
     
     // MARK: Location Picker Method
 
@@ -310,7 +311,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     /// UserDefaults as well as set `self.state` with the updated state.
     @objc func presentLocationPickerView() {
         let bridge = ViewModel()
-        
+        print("PICKING STATE")
         let statePickerView = UIHostingController(rootView: LocationPickerView(vm: bridge))
 //        let statePickerView = UIHostingController(rootView: ParentModalTest(vm: bridge))
         statePickerView.rootView.vm.closeAction = { state in
