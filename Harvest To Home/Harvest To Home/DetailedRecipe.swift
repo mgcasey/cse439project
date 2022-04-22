@@ -16,7 +16,8 @@ class DetailedRecipe: UIViewController {
     var recipeId: Int = 0
     var recipeDetailsData: RecipeDetails?
     let recipeAPIFunctions = RecipeAPIFunctions()
-    
+    var recipeToCopy: [String] = []
+    let blankString = ""
     
     @IBOutlet weak var recipeTitle: UILabel!
     @IBOutlet weak var recipeImage: UIImageView!
@@ -25,9 +26,10 @@ class DetailedRecipe: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "Recipe Details"
-        let shareButton = UIBarButtonItem(title: "Copy Recipe", style: .plain, target: self, action: #selector(shareRecipe(sender:)))
-        self.navigationItem.rightBarButtonItem  = shareButton
+        let copyButton = UIBarButtonItem(title: "Copy Recipe", style: .plain, target: self, action: #selector(copyRecipe(sender:)))
+        self.navigationItem.rightBarButtonItem  = copyButton
         view.backgroundColor = UIColor.systemBackground
+        recipeToCopy.append(name)
 
         DispatchQueue.global(qos: .userInitiated).async {
             self.recipeDetailsData = self.recipeAPIFunctions.fetchDetailedRecipeInfo(forRecipeId: self.recipeId)
@@ -41,6 +43,12 @@ class DetailedRecipe: UIViewController {
                 self.setupDetailedRecipeInfo(currentObjectHeight: currentHeight)
             }
         }
+    }
+    
+    @objc func copyRecipe(sender: UIBarButtonItem) {
+        UIPasteboard.general.items = []
+        UIPasteboard.general.image = self.image
+        UIPasteboard.general.strings = self.recipeToCopy
     }
     
     /// Sets up the title and image at the top of page
@@ -151,6 +159,7 @@ class DetailedRecipe: UIViewController {
         
         if let minutes = recipeDetailsData?.readyInMinutes {
             //load image
+            recipeToCopy.append("\(minutes) minutes")
             let iconFrame = CGRect(x: 10, y: currentObjectHeight, width: 30, height: 30)
             let imageView = UIImageView(frame: iconFrame)
             imageView.contentMode = .scaleAspectFit
@@ -171,6 +180,8 @@ class DetailedRecipe: UIViewController {
         }
         
         if let servings = recipeDetailsData?.servings {
+            recipeToCopy.append("\(servings) servings")
+
             let iconFrame = CGRect(x: (scrollView.frame.width - 80)/2 + 10, y: currentObjectHeight, width: 30, height: 30)
             let imageView = UIImageView(frame: iconFrame)
             imageView.contentMode = .scaleAspectFit
@@ -222,6 +233,9 @@ class DetailedRecipe: UIViewController {
         if let extendedIngredients = recipeDetailsData?.extendedIngredients {
             var stepHeight = currentObjectHeight + 10
             let emptyString = ""
+            recipeToCopy.append("")
+            recipeToCopy.append("Ingredients:")
+
                 for ingredient in extendedIngredients {
                     let checkboxFrame = CGRect(x: 10, y: stepHeight + 10, width: 40, height: 20)
                     let checkBox = CheckBox(frame: checkboxFrame)
@@ -234,12 +248,13 @@ class DetailedRecipe: UIViewController {
                         if(amount == floor(amount)){
                             textView.text = "\(Int(amount)) \(ingredient.measures?.us.unitShort ?? emptyString) \(ingredient.name ?? emptyString)"
                         } else {
-                            textView.text = "\(amount) \(ingredient.measures?.us.unitShort ?? emptyString) \(ingredient.name ?? emptyString)"
+                            let roundedAmount = round(amount * 100) / 100.0
+                            textView.text = "\(roundedAmount) \(ingredient.measures?.us.unitShort ?? emptyString) \(ingredient.name ?? emptyString)"
                         }
                     } else {
                         textView.text = "\(ingredient.name ?? emptyString)"
                     }
-                    
+                    recipeToCopy.append("\(textView.text ?? blankString)")
                     textView.font?.withSize(14)
                     textView.translatesAutoresizingMaskIntoConstraints = true
                     textView.sizeToFit()
@@ -263,6 +278,9 @@ class DetailedRecipe: UIViewController {
     ///   - scrollView: scrollable container to add instructions to 
     /// - Returns: The new height that the current components take up so the place to put the next component can be determined
     func createInstructionsSteps(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
+        recipeToCopy.append("")
+        recipeToCopy.append("Instructions:")
+
         if let analyzedInstructions = recipeDetailsData?.analyzedInstructions {
             var stepHeight = currentObjectHeight + 10
             if let steps = analyzedInstructions[0].steps {
@@ -270,6 +288,8 @@ class DetailedRecipe: UIViewController {
                     let ingredientStepFrame = CGRect(x: 10, y: stepHeight + 10, width: scrollView.frame.width - 20, height: 20)
                     let textView = UITextView(frame: ingredientStepFrame)
                     textView.text = "\(step.number). \(step.step)"
+                    recipeToCopy.append("\(textView.text ?? blankString)")
+
                     textView.font?.withSize(14)
                     textView.translatesAutoresizingMaskIntoConstraints = true
                     textView.sizeToFit()
@@ -286,6 +306,8 @@ class DetailedRecipe: UIViewController {
                 let instructionsFrame = CGRect(x: 10, y: 0, width: scrollView.frame.width - 20, height: 20)
                 let textView = UITextView(frame: instructionsFrame)
                 textView.text = "\(instructions)"
+                recipeToCopy.append("\(textView.text ?? blankString)")
+                
                 textView.font?.withSize(14)
                 textView.translatesAutoresizingMaskIntoConstraints = true
                 textView.sizeToFit()
