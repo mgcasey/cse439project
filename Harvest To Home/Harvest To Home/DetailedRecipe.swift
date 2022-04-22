@@ -49,6 +49,7 @@ class DetailedRecipe: UIViewController {
         UIPasteboard.general.items = []
         UIPasteboard.general.image = self.image
         UIPasteboard.general.strings = self.recipeToCopy
+        copiedToClipboardAlert(view: self)
     }
     
     /// Sets up the title and image at the top of page
