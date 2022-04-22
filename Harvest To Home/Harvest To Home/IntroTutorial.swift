@@ -14,22 +14,43 @@ class TutorialViewModel {
     var closeAction: (String) -> Void = {_ in }
 }
 
+
+
 struct IntroTutorialView: View {
 //    @Environment(\.dismiss) var dismiss
     @Environment(\.presentationMode) var presentationMode
 
 //    var vm: TutorialViewModel
+    var vm: ViewModel
+
     var body: some View {
+        NavigationView{
+            
+        
         Text("Welcome to Harvest To Home").font(.title)
         
         Text("Harvest To Home is intended to help you eat healthier, cheaper, more more environmentally friendly. Use our app to see what foods are in season in your state and to find recipe suggestions using the in season foods.").font(.title2)
         
-        Button("Next") {
-            presentationMode.wrappedValue.dismiss()
+        NavigationLink(destination: TutorialFeaturesView(vm: ViewModel())) {
+                          Text("Next")
+                          .frame(minWidth: 0, maxWidth: 300)
+                          .padding()
+                          .foregroundColor(.white)
+                          .background(LinearGradient(gradient: Gradient(colors: [Color.red, Color.blue]), startPoint: .leading, endPoint: .trailing))
+                          .cornerRadius(40)
+                          .font(.title)
         }
-        .font(.title3)
-        .padding()
+        }
+//        Button("Next") {
+//            presentationMode.wrappedValue.dismiss()
+//        }
+//        .font(.title3)
+//        .padding()
+//        .
+//        .navigate(to: TutorialFeaturesView(), when: $willMoveToNextScreen)
     }
+       
+
 }
 
 struct TutorialFeaturesView: View {
@@ -37,19 +58,29 @@ struct TutorialFeaturesView: View {
     @Environment(\.presentationMode) var presentationMode
 
 //    var vm: TutorialViewModel
+    var vm: ViewModel
+
     var body: some View {
         Text("Exploring Harvest to Home").font(.title)
         
         Text("Explore foods in season on the foods tab of the app. Explore recipes using in season foods on the recipes tab. Recipes using more in season foods will be found at the top of the page. If you would like to change your state or explore foods in season in a different month in your location use the 'Choose State' and 'Choose Month; buttons at the top of the page or go to settings to adjust your information.").font(.title2)
         
-        Button("Next") {
-            presentationMode.wrappedValue.dismiss()
-        }
-        .font(.title3)
-        .padding()
+//        Button("Next") {
+//            presentationMode.wrappedValue.dismiss()
+//        }
+//        .font(.title3)
+//        .padding()
+        NavigationLink(destination: LocationPickerView(vm: ViewModel())) {
+                          Text("Next")
+                          .frame(minWidth: 0, maxWidth: 300)
+                          .padding()
+                          .foregroundColor(.white)
+                          .background(LinearGradient(gradient: Gradient(colors: [Color.red, Color.blue]), startPoint: .leading, endPoint: .trailing))
+                          .cornerRadius(40)
+                          .font(.title)
     }
 }
-
+}
 
 //https://stackoverflow.com/questions/58837007/multiple-sheetispresented-doesnt-work-in-swiftui
 
@@ -61,42 +92,45 @@ enum TutorialPage: Identifiable {
     }
 }
 
-struct TutorialView: View {
-    @State var activeSheet: TutorialPage? = .intro
-    var vm: ViewModel
-    
-    var body: some View {
-        VStack {
-            Button {
-                activeSheet = .intro
-            } label: {
-                Text("Activate first sheet")
-            }
-
-            Button {
-                activeSheet = .features
-            } label: {
-                Text("Activate second sheet")
-            }
-            
-            Button {
-                activeSheet = .location
-            } label: {
-                Text("Activate location sheet")
-            }
-        }
-        .sheet(item: $activeSheet) { item in
-            switch item {
-            case .intro:
-                IntroTutorialView()
-            case .features:
-                TutorialFeaturesView()
-            case .location:
-                LocationPickerView(vm: ViewModel())
-            }
-        }
-    }
-}
+//struct TutorialView: View {
+//    var vm: ViewModel
+//    var activeSheet: TutorialPage? = .intro
+//
+//    var body: some View {
+//        NavigationView {
+//
+////        VStack {
+////            Button {
+////                activeSheet = .intro
+////            } label: {
+////                Text("Activate first sheet")
+////            }
+////
+////            Button {
+////                activeSheet = .features
+////            } label: {
+////                Text("Activate second sheet")
+////            }
+////
+////            Button {
+////                activeSheet = .location
+////            } label: {
+////                Text("Activate location sheet")
+////            }
+//        }
+//        .navigationTitle(Text("Harvest To Home Tutorial"))
+//        .sheet(item: $activeSheet) { item in
+//            switch item {
+//            case .intro:
+//                IntroTutorialView(vm: ViewModel())
+//            case .features:
+//                TutorialFeaturesView(vm: ViewModel())
+//            case .location:
+//                LocationPickerView(vm: ViewModel())
+//            }
+//        }
+//    }
+//}
 
 //struct TutorialContentView: View {
 //    @State private var showingIntroSheet = false
