@@ -22,6 +22,12 @@ extension UIViewController {
         alertError.addAction(UIAlertAction(title: "Dismiss", style: .default, handler: nil))
         view.present(alertError, animated: true, completion: nil)
     }
+    
+    func copiedToClipboardAlert(view: UIViewController) {
+        let alertError = UIAlertController(title: "Recipe Copied to Clipboard", message: "Paste in messages to share with friends or notes to save for later", preferredStyle: .alert)
+        alertError.addAction(UIAlertAction(title: "Dismiss", style: .default, handler: nil))
+        view.present(alertError, animated: true, completion: nil)
+    }
 
     func noFoodsInSeasonError(view: UIViewController) {
         let alertError = UIAlertController(title: "No Foods in Season", message: "Oh no! Looks like no foods are in season in your area. Please use the month selector to try a different season.", preferredStyle: .alert)
