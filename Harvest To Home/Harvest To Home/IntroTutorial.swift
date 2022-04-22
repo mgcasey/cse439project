@@ -32,6 +32,8 @@ extension EnvironmentValues {
 }
 
 struct ParentModalTest: View {
+  @Environment(\.presentationMode) var presentationMode
+
   @State var showModal: Bool = false
     var vm: ViewModel
 
@@ -42,7 +44,7 @@ struct ParentModalTest: View {
       {
       Text("Welcome to Harvest To Home! Click to continue")
     }
-    .sheet(isPresented: self.$showModal, onDismiss: {
+      .sheet(isPresented: self.$showModal, onDismiss: { presentationMode.wrappedValue.dismiss()
     }) {
         IntroTutorialView(vm: ViewModel())
         .environment(\.modalMode, self.$showModal) // < bind modalMode
