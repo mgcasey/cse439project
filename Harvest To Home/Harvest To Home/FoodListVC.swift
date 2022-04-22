@@ -149,17 +149,29 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     // MARK: View Population Methods
     /// This function sets the foods in season variable once the state has been set.
     func setFoodsInSeason(completion: @escaping (_ success: Bool) -> Void) {
+        print("SETTING FOOOOOOOODS")
+        self.spinner.hidesWhenStopped = true
+        self.spinner.center = CGPoint(x:self.view.bounds.size.width/2.0,y: self.view.bounds.size.height/2.0);
+
+        self.spinner.startAnimating()
+//        DispatchQueue.global(qos: .userInitiated).async { [self] in
+            self.firebaseFunctions.getFoodsInSeason(forState: self.state, currentMonth: self.currentMonth, completion: {foods in
+                self.foodsInSeason = foods
+                FoodInfo.sharedInstance.foodsInSeason = foods
+                if self.foodsInSeason.isEmpty {
+                    self.noFoodsInSeasonError(view: self)
+                    completion(false)
+                } else {
+                    print("completed")
+                    completion(true)
+                }
+            })
+//            DispatchQueue.main.async {
+//                self.spinner.stopAnimating()
+//
+//            }
+//        }
         
-        firebaseFunctions.getFoodsInSeason(forState: self.state, currentMonth: self.currentMonth, completion: {foods in
-            self.foodsInSeason = foods
-            FoodInfo.sharedInstance.foodsInSeason = foods
-            if self.foodsInSeason.isEmpty {
-                self.noFoodsInSeasonError(view: self)
-                completion(false)
-            } else {
-                completion(true)
-            }
-        })
     }
     
     // MARK: Table View Methods
@@ -252,31 +264,35 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
         
 //        let statePickerView = UIHostingController(rootView: LocationPickerView(vm: bridge))
         let statePickerView = UIHostingController(rootView: ParentModalTest(vm: bridge))
-
+        
+        self.present(statePickerView, animated: true, completion: nil)
+        print("compeletion function")
+        let defaults = UserDefaults.standard
+        defaults.set(FoodInfo.sharedInstance.currentState, forKey:"currentState")
+//            print("CURRENT STATE: \(FoodInfo.sharedInstance.currentState)")
+        self.state = FoodInfo.sharedInstance.currentState
+        self.currentStateButton.setTitle(self.state, for: .normal)
+        print("new state: \(self.state)")
+//            FoodInfo.sharedInstance.currentState = state
+        self.setFoodsInSeason(completion: { success in
+            print("DID FUNCTION")
+            if success {
+                print("setting was successful")
+                self.foodTableView.reloadData()
+                print(self.foodsInSeason)
+                self.spinner.stopAnimating()
+            } else {
+                print("setting was not successful")
+                self.foodTableView.reloadData()
+                self.spinner.stopAnimating()
+            }
+            
+        })
 //        statePickerView.rootView.vm.closeAction = { state in
 //        FoodInfo.sharedInstance.currentState = { state in
             
-            let defaults = UserDefaults.standard
-            defaults.set(FoodInfo.sharedInstance.currentState, forKey:"currentState")
-//            print("CURRENT STATE: \(FoodInfo.sharedInstance.currentState)")
-            self.state = FoodInfo.sharedInstance.currentState
-            self.currentStateButton.setTitle(self.state, for: .normal)
-//            FoodInfo.sharedInstance.currentState = state
-            self.setFoodsInSeason(completion: { success in
-                
-                if success {
-                    print("setting was successful")
-                    self.foodTableView.reloadData()
-                    self.spinner.stopAnimating()
-                } else {
-                    print("setting was not successful")
-                    self.foodTableView.reloadData()
-                    self.spinner.stopAnimating()
-                }
-                
-            })
+            
 //        }
-        self.present(statePickerView, animated: true, completion: nil)
 
     }
     

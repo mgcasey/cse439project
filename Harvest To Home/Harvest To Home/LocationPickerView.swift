@@ -44,6 +44,7 @@ struct LocationPickerView: View {
             vm.self.closeAction(selectedState)
 //            presentationMode.wrappedValue.dismiss()
             FoodInfo.sharedInstance.currentState = selectedState
+            print("new state in location view \(FoodInfo.sharedInstance.currentState)")
             self.modalMode.wrappedValue = false // << close modal
 
         }
