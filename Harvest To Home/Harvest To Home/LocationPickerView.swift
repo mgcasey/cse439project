@@ -16,7 +16,7 @@ class ViewModel {
 
 struct LocationPickerView: View {
 //    @Environment(\.dismiss) var dismiss
-//    @Environment(\.presentationMode) var presentationMode
+    @Environment(\.presentationMode) var presentationMode
 //    @State var showModal: Bool
     @Environment (\.modalMode) var modalMode // << extract modalMode
 
@@ -42,10 +42,10 @@ struct LocationPickerView: View {
         
         Button("Press to confirm") {
             vm.self.closeAction(selectedState)
-//            presentationMode.wrappedValue.dismiss()
             FoodInfo.sharedInstance.currentState = selectedState
             print("new state in location view \(FoodInfo.sharedInstance.currentState)")
             self.modalMode.wrappedValue = false // << close modal
+            presentationMode.wrappedValue.dismiss()
 
         }
         .font(.title3)

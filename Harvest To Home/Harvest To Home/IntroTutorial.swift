@@ -37,6 +37,8 @@ struct ParentModalTest: View {
   @Environment(\.presentationMode) var presentationMode
 
   @State var showModal: Bool = false
+//  @State var selectedState = UserDefaults.standard.string(forKey: "currentState") ?? "Alaska"
+
     var vm: ViewModel
 
   var body: some View {
@@ -44,14 +46,19 @@ struct ParentModalTest: View {
       self.showModal.toggle()
     })
       {
-      Text("Welcome to Harvest To Home! Click to continue")
+          Text("Welcome to Harvest To Home! Click to continue").font(.title)
     }
-      .sheet(isPresented: self.$showModal, onDismiss: { presentationMode.wrappedValue.dismiss()
+      .sheet(isPresented: self.$showModal, onDismiss: {
+          FoodInfo.sharedInstance.stateHasChanged = true
+          presentationMode.wrappedValue.dismiss()
     }) {
         IntroTutorialView(vm: ViewModel())
         .environment(\.modalMode, self.$showModal) // < bind modalMode
     }
+      
   }
+//    vm.self.closeAction(selectedState)
+
 }
 
 
@@ -62,9 +69,9 @@ struct IntroTutorialView: View {
     var body: some View {
         NavigationView{
             VStack{
-                Text("Welcome to Harvest To Home").font(.title)
+                Text("Welcome to Harvest To Home").font(.title).padding()
                 
-                Text("Harvest To Home is intended to help you eat healthier, cheaper, more more environmentally friendly. Use our app to see what foods are in season in your state and to find recipe suggestions using the in season foods.").font(.title2)
+                Text("Harvest To Home is intended to help you eat healthier, cheaper, more more environmentally friendly. Use our app to see what foods are in season in your state and to find recipe suggestions using the in season foods.").font(.title2).padding()
                 NavigationLink(destination:
                                 TutorialFeaturesView(vm: ViewModel())
 
@@ -83,9 +90,9 @@ struct TutorialFeaturesView: View {
     var vm: ViewModel
 
     var body: some View {
-        Text("Exploring Harvest to Home").font(.title)
+        Text("Exploring Harvest to Home").font(.title).padding()
         
-        Text("Explore foods in season on the foods tab of the app. Explore recipes using in season foods on the recipes tab. Recipes using more in season foods will be found at the top of the page. If you would like to change your state or explore foods in season in a different month in your location use the 'Choose State' and 'Choose Month; buttons at the top of the page or go to settings to adjust your information.").font(.title2)
+        Text("Explore foods in season on the foods tab of the app. Explore recipes using in season foods on the recipes tab. Recipes using more in season foods will be found at the top of the page. If you would like to change your state or explore foods in season in a different month in your location use the 'Choose State' and 'Choose Month; buttons at the top of the page or go to settings to adjust your information.").font(.title2).padding()
 
         NavigationLink(destination: LocationPickerView(vm: ViewModel())) {
                           Text("Next")
