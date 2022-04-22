@@ -149,6 +149,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     // MARK: View Population Methods
     /// This function sets the foods in season variable once the state has been set.
     func setFoodsInSeason(completion: @escaping (_ success: Bool) -> Void) {
+        
         firebaseFunctions.getFoodsInSeason(forState: self.state, currentMonth: self.currentMonth, completion: {foods in
             self.foodsInSeason = foods
             FoodInfo.sharedInstance.foodsInSeason = foods
@@ -252,14 +253,15 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
 //        let statePickerView = UIHostingController(rootView: LocationPickerView(vm: bridge))
         let statePickerView = UIHostingController(rootView: ParentModalTest(vm: bridge))
 
-        statePickerView.rootView.vm.closeAction = { state in
-
+//        statePickerView.rootView.vm.closeAction = { state in
+//        FoodInfo.sharedInstance.currentState = { state in
+            
             let defaults = UserDefaults.standard
-            defaults.set(state, forKey:"currentState")
-            print("CURRENT STATE: \(state)")
-            self.state = state
+            defaults.set(FoodInfo.sharedInstance.currentState, forKey:"currentState")
+//            print("CURRENT STATE: \(FoodInfo.sharedInstance.currentState)")
+            self.state = FoodInfo.sharedInstance.currentState
             self.currentStateButton.setTitle(self.state, for: .normal)
-            FoodInfo.sharedInstance.currentState = state
+//            FoodInfo.sharedInstance.currentState = state
             self.setFoodsInSeason(completion: { success in
                 
                 if success {
@@ -273,7 +275,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
                 }
                 
             })
-        }
+//        }
         self.present(statePickerView, animated: true, completion: nil)
 
     }

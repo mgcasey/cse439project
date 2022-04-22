@@ -43,6 +43,7 @@ struct LocationPickerView: View {
         Button("Press to confirm") {
             vm.self.closeAction(selectedState)
 //            presentationMode.wrappedValue.dismiss()
+            FoodInfo.sharedInstance.currentState = selectedState
             self.modalMode.wrappedValue = false // << close modal
 
         }
