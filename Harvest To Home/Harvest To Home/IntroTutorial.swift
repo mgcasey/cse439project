@@ -31,10 +31,30 @@ extension EnvironmentValues {
     }
 }
 
+struct ParentModalTest: View {
+  @State var showModal: Bool = false
+    var vm: ViewModel
+
+  var body: some View {
+    Button(action: {
+      self.showModal.toggle()
+    })
+      {
+      Text("Welcome to Harvest To Home! Click to continue")
+    }
+    .sheet(isPresented: self.$showModal, onDismiss: {
+    }) {
+        IntroTutorialView(vm: ViewModel())
+        .environment(\.modalMode, self.$showModal) // < bind modalMode
+    }
+  }
+}
+
+
 struct IntroTutorialView: View {
 //    @Environment(\.dismiss) var dismiss
     @Environment(\.presentationMode) var presentationMode
-    @State var showModal: Bool = false
+//    @State var showModal: Bool = true
 //    var vm: TutorialViewModel
     var vm: ViewModel
 
@@ -44,18 +64,12 @@ struct IntroTutorialView: View {
                 Text("Welcome to Harvest To Home").font(.title)
                 
                 Text("Harvest To Home is intended to help you eat healthier, cheaper, more more environmentally friendly. Use our app to see what foods are in season in your state and to find recipe suggestions using the in season foods.").font(.title2)
-                Spacer()
+//                Spacer()
                 NavigationLink(destination:
                                 TutorialFeaturesView(vm: ViewModel())
-                                
+
                 ){
-                                  Text("Next")
-//                                  .frame(minWidth: 0, maxWidth: 300)
-//                                  .padding()
-//                                  .foregroundColor(.white)
-//                                  .background(LinearGradient(gradient: Gradient(colors: [Color.red, Color.blue]), startPoint: .leading, endPoint: .trailing))
-//                                  .cornerRadius(40)
-//                                  .font(.title)
+                    Text("Next")
                 }
             }
         
@@ -92,12 +106,12 @@ struct TutorialFeaturesView: View {
 //        .padding()
         NavigationLink(destination: LocationPickerView(vm: ViewModel())) {
                           Text("Next")
-                          .frame(minWidth: 0, maxWidth: 300)
-                          .padding()
-                          .foregroundColor(.white)
-                          .background(LinearGradient(gradient: Gradient(colors: [Color.red, Color.blue]), startPoint: .leading, endPoint: .trailing))
-                          .cornerRadius(40)
-                          .font(.title)
+//                          .frame(minWidth: 0, maxWidth: 300)
+//                          .padding()
+//                          .foregroundColor(.white)
+//                          .background(LinearGradient(gradient: Gradient(colors: [Color.red, Color.blue]), startPoint: .leading, endPoint: .trailing))
+//                          .cornerRadius(40)
+//                          .font(.title)
     }
 }
 }

@@ -250,7 +250,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
         let bridge = ViewModel()
         
 //        let statePickerView = UIHostingController(rootView: LocationPickerView(vm: bridge))
-        let statePickerView = UIHostingController(rootView: IntroTutorialView(vm: bridge))
+        let statePickerView = UIHostingController(rootView: ParentModalTest(vm: bridge))
 
         statePickerView.rootView.vm.closeAction = { state in
 
