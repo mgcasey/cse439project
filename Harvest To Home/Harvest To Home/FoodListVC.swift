@@ -48,8 +48,6 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
         
         currentStateButton.addTarget(self, action: #selector(presentLocationPickerView), for: .touchUpInside)
         currentMonthButton.addTarget(self, action: #selector(presentMonthPickerView), for: .touchUpInside)
-        let defaults = UserDefaults.standard
-        defaults.removeObject(forKey: "currentState")
         
         self.spinner.hidesWhenStopped = true
         self.spinner.center = CGPoint(x:self.view.bounds.size.width/2.0,y: self.view.bounds.size.height/2.0);
@@ -124,9 +122,8 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
                 }
             })
         } else {
-//            presentLocationPickerView()
             presentTutorialView(completion: { success in
-                self.presentLocationPickerView()
+                self.updateStateData(forState: FoodInfo.sharedInstance.currentState)
             })
 //
         }
@@ -152,7 +149,31 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     }
     
     
+    
     // MARK: View Population Methods
+    
+    
+    /// Updates the UI and VC's state variables based on the state selected in the picker view
+    /// - Parameter state: State selected in the picker view
+    func updateStateData(forState state:String) {
+        let defaults = UserDefaults.standard
+        FoodInfo.sharedInstance.currentState = state
+        defaults.set(FoodInfo.sharedInstance.currentState, forKey:"currentState")
+        self.state = FoodInfo.sharedInstance.currentState
+        self.currentStateButton.setTitle(self.state, for: .normal)
+        self.setFoodsInSeason(completion: { success in
+            if success {
+                self.foodTableView.reloadData()
+                self.spinner.stopAnimating()
+            } else {
+                self.foodTableView.reloadData()
+                self.spinner.stopAnimating()
+            }
+            
+        })
+    }
+    
+    
     /// This function sets the foods in season variable once the state has been set.
     func setFoodsInSeason(completion: @escaping (_ success: Bool) -> Void) {
         print("SETTING FOOOOOOOODS")
@@ -270,11 +291,11 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
 
         self.present(tutorialView, animated: true, completion: nil)
         
-//        tutorialView.rootView.vm.closeAction = { finish in
-//            completion(true)
-//
-////            self.presentLocationPickerView()
-//        }
+        tutorialView.rootView.vm.closeAction = { finish in
+            completion(true)
+
+//            self.presentLocationPickerView()
+        }
     }
     
 //    func finishTutorial() {
@@ -316,28 +337,13 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
 //        let statePickerView = UIHostingController(rootView: ParentModalTest(vm: bridge))
         statePickerView.rootView.vm.closeAction = { state in
             
-        let defaults = UserDefaults.standard
-        defaults.set(FoodInfo.sharedInstance.currentState, forKey:"currentState")
-        self.state = FoodInfo.sharedInstance.currentState
-        self.currentStateButton.setTitle(self.state, for: .normal)
-//            FoodInfo.sharedInstance.currentState = state
-        self.setFoodsInSeason(completion: { success in
-            if success {
-                self.foodTableView.reloadData()
-                self.spinner.stopAnimating()
-            } else {
-                self.foodTableView.reloadData()
-                self.spinner.stopAnimating()
-            }
             
-        })
+            self.updateStateData(forState: state)
+
         }
         self.present(statePickerView, animated: true, completion: nil)
 
-//        FoodInfo.sharedInstance.currentState = { state in
-            
-            
-//        }
+
     }
     
     
