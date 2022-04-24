@@ -13,8 +13,10 @@ import AppTrackingTransparency
 import QuartzCore
 
 let lightGreen: UIColor = UIColor(red: 236/255.0, green: 243/255.0, blue: 209/255.0, alpha: 1.0)
+let lightGreen2: UIColor = UIColor(red: 227/255.0, green: 255/255.0, blue: 204/255.0, alpha: 1.0)
 let darkGreen: UIColor = UIColor(red: 20.0/255.0, green: 100.0/255.0, blue: 0.0/255.0, alpha: 1)
 let mediumGreen: UIColor = UIColor(red: 88.0/255.0, green: 163.0/255.0, blue: 29.0/255.0, alpha: 1)
+
 let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 
@@ -109,11 +111,11 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         buttonBgView.layer.masksToBounds = true
         
         self.foodTableView.separatorStyle = .none
-
+        self.foodTableView.backgroundColor = lightGreen
+        super.view.backgroundColor = lightGreen
         
         setCurrentMonth()
         setState()
-        
         
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0, execute: {
             // Tracking request - don't do anything https://medium.nextlevelswift.com/app-tracking-transparency-framework-in-swift-and-ios-14-5-45f73697174a

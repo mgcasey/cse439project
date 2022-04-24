@@ -20,6 +20,7 @@ class SettingsListVC: UIViewController, UITableViewDataSource, UITableViewDelega
         super.viewDidLoad()
         safeArea = view.layoutMarginsGuide
         title = "Settings"
+        super.view.backgroundColor = lightGreen
 
         setupTableView()
 

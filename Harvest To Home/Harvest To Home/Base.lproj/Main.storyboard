@@ -36,6 +36,7 @@
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="olv-ft-9yk">
                                 <rect key="frame" x="0.0" y="160" width="414" height="631"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="sectionIndexBackgroundColor" red="0.34509803919999998" green="0.63921568630000003" blue="0.1137254902" alpha="1" colorSpace="calibratedRGB"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="Food" rowHeight="100" id="A5s-tB-x7e" customClass="FoodCell" customModule="Harvest_To_Home" customModuleProvider="target">
                                         <rect key="frame" x="0.0" y="44.5" width="414" height="100"/>
@@ -106,6 +107,7 @@
                                                 <constraint firstItem="yDv-sb-5jS" firstAttribute="top" secondItem="iFw-gL-bzc" secondAttribute="topMargin" constant="28" id="sXF-bh-Scp"/>
                                             </constraints>
                                         </tableViewCellContentView>
+                                        <color key="backgroundColor" red="0.34509803919999998" green="0.63921568630000003" blue="0.1137254902" alpha="1" colorSpace="calibratedRGB"/>
                                         <connections>
                                             <outlet property="foodBgView" destination="gMw-EX-HOp" id="N5e-Oi-cwU"/>
                                             <outlet property="foodImage" destination="LiA-KC-RpM" id="jgl-wY-th5"/>
@@ -274,9 +276,10 @@
                                 <rect key="frame" x="0.0" y="88" width="414" height="725"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                             </activityIndicatorView>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="100" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="LQo-bO-3zF">
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="150" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="LQo-bO-3zF">
                                 <rect key="frame" x="0.0" y="160" width="414" height="631"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="sectionIndexBackgroundColor" red="0.34509803919999998" green="0.63921568630000003" blue="0.1137254902" alpha="1" colorSpace="calibratedRGB"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="Recipe" rowHeight="150" id="KJV-d3-zvK" customClass="RecipeCell" customModule="Harvest_To_Home" customModuleProvider="target">
                                         <rect key="frame" x="0.0" y="44.5" width="414" height="150"/>
@@ -285,30 +288,69 @@
                                             <rect key="frame" x="0.0" y="0.0" width="385.5" height="150"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="LhE-Xr-TQn">
-                                                    <rect key="frame" x="15" y="6" width="182" height="138"/>
-                                                    <accessibility key="accessibilityConfiguration" identifier="Recipe Image"/>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="kAu-hP-ia5" userLabel="Recipe Bg View">
+                                                    <rect key="frame" x="7" y="5" width="373" height="139"/>
+                                                    <subviews>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="LhE-Xr-TQn">
+                                                            <rect key="frame" x="12" y="11" width="180" height="120"/>
+                                                            <accessibility key="accessibilityConfiguration" identifier="Recipe Image"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="height" constant="120" id="DXh-wv-wc7"/>
+                                                                <constraint firstAttribute="width" secondItem="LhE-Xr-TQn" secondAttribute="height" multiplier="18:11" constant="-16.363636363636374" id="uRP-ep-C92"/>
+                                                            </constraints>
+                                                        </imageView>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="RecipeLabel" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" minimumFontSize="9" translatesAutoresizingMaskIntoConstraints="NO" id="JnD-Ie-xdZ">
+                                                            <rect key="frame" x="209" y="8" width="153" height="123"/>
+                                                            <accessibility key="accessibilityConfiguration" identifier="Recipe Title"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" constant="153" id="FY2-9Y-BkC"/>
+                                                            </constraints>
+                                                            <fontDescription key="fontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="17"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                     <constraints>
-                                                        <constraint firstAttribute="width" constant="182" id="jNE-Ck-VxS"/>
+                                                        <constraint firstAttribute="bottom" secondItem="JnD-Ie-xdZ" secondAttribute="bottom" constant="8" id="2mM-5U-Xq0"/>
+                                                        <constraint firstItem="JnD-Ie-xdZ" firstAttribute="trailing" secondItem="kAu-hP-ia5" secondAttribute="trailingMargin" constant="-3" id="8Nz-T9-9wy"/>
+                                                        <constraint firstItem="LhE-Xr-TQn" firstAttribute="centerY" secondItem="kAu-hP-ia5" secondAttribute="centerY" constant="1.5" id="Vdy-la-YIQ"/>
+                                                        <constraint firstAttribute="bottom" secondItem="LhE-Xr-TQn" secondAttribute="bottom" constant="8" id="c86-5L-Eup"/>
+                                                        <constraint firstItem="JnD-Ie-xdZ" firstAttribute="top" secondItem="kAu-hP-ia5" secondAttribute="top" constant="8" id="jDz-rX-0ta"/>
+                                                        <constraint firstItem="LhE-Xr-TQn" firstAttribute="leading" secondItem="kAu-hP-ia5" secondAttribute="leading" constant="12" id="pkm-BI-AKi"/>
+                                                        <constraint firstItem="LhE-Xr-TQn" firstAttribute="top" secondItem="kAu-hP-ia5" secondAttribute="top" constant="11" id="s5S-hF-tPS"/>
                                                     </constraints>
-                                                </imageView>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="RecipeLabel" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" minimumFontSize="9" translatesAutoresizingMaskIntoConstraints="NO" id="JnD-Ie-xdZ">
-                                                    <rect key="frame" x="205" y="11" width="173" height="128"/>
-                                                    <accessibility key="accessibilityConfiguration" identifier="Recipe Title"/>
-                                                    <fontDescription key="fontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="17"/>
-                                                    <nil key="textColor"/>
-                                                    <nil key="highlightedColor"/>
-                                                </label>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="boolean" keyPath="layer.masksToBounds" value="YES"/>
+                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                            <integer key="value" value="20"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                        <userDefinedRuntimeAttribute type="color" keyPath="layer.borderUIColor">
+                                                            <color key="value" red="0.34509803919999998" green="0.63921568630000003" blue="0.1137254902" alpha="1" colorSpace="calibratedRGB"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                                            <integer key="value" value="1"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                        <userDefinedRuntimeAttribute type="size" keyPath="shadowOffset">
+                                                            <size key="value" width="13" height="14"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                        <userDefinedRuntimeAttribute type="color" keyPath="shadowColor">
+                                                            <color key="value" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                        <userDefinedRuntimeAttribute type="number" keyPath="shadowRadius">
+                                                            <real key="value" value="10"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                        <userDefinedRuntimeAttribute type="number" keyPath="shadowOpacity">
+                                                            <real key="value" value="0.5"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                    </userDefinedRuntimeAttributes>
+                                                </view>
                                             </subviews>
                                             <color key="backgroundColor" red="0.92549019610000005" green="0.95294117649999999" blue="0.81960784310000001" alpha="0.84705882349999995" colorSpace="calibratedRGB"/>
                                             <constraints>
-                                                <constraint firstItem="LhE-Xr-TQn" firstAttribute="top" secondItem="VwS-h8-fdF" secondAttribute="topMargin" constant="-5" id="8Im-M9-cO8"/>
-                                                <constraint firstAttribute="bottom" secondItem="JnD-Ie-xdZ" secondAttribute="bottom" constant="11" id="RCV-St-yBA"/>
-                                                <constraint firstItem="JnD-Ie-xdZ" firstAttribute="leading" secondItem="LhE-Xr-TQn" secondAttribute="trailing" constant="8.5" id="exu-Vn-tbz"/>
-                                                <constraint firstItem="LhE-Xr-TQn" firstAttribute="leading" secondItem="VwS-h8-fdF" secondAttribute="leading" constant="15" id="mkx-s1-hj4"/>
-                                                <constraint firstItem="JnD-Ie-xdZ" firstAttribute="top" secondItem="VwS-h8-fdF" secondAttribute="top" constant="11" id="nPo-hT-Wm3"/>
-                                                <constraint firstItem="JnD-Ie-xdZ" firstAttribute="trailing" secondItem="VwS-h8-fdF" secondAttribute="trailingMargin" id="xL2-fh-cJV"/>
-                                                <constraint firstAttribute="bottomMargin" secondItem="LhE-Xr-TQn" secondAttribute="bottom" constant="-5" id="y7N-Zh-HTm"/>
+                                                <constraint firstAttribute="trailingMargin" secondItem="kAu-hP-ia5" secondAttribute="trailing" constant="-2.5" id="0XA-pF-cIR"/>
+                                                <constraint firstItem="kAu-hP-ia5" firstAttribute="leading" secondItem="VwS-h8-fdF" secondAttribute="leadingMargin" constant="-13" id="iNZ-9R-maR"/>
+                                                <constraint firstItem="kAu-hP-ia5" firstAttribute="top" secondItem="VwS-h8-fdF" secondAttribute="topMargin" constant="-6" id="wZm-uX-GS7"/>
                                             </constraints>
                                         </tableViewCellContentView>
                                         <color key="backgroundColor" red="0.92549019610000005" green="0.95294117649999999" blue="0.81960784310000001" alpha="0.84705882349999995" colorSpace="calibratedRGB"/>

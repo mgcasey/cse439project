@@ -30,6 +30,10 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         recipeTableView.delegate = self
         recipeTableView.dataSource = self
         
+        self.recipeTableView.separatorStyle = .none
+        self.recipeTableView.backgroundColor = lightGreen
+        super.view.backgroundColor = lightGreen
+        
         self.spinner.hidesWhenStopped = true
         self.spinner.center = CGPoint(x:self.view.bounds.size.width/2.0,y: self.view.bounds.size.height/2.0);
 
@@ -267,15 +271,17 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let recipe = recipeTableView.dequeueReusableCell(withIdentifier: "Recipe", for: indexPath) as! RecipeCell
         if let recipesData = self.recipesData {
+            recipe.recipeImageView.contentMode = .scaleAspectFill
+            recipe.recipeImageView.layer.cornerRadius = 20
+            recipe.recipeImageView.clipsToBounds = true
+            recipe.recipeImageView.heightAnchor.constraint(equalTo: recipe.recipeImageView.widthAnchor).isActive = true
+            recipe.recipeImageView.layer.borderColor = UIColor.lightGray.cgColor
+            recipe.recipeImageView.layer.borderWidth = 1.0
+            
             recipe.recipeTitleLabel.text = recipesData[indexPath.row].title
             recipe.recipeImageView?.image = recipeImageCache[indexPath.row]
         }
-        recipe.recipeImageView.layer.cornerRadius = 10
-        recipe.recipeImageView.clipsToBounds = true
-        recipe.recipeImageView.heightAnchor.constraint(equalTo: recipe.recipeImageView.widthAnchor).isActive = true
-        
-        recipe.recipeImageView.layer.borderColor = UIColor.lightGray.cgColor
-        recipe.recipeImageView.layer.borderWidth = 1.0
+
         return recipe
     }
     
