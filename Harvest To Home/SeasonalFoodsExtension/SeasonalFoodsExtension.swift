@@ -76,7 +76,7 @@ struct Provider: IntentTimelineProvider {
             
             DispatchQueue.global(qos: .userInitiated).async {
                 // fetching recipes
-                Provider.dailyRecipes = recipeAPI.fetchRecipesData(forFoodsInSeason: foods, numberOfRecipes: 5)
+                Provider.dailyRecipes = recipeAPI.fetchRecipesData(forFoodsInSeason: foods, numberOfRecipes: 5) ?? [RecipeAPIResults]()
                 
             
                 
