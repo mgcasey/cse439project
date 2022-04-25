@@ -10,7 +10,58 @@ import Firebase
 import CoreLocation
 import SwiftUI
 import AppTrackingTransparency
+import QuartzCore
 
+let lightGreen: UIColor = UIColor(red: 236/255.0, green: 243/255.0, blue: 209/255.0, alpha: 1.0)
+let lightGreen2: UIColor = UIColor(red: 227/255.0, green: 255/255.0, blue: 204/255.0, alpha: 1.0)
+let darkGreen: UIColor = UIColor(red: 20.0/255.0, green: 100.0/255.0, blue: 0.0/255.0, alpha: 1)
+let mediumGreen: UIColor = UIColor(red: 88.0/255.0, green: 163.0/255.0, blue: 29.0/255.0, alpha: 1)
+
+let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+extension CALayer{
+    @IBInspectable var borderUIColor: UIColor? {
+        get{
+            guard let borderColor = borderColor else{ return nil}
+            return UIColor(cgColor: borderColor)
+        }
+        set{
+            borderColor = newValue?.cgColor
+        }
+    }
+}
+
+extension UIView{
+    @IBInspectable var shadowOffset: CGSize{
+        get{
+            return self.layer.shadowOffset
+        } set{
+            self.layer.shadowOffset = newValue
+        }
+    }
+    @IBInspectable var shadowColor: UIColor{
+        get{
+            return UIColor(cgColor: self.layer.shadowColor!)
+        } set{
+            self.layer.shadowColor = newValue.cgColor
+        }
+    }
+    @IBInspectable var shadowRadius: CGFloat{
+        get{
+            return self.layer.shadowRadius
+        }set{
+            self.layer.shadowRadius = newValue
+        }
+    }
+    @IBInspectable var shadowOpacity: Float{
+        get{
+            return self.layer.shadowOpacity
+        } set{
+            self.layer.shadowOpacity = newValue
+        }
+    }
+}
 
 class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     
@@ -18,7 +69,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     @IBOutlet weak var currentStateButton: UIButton!
     @IBOutlet weak var spinner: UIActivityIndicatorView!
     @IBOutlet weak var currentMonthButton: UIButton!
-    let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    @IBOutlet weak var buttonBgView: UIView!
     
     private let firebaseFunctions = FirebaseFunctions()
     
@@ -53,9 +104,15 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
         self.spinner.center = CGPoint(x:self.view.bounds.size.width/2.0,y: self.view.bounds.size.height/2.0);
         self.spinner.startAnimating()
         
+        buttonBgView.layer.cornerRadius = 25
+        buttonBgView.layer.masksToBounds = true
+        
+        self.foodTableView.separatorStyle = .none
+        self.foodTableView.backgroundColor = lightGreen
+        super.view.backgroundColor = lightGreen
+        
         setCurrentMonth()
         setState()
-        
         
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0, execute: {
             // Tracking request - don't do anything https://medium.nextlevelswift.com/app-tracking-transparency-framework-in-swift-and-ios-14-5-45f73697174a
@@ -122,7 +179,10 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
                 }
             })
         } else {
-            presentLocationPickerView()
+            presentTutorialView(completion: { success in
+                self.updateStateData(forState: FoodInfo.sharedInstance.currentState)
+            })
+//
         }
     }
     
@@ -130,7 +190,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     func setCurrentMonth() {
         let defaults = UserDefaults.standard
         if let month = defaults.string(forKey: "currentMonth") {
-            self.currentMonth = self.months.firstIndex(of: month)!+1
+            self.currentMonth = months.firstIndex(of: month)!+1
             currentMonthButton.setTitle(month, for: .normal)
             FoodInfo.sharedInstance.currentMonth = self.currentMonth
         } else {
@@ -139,25 +199,79 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
             let currentMonth = calendar.component(.month, from: date)
             self.currentMonth = currentMonth
             let defaults = UserDefaults.standard
-            defaults.set(self.months[currentMonth-1], forKey:"currentMonth")
-            currentMonthButton.setTitle(self.months[currentMonth-1], for: .normal)
+            defaults.set(months[currentMonth-1], forKey:"currentMonth")
+            currentMonthButton.setTitle(months[currentMonth-1], for: .normal)
             FoodInfo.sharedInstance.currentMonth = currentMonth
         }
     }
     
     
+    
     // MARK: View Population Methods
+    
+    
     /// This function sets the foods in season variable once the state has been set.
     func setFoodsInSeason(completion: @escaping (_ success: Bool) -> Void) {
-        firebaseFunctions.getFoodsInSeason(forState: self.state, currentMonth: self.currentMonth, completion: {foods in
-            self.foodsInSeason = foods
-            FoodInfo.sharedInstance.foodsInSeason = foods
-            if self.foodsInSeason.isEmpty {
-                self.noFoodsInSeasonError(view: self)
-                completion(false)
+        self.spinner.hidesWhenStopped = true
+        self.spinner.center = CGPoint(x:self.view.bounds.size.width/2.0,y: self.view.bounds.size.height/2.0);
+
+        self.spinner.startAnimating()
+            self.firebaseFunctions.getFoodsInSeason(forState: self.state, currentMonth: self.currentMonth, completion: {foods in
+                self.foodsInSeason = foods
+                FoodInfo.sharedInstance.foodsInSeason = foods
+                if self.foodsInSeason.isEmpty {
+                    self.noFoodsInSeasonError(view: self)
+                    completion(false)
+                } else {
+                    print("completed")
+                    completion(true)
+                }
+            })
+
+        
+    }
+    
+    /// Updates the UI and VC's state variables based on the state selected in the picker view
+    /// - Parameter state: State selected in the picker view
+    func updateStateData(forState state:String) {
+        let defaults = UserDefaults.standard
+        FoodInfo.sharedInstance.currentState = state
+        defaults.set(FoodInfo.sharedInstance.currentState, forKey:"currentState")
+        self.state = FoodInfo.sharedInstance.currentState
+        self.currentStateButton.setTitle(self.state, for: .normal)
+        self.setFoodsInSeason(completion: { success in
+            if success {
+                self.foodTableView.reloadData()
+                self.spinner.stopAnimating()
             } else {
-                completion(true)
+                self.foodTableView.reloadData()
+                self.spinner.stopAnimating()
             }
+            
+        })
+    }
+    
+    
+    /// Updates the UI and VC's state variables based on the state selected in the picker view
+    /// - Parameter state: State selected in the picker view
+    func updateMonthData(forMonth month:String) {
+        let defaults = UserDefaults.standard
+        defaults.set(month, forKey:"currentMonth")
+        self.currentMonth = months.firstIndex(of: month)!+1
+        self.currentMonthButton.setTitle(month, for: .normal)
+        FoodInfo.sharedInstance.currentMonth = months.firstIndex(of: month)!+1
+        self.setFoodsInSeason(completion: { success in
+            
+            if success {
+                print("setting was successful")
+                self.foodTableView.reloadData()
+                self.spinner.stopAnimating()
+            } else {
+                print("setting was not successful")
+                self.foodTableView.reloadData()
+                self.spinner.stopAnimating()
+            }
+            
         })
     }
     
@@ -186,8 +300,8 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
         } else{
             food.foodImage.image = UIImage(named: "defaultFood")
         }
-        food.foodImage.layer.cornerRadius = 10
-        food.foodImage.clipsToBounds = true
+        //food.foodImage.layer.cornerRadius = 10
+        //food.foodImage.clipsToBounds = true
         food.foodImage.heightAnchor.constraint(equalTo: food.foodImage.widthAnchor).isActive = true
         
         food.foodImage.layer.borderColor = UIColor.lightGray.cgColor
@@ -240,46 +354,41 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     }
     
     
-    // MARK: Location Picker Method
+    /// This function presents the SwiftUI view LocationPickerView so that the user can select the state for which they want
+    /// to see seasonal foods. Upon the view's dismissal, the `closeAction` method will be called to reset the
+    /// UserDefaults as well as set `self.state` with the updated state.
+    @objc func presentTutorialView(completion: @escaping (_ success: Bool) -> Void) {
+        let bridge = ViewModel()
+        let tutorialView = UIHostingController(rootView: ParentModalTest(vm: bridge))
+        
+
+        self.present(tutorialView, animated: true, completion: nil)
+        
+        tutorialView.rootView.vm.closeAction = { finish in
+            completion(true)
+
+        }
+    }
 
     
+    // MARK: Location Picker Method
     /// This function presents the SwiftUI view LocationPickerView so that the user can select the state for which they want
     /// to see seasonal foods. Upon the view's dismissal, the `closeAction` method will be called to reset the
     /// UserDefaults as well as set `self.state` with the updated state.
     @objc func presentLocationPickerView() {
         let bridge = ViewModel()
-        
+        print("PICKING STATE")
         let statePickerView = UIHostingController(rootView: LocationPickerView(vm: bridge))
         statePickerView.rootView.vm.closeAction = { state in
 
-            let defaults = UserDefaults.standard
-            defaults.set(state, forKey:"currentState")
-            print("CURRENT STATE: \(state)")
-            self.state = state
-            self.currentStateButton.setTitle(self.state, for: .normal)
-            FoodInfo.sharedInstance.currentState = state
-            self.setFoodsInSeason(completion: { success in
-                
-                if success {
-                    print("setting was successful")
-                    self.foodTableView.reloadData()
-                    self.spinner.stopAnimating()
-                } else {
-                    print("setting was not successful")
-                    self.foodTableView.reloadData()
-                    self.spinner.stopAnimating()
-                }
-                
-            })
+            self.updateStateData(forState: state)
+
         }
         self.present(statePickerView, animated: true, completion: nil)
-
     }
     
     
     // MARK: Month Picker Method
-
-    
     /// This function presents the SwiftUI view MonthPickerView so that the user can select the month  they want to see seasonal foods. Upon the view's dismissal, the `closeAction` method will be called to reset the
     /// UserDefaults as well as set `self.currentMonth` with the updated state.
     @objc func presentMonthPickerView() {
@@ -288,27 +397,9 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
         let monthPickerView = UIHostingController(rootView: MonthPickerView(vm: bridge))
         monthPickerView.rootView.vm.closeAction = { month in
 
-            let defaults = UserDefaults.standard
-            defaults.set(month, forKey:"currentMonth")
-            self.currentMonth = self.months.firstIndex(of: month)!+1
-            self.currentMonthButton.setTitle(month, for: .normal)
-            FoodInfo.sharedInstance.currentMonth = self.months.firstIndex(of: month)!+1
-            self.setFoodsInSeason(completion: { success in
-                
-                if success {
-                    print("setting was successful")
-                    self.foodTableView.reloadData()
-                    self.spinner.stopAnimating()
-                } else {
-                    print("setting was not successful")
-                    self.foodTableView.reloadData()
-                    self.spinner.stopAnimating()
-                }
-                
-            })
+            self.updateMonthData(forMonth: month)
         }
         self.present(monthPickerView, animated: true, completion: nil)
-
     }
     
 }

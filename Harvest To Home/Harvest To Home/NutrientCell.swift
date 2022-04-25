@@ -68,7 +68,7 @@ class NutrientCell: UITableViewCell {
         
 //        print("val Percent in configure func \(dailyValFloat)")
 
-        dailyValBarOverlay.backgroundColor = UIColor(red: 101/255, green: 188/255, blue: 73/255, alpha: 1.0)
+        dailyValBarOverlay.backgroundColor = mediumGreen
     }
     
     func configureNutrientName(){
