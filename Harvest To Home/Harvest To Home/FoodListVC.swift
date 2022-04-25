@@ -220,19 +220,23 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
 
 //                let allNutrients = self.getFoodNutrientData(forFood: self.foodsInSeason[indexPath.row] )
             let allNutrients = nutritionAPIFunctions.getFoodNutrientData(forFood: self.foodsInSeason[indexPath.row] )
-
+//                print("RAW NUTRIENTS \(allNutrients)")
                 for nutrient in allNutrients{
                     if let foundValue = self.dailyValues[nutrient.nutrientName]{
                         let valueWithStringFormat: String = String(format: "%.1f", nutrient.value)
                         let dvWithStringFormat: String = String(foundValue)
                         let nutrientValue = valueWithStringFormat + " / " + dvWithStringFormat + " " + nutrient.unitName
-
-                        let nutrientInfoForFood: DetailedFoodNutrient = DetailedFoodNutrient(nutrient: nutrient.nutrientName, nutrientUnit: nutrient.unitName, nutrientValue: nutrientValue, nutrientPercent: Double(nutrient.value)/Double(foundValue))
-                        foodNutrientsInfo.append(nutrientInfoForFood)
+                        if(Double(nutrient.value)/Double(foundValue) > 0) {
+                            let nutrientInfoForFood: DetailedFoodNutrient = DetailedFoodNutrient(nutrient: nutrient.nutrientName, nutrientUnit: nutrient.unitName, nutrientValue: nutrientValue, nutrientPercent: Double(nutrient.value)/Double(foundValue))
+                            foodNutrientsInfo.append(nutrientInfoForFood)
+                        }
+                        
 //                        print("\(self.foodsInSeason[indexPath.row]) nutrient name \(nutrient.nutrientName) nutrient value \(nutrient.value) percent \(Double(nutrient.value)/Double(foundValue))")
                     }
                 }
             foodNutrientsInfo.sort(by: {$0.nutrientPercent > $1.nutrientPercent})
+//            print("AFTER ADDING NUTRIENTS \(foodNutrientsInfo)")
+            print("NUMBER NUTRIENTS VIEW \(foodNutrientsInfo.count)")
 
             detailedFood.foodNutrientsInfo = foodNutrientsInfo
             navigationController?.pushViewController(detailedFood, animated: true)

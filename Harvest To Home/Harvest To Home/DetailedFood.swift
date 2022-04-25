@@ -55,6 +55,7 @@ class DetailedFood: UIViewController {
         nutrientTableView.trailingAnchor.constraint(equalTo: view.trailingAnchor).isActive = true
         nutrientTableView.bottomAnchor.constraint(equalTo: view.bottomAnchor).isActive = true
         
+//        print("NUTRIENTS IN DETAILED VIEW \(foodNutrientsInfo)")
         let nutrientsTestView = UITextView()
         nutrientsTestView.text = "hi im a test"
     }
@@ -81,14 +82,15 @@ class DetailedFood: UIViewController {
 
 extension DetailedFood: UITableViewDelegate, UITableViewDataSource{
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+//        print("NUMBER NUTRIENTS IN DETAILED VIEW \(foodNutrientsInfo.count) \(foodNutrientsInfo)")
         return foodNutrientsInfo.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
         let cell = tableView.dequeueReusableCell(withIdentifier: "NutrientCell") as! NutrientCell
-        
-        cell.setBarAndLabels(name: foodNutrientsInfo[indexPath.row].nutrient, valPercentage: foodNutrientsInfo[indexPath.row].nutrientPercent, unitValues: foodNutrientsInfo[indexPath.row].nutrientUnit, dailyValues: foodNutrientsInfo[indexPath.row].nutrientValue)
+        print("\(foodNutrientsInfo[indexPath.row].nutrient) \(foodNutrientsInfo[indexPath.row].nutrientPercent)")
+        cell.setBarAndLabels(name: foodNutrientsInfo[indexPath.row].nutrient, valPercentage: foodNutrientsInfo[indexPath.row].nutrientPercent, unitValues: foodNutrientsInfo[indexPath.row].nutrientUnit, dailyValues: foodNutrientsInfo[indexPath.row].nutrientValue, counter: indexPath.row)
 //        print("set bar and labels")
 
         return cell

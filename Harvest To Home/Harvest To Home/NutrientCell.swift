@@ -16,7 +16,7 @@ class NutrientCell: UITableViewCell {
     var nutrientValueAndUnits = UILabel()
     var nutrientDailyValues = UILabel()
     var dailyValFloat = 0.5
-    var checkIfVisited = false
+    var checkIfVisited: [String] = []
     
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
@@ -30,32 +30,37 @@ class NutrientCell: UITableViewCell {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
-    func configureBaseLayer(){
+    func configureBaseLayer(counter: Int){
         myView.translatesAutoresizingMaskIntoConstraints = false
+        myView.backgroundColor = UIColor.blue
+//        myView.topAnchor.constraint(equalTo: topAnchor).isActive = true
+        myView.topAnchor.constraint(equalToSystemSpacingBelow: topAnchor, multiplier: CGFloat(counter)).isActive = true
         myView.leadingAnchor.constraint(equalTo: leadingAnchor).isActive = true
+//        myView.bottomAnchor.constraint(equalTo: 70 * counter).isActive = true
+        myView.bottomAnchor.constraint(equalToSystemSpacingBelow: bottomAnchor, multiplier: CGFloat(counter)).isActive = true
         myView.trailingAnchor.constraint(equalTo: trailingAnchor).isActive = true
-        myView.bottomAnchor.constraint(equalTo: bottomAnchor).isActive = true
-        myView.topAnchor.constraint(equalTo: topAnchor).isActive = true
     }
    
     func configureNutrientBar(){
+        nutrientBar.translatesAutoresizingMaskIntoConstraints = false
+
         nutrientBar.layer.cornerRadius = 10
         nutrientBar.clipsToBounds = true
         
-        nutrientBar.translatesAutoresizingMaskIntoConstraints = false
-        nutrientBar.bottomAnchor.constraint(equalTo: myView.bottomAnchor).isActive = true
+        nutrientBar.bottomAnchor.constraint(equalTo: bottomAnchor).isActive = true
         nutrientBar.centerXAnchor.constraint(equalTo: centerXAnchor).isActive = true
-        nutrientBar.heightAnchor.constraint(equalTo: myView.heightAnchor, multiplier: 0.4).isActive = true
-        nutrientBar.widthAnchor.constraint(equalTo: myView.widthAnchor, multiplier: 0.9).isActive = true
+//        nutrientBar.heightAnchor.constraint(equalTo: heightAnchor, multiplier: 0.4).isActive = true
+        nutrientBar.heightAnchor.constraint(equalToConstant: 28).isActive = true
+        nutrientBar.widthAnchor.constraint(equalTo: widthAnchor, multiplier: 0.9).isActive = true
         
         nutrientBar.backgroundColor = UIColor(red: 210/255, green: 210/255, blue: 210/255, alpha: 1.0)
     }
     func configureDailyValBarOverlay(){
-        
+        dailyValBarOverlay.translatesAutoresizingMaskIntoConstraints = false
+
         dailyValBarOverlay.layer.cornerRadius = 10
         dailyValBarOverlay.clipsToBounds = true
         
-        dailyValBarOverlay.translatesAutoresizingMaskIntoConstraints = false
         dailyValBarOverlay.bottomAnchor.constraint(equalTo: nutrientBar.bottomAnchor).isActive = true
         dailyValBarOverlay.leftAnchor.constraint(equalTo: nutrientBar.leftAnchor).isActive = true
         dailyValBarOverlay.heightAnchor.constraint(equalTo: nutrientBar.heightAnchor).isActive = true
@@ -72,42 +77,42 @@ class NutrientCell: UITableViewCell {
     }
     
     func configureNutrientName(){
-        nutrientName.numberOfLines = 0
+        nutrientName.translatesAutoresizingMaskIntoConstraints = false
+
+//        nutrientName.numberOfLines = 0
         nutrientName.adjustsFontSizeToFitWidth = true
         
-        nutrientName.translatesAutoresizingMaskIntoConstraints = false
         nutrientName.leftAnchor.constraint(equalTo: nutrientBar.leftAnchor).isActive = true
         nutrientName.heightAnchor.constraint(equalToConstant: 30).isActive = true
         nutrientName.topAnchor.constraint(equalTo: myView.topAnchor, constant: 5).isActive=true
     }
     func configureNutrientValues(){
-        nutrientValueAndUnits.numberOfLines = 0
+        nutrientValueAndUnits.translatesAutoresizingMaskIntoConstraints = false
+
+//        nutrientValueAndUnits.numberOfLines = 0
         nutrientValueAndUnits.adjustsFontSizeToFitWidth = true
         
-        nutrientValueAndUnits.translatesAutoresizingMaskIntoConstraints = false
         nutrientValueAndUnits.rightAnchor.constraint(equalTo: nutrientBar.rightAnchor).isActive = true
         nutrientValueAndUnits.heightAnchor.constraint(equalToConstant: 30).isActive = true
         nutrientValueAndUnits.topAnchor.constraint(equalTo: myView.topAnchor, constant: 5).isActive=true
 //        print ("testing here \(String(describing: nutrientValueAndUnits.text))")
     }
-    func setBarAndLabels(name: String, valPercentage: Double, unitValues: String, dailyValues: String){
-
-        if (!checkIfVisited && valPercentage > 0){
-//            print("VISITED")
-            checkIfVisited = true
+    func setBarAndLabels(name: String, valPercentage: Double, unitValues: String, dailyValues: String, counter: Int){
+        if (!checkIfVisited.contains(name) && valPercentage > 0){
+            checkIfVisited.append(name)
             nutrientName.text = name
             dailyValFloat = valPercentage
             nutrientValueAndUnits.text = dailyValues
             nutrientDailyValues.text = unitValues
-//            print("val Percent in setBarAndLabels func \(valPercentage)")
-            configureBaseLayer()
+//            configureBaseLayer(counter: counter)
             configureNutrientBar()
             configureDailyValBarOverlay()
             configureNutrientName()
             configureNutrientValues()
-            
+            print("name \(name)")
+            print("VISITED \(nutrientName.text)")
         } else{
-//            print ("already set constraints for nutrientcell")
+            print ("already set constraints for nutrientcell \(name)")
         }
     }
 }
