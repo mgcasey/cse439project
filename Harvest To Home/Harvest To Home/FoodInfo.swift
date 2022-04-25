@@ -13,4 +13,5 @@ class FoodInfo {
     var foodsInSeason = [String]()
     var currentState = "Missouri"
     var currentMonth = 1
+    var stateHasChanged = false
 }
