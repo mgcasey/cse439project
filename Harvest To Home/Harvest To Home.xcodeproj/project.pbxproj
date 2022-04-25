@@ -53,6 +53,7 @@
 		7FC20C98280E32800068F4CC /* RecipeAPIFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FC20C96280E32800068F4CC /* RecipeAPIFunctions.swift */; };
 		7FC20C99280E34890068F4CC /* ErrorDisplays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9452002627C95E1200D9CBDD /* ErrorDisplays.swift */; };
 		7FC20C9A280E348A0068F4CC /* ErrorDisplays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9452002627C95E1200D9CBDD /* ErrorDisplays.swift */; };
+		7FC5A4E5281635DC00096298 /* PickerViewFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FC5A4E4281635DC00096298 /* PickerViewFunctions.swift */; };
 		7FDC669F27C4852E00307C04 /* FirebaseStructs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FDC669E27C4852E00307C04 /* FirebaseStructs.swift */; };
 		7FF2FB5027CFFBFE00719F14 /* StringStateExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FF2FB4F27CFFBFE00719F14 /* StringStateExtension.swift */; };
 		9452002727C95E1200D9CBDD /* ErrorDisplays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9452002627C95E1200D9CBDD /* ErrorDisplays.swift */; };
@@ -140,6 +141,7 @@
 		7FA4EBDE27F23877006F73DF /* FoodInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodInfo.swift; sourceTree = "<group>"; };
 		7FC20C92280E2E2F0068F4CC /* NutritionAPIFunctions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionAPIFunctions.swift; sourceTree = "<group>"; };
 		7FC20C96280E32800068F4CC /* RecipeAPIFunctions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeAPIFunctions.swift; sourceTree = "<group>"; };
+		7FC5A4E4281635DC00096298 /* PickerViewFunctions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickerViewFunctions.swift; sourceTree = "<group>"; };
 		7FDC669E27C4852E00307C04 /* FirebaseStructs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseStructs.swift; sourceTree = "<group>"; };
 		7FF2FB4F27CFFBFE00719F14 /* StringStateExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringStateExtension.swift; sourceTree = "<group>"; };
 		9452002627C95E1200D9CBDD /* ErrorDisplays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorDisplays.swift; sourceTree = "<group>"; };
@@ -259,8 +261,6 @@
 		7FC20C8F280E2DC80068F4CC /* Structs */ = {
 			isa = PBXGroup;
 			children = (
-				7FDC669E27C4852E00307C04 /* FirebaseStructs.swift */,
-				94D3D9DD27ACE05E005BA0FC /* RecipeStructs.swift */,
 			);
 			name = Structs;
 			sourceTree = "<group>";
@@ -318,6 +318,7 @@
 				7FC20C92280E2E2F0068F4CC /* NutritionAPIFunctions.swift */,
 				7FC20C96280E32800068F4CC /* RecipeAPIFunctions.swift */,
 				948432D52812537C00422A17 /* IntroTutorial.swift */,
+				7FC5A4E4281635DC00096298 /* PickerViewFunctions.swift */,
 			);
 			path = "Harvest To Home";
 			sourceTree = "<group>";
@@ -563,6 +564,7 @@
 				94D3D9AC27AB2E8C005BA0FC /* AppDelegate.swift in Sources */,
 				94D3D9AE27AB2E8C005BA0FC /* SceneDelegate.swift in Sources */,
 				9452002727C95E1200D9CBDD /* ErrorDisplays.swift in Sources */,
+				7FC5A4E5281635DC00096298 /* PickerViewFunctions.swift in Sources */,
 				7F54D058280B297400CF12B7 /* StatesForWidgetExtension.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

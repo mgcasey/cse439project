@@ -74,6 +74,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     private let firebaseFunctions = FirebaseFunctions()
     
     private let nutritionAPIFunctions = NutritionAPIFunctions()
+    private let pickerViewFunctions = PickerViewFunctions()
  
     
     // Name of food, month that begins season, month that ends season
@@ -234,21 +235,16 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     /// Updates the UI and VC's state variables based on the state selected in the picker view
     /// - Parameter state: State selected in the picker view
     func updateStateData(forState state:String) {
-        let defaults = UserDefaults.standard
-        FoodInfo.sharedInstance.currentState = state
-        defaults.set(FoodInfo.sharedInstance.currentState, forKey:"currentState")
+        if state == "" {
+            self.failedToFetchDataError(view: self)
+            return
+        }
+        
         self.state = FoodInfo.sharedInstance.currentState
         self.currentStateButton.setTitle(self.state, for: .normal)
-        self.setFoodsInSeason(completion: { success in
-            if success {
-                self.foodTableView.reloadData()
-                self.spinner.stopAnimating()
-            } else {
-                self.foodTableView.reloadData()
-                self.spinner.stopAnimating()
-            }
-            
-        })
+        self.foodsInSeason = FoodInfo.sharedInstance.foodsInSeason
+        self.foodTableView.reloadData()
+        self.spinner.stopAnimating()
     }
     
     
@@ -376,15 +372,10 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     /// to see seasonal foods. Upon the view's dismissal, the `closeAction` method will be called to reset the
     /// UserDefaults as well as set `self.state` with the updated state.
     @objc func presentLocationPickerView() {
-        let bridge = ViewModel()
-        print("PICKING STATE")
-        let statePickerView = UIHostingController(rootView: LocationPickerView(vm: bridge))
-        statePickerView.rootView.vm.closeAction = { state in
-
+        self.spinner.startAnimating()
+        pickerViewFunctions.presentLocationPickerView(forVC: self, completion: { state in
             self.updateStateData(forState: state)
-
-        }
-        self.present(statePickerView, animated: true, completion: nil)
+        })
     }
     
     
