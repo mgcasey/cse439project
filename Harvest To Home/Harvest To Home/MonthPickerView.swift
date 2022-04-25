@@ -18,7 +18,6 @@ struct MonthPickerView: View {
     @Environment(\.presentationMode) var presentationMode
     
     let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-    
     @State var selectedMonth = UserDefaults.standard.string(forKey: "currentMonth") ?? "January"
     
     var vm: ViewModel
@@ -32,7 +31,6 @@ struct MonthPickerView: View {
             ForEach(months, id: \.self) {
                 Text("\($0)").font(.title3)
             }
-            
         }
         .pickerStyle(.wheel)
         
@@ -44,7 +42,6 @@ struct MonthPickerView: View {
         }
         .font(.title3)
         .padding()
-            
     }
 }
 

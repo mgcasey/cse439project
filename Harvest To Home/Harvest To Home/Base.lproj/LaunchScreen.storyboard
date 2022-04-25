@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="gTy-zX-x3T">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="19529" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="gTy-zX-x3T">
     <device id="ipad12_9rounded" orientation="portrait" layout="fullscreen" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19519"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -16,39 +16,67 @@
                         <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="78s-IL-Mzj">
-                                <rect key="frame" x="0.0" y="24" width="1024" height="1273"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                            </tableView>
-                            <tabBar contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="eo0-3Z-9O7">
-                                <rect key="frame" x="0.0" y="1297" width="1024" height="49"/>
-                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="QsQ-ob-YgR" userLabel="RoundBtn">
+                                <rect key="frame" x="20" y="1276" width="984" height="70"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="49" id="jrV-sG-RTY"/>
+                                    <constraint firstAttribute="height" constant="70" id="GS4-f7-Ide"/>
+                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="70" id="vKU-fT-Pqb"/>
                                 </constraints>
-                                <items>
-                                    <tabBarItem image="foodsIcon" id="oMx-Tk-nbr"/>
-                                    <tabBarItem image="recipesIcon" id="ilQ-5R-Z0M"/>
-                                    <tabBarItem title="" image="gearshape" catalog="system" id="JfR-1h-Y5M"/>
-                                </items>
-                            </tabBar>
+                                <color key="tintColor" systemColor="systemBackgroundColor"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" cornerStyle="capsule"/>
+                            </button>
+                            <stackView opaque="NO" contentMode="scaleToFill" spacing="180" translatesAutoresizingMaskIntoConstraints="NO" id="Jnf-G8-IHH">
+                                <rect key="frame" x="40" y="1288" width="944" height="46"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="eVm-JY-8fU" userLabel="FoodBtn">
+                                        <rect key="frame" x="0.0" y="0.0" width="55" height="46"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="55" id="vIZ-b6-bTg"/>
+                                        </constraints>
+                                        <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" image="foodsIcon"/>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="yN5-Sm-pv3" userLabel="RecipeBtn">
+                                        <rect key="frame" x="235" y="0.0" width="474" height="46"/>
+                                        <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" image="recipesIcon"/>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fvs-RJ-Nw8" userLabel="SettingsBtn">
+                                        <rect key="frame" x="889" y="0.0" width="55" height="46"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="55" id="APb-zJ-qEf"/>
+                                        </constraints>
+                                        <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" image="gearshape" catalog="system"/>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="yN5-Sm-pv3" firstAttribute="centerX" secondItem="Jnf-G8-IHH" secondAttribute="centerX" constant="-22" id="7TB-De-Ihg"/>
+                                    <constraint firstItem="yN5-Sm-pv3" firstAttribute="centerY" secondItem="fvs-RJ-Nw8" secondAttribute="centerY" id="ODo-Xu-9Ho"/>
+                                    <constraint firstItem="eVm-JY-8fU" firstAttribute="centerY" secondItem="yN5-Sm-pv3" secondAttribute="centerY" id="ngG-b1-gOe"/>
+                                </constraints>
+                            </stackView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="mRB-L2-dNY"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" red="0.92549019610000005" green="0.95294117649999999" blue="0.81960784310000001" alpha="0.84705882349999995" colorSpace="calibratedRGB"/>
                         <constraints>
-                            <constraint firstItem="78s-IL-Mzj" firstAttribute="leading" secondItem="eo0-3Z-9O7" secondAttribute="leading" id="0i4-nP-vI8"/>
-                            <constraint firstItem="78s-IL-Mzj" firstAttribute="trailing" secondItem="eo0-3Z-9O7" secondAttribute="trailing" id="9DH-1O-8Ev"/>
-                            <constraint firstItem="78s-IL-Mzj" firstAttribute="centerX" secondItem="iU3-eP-QNv" secondAttribute="centerX" id="O1M-Pt-3bM"/>
-                            <constraint firstItem="eo0-3Z-9O7" firstAttribute="top" secondItem="78s-IL-Mzj" secondAttribute="bottom" id="XIc-eo-ckR"/>
-                            <constraint firstItem="78s-IL-Mzj" firstAttribute="top" secondItem="mRB-L2-dNY" secondAttribute="top" id="ar7-lE-vmp"/>
-                            <constraint firstItem="eo0-3Z-9O7" firstAttribute="bottom" secondItem="mRB-L2-dNY" secondAttribute="bottom" id="j5u-ha-xea"/>
-                            <constraint firstItem="78s-IL-Mzj" firstAttribute="leading" secondItem="mRB-L2-dNY" secondAttribute="leading" id="xka-JY-usA"/>
+                            <constraint firstItem="Jnf-G8-IHH" firstAttribute="leading" secondItem="QsQ-ob-YgR" secondAttribute="leading" constant="20" id="0lq-1v-vcq"/>
+                            <constraint firstItem="Jnf-G8-IHH" firstAttribute="centerY" secondItem="QsQ-ob-YgR" secondAttribute="centerY" id="8BF-xY-dTK"/>
+                            <constraint firstItem="QsQ-ob-YgR" firstAttribute="centerX" secondItem="mRB-L2-dNY" secondAttribute="centerX" id="Euo-8y-VJI"/>
+                            <constraint firstItem="mRB-L2-dNY" firstAttribute="trailing" secondItem="QsQ-ob-YgR" secondAttribute="trailing" constant="20" id="FcL-Qm-bbB"/>
+                            <constraint firstItem="mRB-L2-dNY" firstAttribute="bottom" secondItem="QsQ-ob-YgR" secondAttribute="bottom" id="Kqh-xM-EBw"/>
+                            <constraint firstItem="QsQ-ob-YgR" firstAttribute="leading" secondItem="mRB-L2-dNY" secondAttribute="leading" constant="20" id="Ocl-5n-C2O"/>
+                            <constraint firstItem="Jnf-G8-IHH" firstAttribute="centerX" secondItem="QsQ-ob-YgR" secondAttribute="centerX" id="ZHW-Ok-A4L"/>
                         </constraints>
                     </view>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="yyL-bB-cqx" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-59.420289855072468" y="121.875"/>
+            <point key="canvasLocation" x="-59.765624999999993" y="121.66910688140555"/>
         </scene>
     </scenes>
     <resources>

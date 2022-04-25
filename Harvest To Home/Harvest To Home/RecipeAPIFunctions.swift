@@ -16,10 +16,10 @@ class RecipeAPIFunctions {
     ///   - foods: array of strings representing all the foods in season
     ///   - numberOfFoods: number of foods in season, to be passed to recipe API call
     /// - Returns: Array of Recipe API Results
-    func fetchRecipesData(forFoodsInSeason foods: [String], numberOfRecipes: Int) -> [RecipeAPIResults] {
+    func fetchRecipesData(forFoodsInSeason foods: [String], numberOfRecipes: Int) -> [RecipeAPIResults]? {
         var seasonal = ""
         
-        var recipeList = [RecipeAPIResults]()
+        var recipeList: [RecipeAPIResults]?
         for food in foods {
             seasonal = seasonal + food.lowercased() + ",+"
         }

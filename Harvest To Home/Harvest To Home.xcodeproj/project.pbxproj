@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		2439EBAE27B9D4B200C4DB4E /* RecipeListVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2439EBAD27B9D4B200C4DB4E /* RecipeListVC.swift */; };
 		2439EBB027B9D9BE00C4DB4E /* RecipeCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2439EBAF27B9D9BE00C4DB4E /* RecipeCell.swift */; };
+		47116EC1280E07DD007A2B92 /* CustomTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47116EC0280E07DD007A2B92 /* CustomTabBar.swift */; };
 		4738B2E427D6500200E1963A /* DetailedFood.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4738B2E327D6500200E1963A /* DetailedFood.swift */; };
 		47A5FD1A27C6C95E008F1FB4 /* FoodListVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47A5FD1927C6C95D008F1FB4 /* FoodListVC.swift */; };
 		47A5FD2027C6CCAE008F1FB4 /* FoodCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47A5FD1F27C6CCAE008F1FB4 /* FoodCell.swift */; };
@@ -115,6 +116,7 @@
 /* Begin PBXFileReference section */
 		2439EBAD27B9D4B200C4DB4E /* RecipeListVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeListVC.swift; sourceTree = "<group>"; };
 		2439EBAF27B9D9BE00C4DB4E /* RecipeCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeCell.swift; sourceTree = "<group>"; };
+		47116EC0280E07DD007A2B92 /* CustomTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomTabBar.swift; sourceTree = "<group>"; };
 		4738B2E327D6500200E1963A /* DetailedFood.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailedFood.swift; sourceTree = "<group>"; };
 		47A5FD1927C6C95D008F1FB4 /* FoodListVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodListVC.swift; sourceTree = "<group>"; };
 		47A5FD1F27C6CCAE008F1FB4 /* FoodCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodCell.swift; sourceTree = "<group>"; };
@@ -216,8 +218,9 @@
 		47A5FD2427C716C2008F1FB4 /* Recipe Files */ = {
 			isa = PBXGroup;
 			children = (
-				94D3D9EC27C6C856005BA0FC /* DetailedRecipe.swift */,
 				2439EBAD27B9D4B200C4DB4E /* RecipeListVC.swift */,
+				94D3D9EC27C6C856005BA0FC /* DetailedRecipe.swift */,
+				94D3D9DD27ACE05E005BA0FC /* RecipeStructs.swift */,
 				2439EBAF27B9D9BE00C4DB4E /* RecipeCell.swift */,
 			);
 			name = "Recipe Files";
@@ -297,17 +300,19 @@
 				94D3D9AD27AB2E8C005BA0FC /* SceneDelegate.swift */,
 				94D3D9AF27AB2E8C005BA0FC /* ViewController.swift */,
 				94D3D9B127AB2E8C005BA0FC /* Main.storyboard */,
+				7FDC669E27C4852E00307C04 /* FirebaseStructs.swift */,
+				47116EC0280E07DD007A2B92 /* CustomTabBar.swift */,
 				47A5FD2427C716C2008F1FB4 /* Recipe Files */,
 				47A5FD2327C71675008F1FB4 /* Food Files */,
 				94D3D9B427AB2E8D005BA0FC /* Assets.xcassets */,
 				94D3D9B627AB2E8D005BA0FC /* LaunchScreen.storyboard */,
 				94D3D9B927AB2E8D005BA0FC /* Info.plist */,
 				7F2CA8DE27CDC3CE0074D528 /* LocationPickerView.swift */,
+				7F6A126227F50F82002027D5 /* MonthPickerView.swift */,
 				7FF2FB4F27CFFBFE00719F14 /* StringStateExtension.swift */,
 				9452002627C95E1200D9CBDD /* ErrorDisplays.swift */,
 				9452002827CF2F7F00D9CBDD /* CheckBox.swift */,
 				7FA4EBDE27F23877006F73DF /* FoodInfo.swift */,
-				7F6A126227F50F82002027D5 /* MonthPickerView.swift */,
 				948432CF27F8CF5500422A17 /* UIImage Extension.swift */,
 				7F54D05E280CD71500CF12B7 /* APIKeys.swift */,
 				7FC20C92280E2E2F0068F4CC /* NutritionAPIFunctions.swift */,
@@ -539,6 +544,7 @@
 				7F6AD10828062639002F1A50 /* SeasonalFoodsExtension.intentdefinition in Sources */,
 				7F54D05B280C9C5800CF12B7 /* FirebaseFunctions.swift in Sources */,
 				7FDC669F27C4852E00307C04 /* FirebaseStructs.swift in Sources */,
+				47116EC1280E07DD007A2B92 /* CustomTabBar.swift in Sources */,
 				94D3D9DE27ACE05E005BA0FC /* RecipeStructs.swift in Sources */,
 				7F56CEB327F8D2350066AB39 /* SettingsListVC.swift in Sources */,
 				4738B2E427D6500200E1963A /* DetailedFood.swift in Sources */,

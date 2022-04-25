@@ -6,12 +6,12 @@
 //
 
 import UIKit
+import SwiftUI
 
 class FoodCell: UITableViewCell {
 
     @IBOutlet weak var foodImage: UIImageView!
+    @IBOutlet weak var foodBgView: UIView!
     @IBOutlet weak var foodName: UILabel!
     
 }
-
-
