@@ -39,7 +39,7 @@ class DetailedRecipe: UIViewController {
                     self.failedToFetchDataError(view: self)
                 }
                 
-                let currentHeight = self.setupImage()
+                let currentHeight: CGFloat = 0
                 self.setupDetailedRecipeInfo(currentObjectHeight: currentHeight)
             }
         }
@@ -51,31 +51,6 @@ class DetailedRecipe: UIViewController {
         UIPasteboard.general.strings = self.recipeToCopy
         copiedToClipboardAlert(view: self)
     }
-    
-    /// Sets up the title and image at the top of page
-    /// - Returns: The height that the title and image take up so the area to place the next component can be determined
-    func setupImage() -> CGFloat {
-        //add recipe image
-        let theImageFrame = CGRect(x: view.frame.midX - (view.frame.maxX)/2, y: view.frame.minY, width: view.frame.maxX, height: view.frame.maxY/2)
-
-        let imageView = UIImageView(frame: theImageFrame)
-        imageView.image = image
-        imageView.image = image.resizeTopAlignedToFill(newWidth: imageView.frame.width)
-        
-        imageView.contentMode = .top
-        
-        view.addSubview(imageView)
-        imageView.translatesAutoresizingMaskIntoConstraints = false
-
-        imageView.widthAnchor.constraint(equalTo: view.safeAreaLayoutGuide.widthAnchor, multiplier: 1.0).isActive = true
-        imageView.heightAnchor.constraint(equalTo: view.safeAreaLayoutGuide.heightAnchor, multiplier: imageView.image!.size.height/imageView.image!.size.width).isActive = true
-        imageView.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
-        imageView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 10).isActive = true
-
-        self.view.sendSubviewToBack(imageView)
-        return theImageFrame.height
-    }
-    
     
     /// Method calls helper methods to set up all other components on the detailed view page
     /// - Parameter currentObjectHeight: The height that the title and image take up so the area to place the next component can be determined
@@ -93,6 +68,7 @@ class DetailedRecipe: UIViewController {
         scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor).isActive = true
         scrollView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor).isActive = true
         
+        currentHeight = setupImage(currentObjectHeight: currentHeight, scrollView: scrollView)
         currentHeight = setupTitle(currentObjectHeight: currentHeight, scrollView: scrollView)
         currentHeight = createSummary(currentObjectHeight: currentHeight, scrollView: scrollView)
         currentHeight = createServingsAndTime(currentObjectHeight: currentHeight, scrollView: scrollView)
@@ -106,6 +82,30 @@ class DetailedRecipe: UIViewController {
         self.view.bringSubviewToFront(scrollView)
 
     }
+    
+    /// Sets up the title and image at the top of page
+    /// - Returns: The height that the title and image take up so the area to place the next component can be determined
+    func setupImage(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
+        //add recipe image
+        let theImageFrame = CGRect(x: view.frame.midX - (view.frame.maxX)/2, y: view.frame.minY, width: view.frame.maxX, height: view.frame.maxY/2)
+
+        let imageView = UIImageView(frame: theImageFrame)
+        imageView.image = image
+        imageView.image = image.resizeTopAlignedToFill(newWidth: imageView.frame.width)
+        imageView.contentMode = .top
+        scrollView.addSubview(imageView)
+        
+//        imageView.translatesAutoresizingMaskIntoConstraints = false
+//        imageView.widthAnchor.constraint(equalTo: view.safeAreaLayoutGuide.widthAnchor, multiplier: 1.0).isActive = true
+//        imageView.heightAnchor.constraint(equalTo: view.safeAreaLayoutGuide.heightAnchor, multiplier: imageView.image!.size.height/imageView.image!.size.width).isActive = true
+//        imageView.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
+//        imageView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 10).isActive = true
+
+        self.view.sendSubviewToBack(imageView)
+        return currentObjectHeight + imageView.frame.height
+
+    }
+    
     
     func setupTitle(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
         let theTextFrame = CGRect(x: 10, y: currentObjectHeight, width: view.frame.width - 20, height: 50)
