@@ -17,6 +17,8 @@ class ViewModel {
 struct LocationPickerView: View {
 //    @Environment(\.dismiss) var dismiss
     @Environment(\.presentationMode) var presentationMode
+//    @State var showModal: Bool
+//    @Environment (\.modalMode) var modalMode // << extract modalMode
     
     @State var selectedState = UserDefaults.standard.string(forKey: "currentState") ?? "Alaska"
     
@@ -25,7 +27,7 @@ struct LocationPickerView: View {
     var body: some View {
         
         
-        Text("Choose your state:").font(.title).foregroundColor(Color.black)
+        Text("Choose your state:").font(.title)
         
         
         Picker("State Selector", selection: $selectedState) {
@@ -36,11 +38,16 @@ struct LocationPickerView: View {
         }
         .pickerStyle(.wheel)
         
-        Text("Current state: **\(selectedState)**").font(.title2).foregroundColor(Color.black)
+        Text("Current state: **\(selectedState)**").font(.title2)
         
         Button("Press to confirm") {
+            print("closing state picker")
             vm.self.closeAction(selectedState)
+//            FoodInfo.sharedInstance.currentState = selectedState
+//            print("new state in location view \(FoodInfo.sharedInstance.currentState)")
+//            self.modalMode.wrappedValue = false // << close modal
             presentationMode.wrappedValue.dismiss()
+
         }
         .font(.title3)
         .padding()

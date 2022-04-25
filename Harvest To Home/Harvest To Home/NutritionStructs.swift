@@ -161,4 +161,9 @@ struct DisplayNutrient: Decodable {
     let value: Float
 }
 
-
+struct DetailedFoodNutrient: Decodable {
+    let nutrient: String
+    let nutrientUnit: String
+    let nutrientValue: String
+    let nutrientPercent: Double
+}

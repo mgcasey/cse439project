@@ -68,7 +68,7 @@ class SettingsListVC: UIViewController, UITableViewDataSource, UITableViewDelega
     ///   - tableView: tableview
     ///   - indexPath: index path
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        
+        settingTableView.deselectRow(at: indexPath, animated: true)
         let setting = settingsList[indexPath.row]
         
         switch setting {

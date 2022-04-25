@@ -13,12 +13,10 @@ class DetailedFood: UIViewController {
     var dFoodName: String = "default food"
     var dFoodImage: UIImage = UIImage(named: "defaultFood")!
     var dNutrient: String = "default nutrient"
-    var dSearchNutrientArray: [SearchNutrient] = []
-    var dNutrientList: [String] = []
-    var dNutrientValueList: [String] = []
-    var dNutrientUnitList: [String] = []
-    var dDailyValPercentAray: [Double] = []
     let testVal: Double = 0.5
+    var foodNutrientsInfo: [DetailedFoodNutrient] = []
+
+   
     
     
     var nutrientTableView = UITableView()
@@ -63,11 +61,6 @@ class DetailedFood: UIViewController {
         
         let nutrientsTestView = UITextView()
         nutrientsTestView.text = "hi im a test"
-        print("here are nutrients: \(dNutrientList)")
-        print("here are all search nutrients: \(dSearchNutrientArray)")
-        print("here are nutrient values: \(dNutrientValueList)")
-        print("here are nutrient units: \(dNutrientUnitList)")
-
     }
  
     override func viewWillAppear(_ animated: Bool) {
@@ -92,14 +85,15 @@ class DetailedFood: UIViewController {
 
 extension DetailedFood: UITableViewDelegate, UITableViewDataSource{
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return dNutrientList.count
+        return foodNutrientsInfo.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
         let cell = tableView.dequeueReusableCell(withIdentifier: "NutrientCell") as! NutrientCell
-        cell.setBarAndLabels(name: dNutrientList[indexPath.row], valPercentage: dDailyValPercentAray[indexPath.row], unitValues: dNutrientUnitList[indexPath.row], dailyValues: dNutrientValueList[indexPath.row])
-        print("set bar and labels")
+        
+        cell.setBarAndLabels(name: foodNutrientsInfo[indexPath.row].nutrient, valPercentage: foodNutrientsInfo[indexPath.row].nutrientPercent, unitValues: foodNutrientsInfo[indexPath.row].nutrientUnit, dailyValues: foodNutrientsInfo[indexPath.row].nutrientValue)
+//        print("set bar and labels")
 
         return cell
     }

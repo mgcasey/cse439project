@@ -30,16 +30,25 @@ class DetailedSetting: UIViewController {
 
         if let bodyText2 = bodyText2 {
             let body = bodyText + bodyText2
-            let attributedString = NSMutableAttributedString(string: body)
+            
+            let attributes = [NSAttributedString.Key.font: UIFont.preferredFont(forTextStyle: .body)]
+            
+            let attributedString = NSMutableAttributedString(string: body, attributes: attributes)
+            
             guard let url = url else {
                 return
             }
             attributedString.addAttribute(.link, value: url, range: NSRange(location: bodyText.count, length: bodyText2.count))
+            
             settingsTextView.attributedText = attributedString
+            settingsTextView.textColor = .label
+            
             settingsTextView.linkTextAttributes = [
                 .foregroundColor: UIColor.blue,
-                .underlineStyle: NSUnderlineStyle.single.isEmpty
+                .underlineStyle: NSUnderlineStyle.single.isEmpty,
+                .font: UIFont.preferredFont(forTextStyle: .body)
             ]
+                    
             
 //            settingsTextView.text = "test"
 
