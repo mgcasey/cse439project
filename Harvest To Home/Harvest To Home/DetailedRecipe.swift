@@ -130,7 +130,7 @@ class DetailedRecipe: UIViewController {
         if let summary = recipeDetailsData?.summary {
             let textFrame = CGRect(x: 10, y: currentObjectHeight, width: scrollView.frame.width - 20, height: 30)
             let textView = UITextView(frame: textFrame)
-            textView.text = filterSummaryText(summaryText: summary)
+            textView.text = filterSummaryText(summaryText: summary).htmlToString
             textView.font?.withSize(16)
             textView.isUserInteractionEnabled = false
             textView.isEditable = false
@@ -325,4 +325,16 @@ class DetailedRecipe: UIViewController {
     }
 }
 
-
+extension String {
+    var htmlToAttributedString: NSAttributedString? {
+        guard let data = data(using: .utf8) else { return nil }
+        do {
+            return try NSAttributedString(data: data, options: [.documentType: NSAttributedString.DocumentType.html, .characterEncoding:String.Encoding.utf8.rawValue], documentAttributes: nil)
+        } catch {
+            return nil
+        }
+    }
+    var htmlToString: String {
+        return htmlToAttributedString?.string ?? ""
+    }
+}
