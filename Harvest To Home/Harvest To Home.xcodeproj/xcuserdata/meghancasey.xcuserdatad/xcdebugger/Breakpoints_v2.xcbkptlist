@@ -142,8 +142,8 @@
             filePath = "Harvest To Home/RecipeListVC.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "39"
-            endingLineNumber = "39"
+            startingLineNumber = "43"
+            endingLineNumber = "43"
             landmarkName = "viewDidLoad()"
             landmarkType = "7">
          </BreakpointContent>
@@ -158,8 +158,8 @@
             filePath = "Harvest To Home/RecipeListVC.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "41"
-            endingLineNumber = "41"
+            startingLineNumber = "45"
+            endingLineNumber = "45"
             landmarkName = "viewDidLoad()"
             landmarkType = "7">
          </BreakpointContent>
@@ -174,10 +174,102 @@
             filePath = "Harvest To Home/RecipeListVC.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "27"
-            endingLineNumber = "27"
-            landmarkName = "viewDidLoad()"
-            landmarkType = "7">
+            startingLineNumber = "28"
+            endingLineNumber = "28"
+            landmarkName = "RecipeListVC"
+            landmarkType = "3">
+            <Locations>
+               <Location
+                  uuid = "9229A1DF-F2A6-4E1A-81FA-FDC4D5A427AA - 13624a6ff58a5afb"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Harvest_To_Home.RecipeListVC.spinner.getter : Swift.Optional&lt;__C.UIActivityIndicatorView&gt;"
+                  moduleName = "Harvest To Home"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/meghancasey/Documents/Michael%20Casey&apos;s%20Docs/CS/CSE439/final-project-aroracaseylinsteinmeyer/Harvest%20To%20Home/Harvest%20To%20Home/RecipeListVC.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "28"
+                  endingLineNumber = "28"
+                  offsetFromSymbolStart = "20">
+               </Location>
+               <Location
+                  uuid = "9229A1DF-F2A6-4E1A-81FA-FDC4D5A427AA - 64877c56754cfee7"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Harvest_To_Home.RecipeListVC.spinner.setter : Swift.Optional&lt;__C.UIActivityIndicatorView&gt;"
+                  moduleName = "Harvest To Home"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/meghancasey/Documents/Michael%20Casey&apos;s%20Docs/CS/CSE439/final-project-aroracaseylinsteinmeyer/Harvest%20To%20Home/Harvest%20To%20Home/RecipeListVC.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "28"
+                  endingLineNumber = "28"
+                  offsetFromSymbolStart = "108">
+               </Location>
+               <Location
+                  uuid = "9229A1DF-F2A6-4E1A-81FA-FDC4D5A427AA - 994c8aa14f1cd52"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Harvest_To_Home.RecipeListVC.spinner.modify : Swift.Optional&lt;__C.UIActivityIndicatorView&gt;"
+                  moduleName = "Harvest To Home"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/meghancasey/Documents/Michael%20Casey&apos;s%20Docs/CS/CSE439/final-project-aroracaseylinsteinmeyer/Harvest%20To%20Home/Harvest%20To%20Home/RecipeListVC.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "0"
+                  endingLineNumber = "0"
+                  offsetFromSymbolStart = "48">
+               </Location>
+               <Location
+                  uuid = "9229A1DF-F2A6-4E1A-81FA-FDC4D5A427AA - bfdeb402c1c12ac8"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Harvest_To_Home.RecipeListVC.spinner.modify : Swift.Optional&lt;__C.UIActivityIndicatorView&gt; with unmangled suffix &quot;.resume.0&quot;"
+                  moduleName = "Harvest To Home"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/meghancasey/Documents/Michael%20Casey&apos;s%20Docs/CS/CSE439/final-project-aroracaseylinsteinmeyer/Harvest%20To%20Home/Harvest%20To%20Home/RecipeListVC.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "28"
+                  endingLineNumber = "28"
+                  offsetFromSymbolStart = "28">
+               </Location>
+               <Location
+                  uuid = "9229A1DF-F2A6-4E1A-81FA-FDC4D5A427AA - 9ba420578416b36c"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Harvest_To_Home.RecipeListVC.init(nibName: Swift.Optional&lt;Swift.String&gt;, bundle: Swift.Optional&lt;__C.NSBundle&gt;) -&gt; Harvest_To_Home.RecipeListVC"
+                  moduleName = "Harvest To Home"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/meghancasey/Documents/Michael%20Casey&apos;s%20Docs/CS/CSE439/final-project-aroracaseylinsteinmeyer/Harvest%20To%20Home/Harvest%20To%20Home/RecipeListVC.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "28"
+                  endingLineNumber = "28"
+                  offsetFromSymbolStart = "772">
+               </Location>
+               <Location
+                  uuid = "9229A1DF-F2A6-4E1A-81FA-FDC4D5A427AA - e9a4ddbb82a92a17"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Harvest_To_Home.RecipeListVC.init(coder: __C.NSCoder) -&gt; Swift.Optional&lt;Harvest_To_Home.RecipeListVC&gt;"
+                  moduleName = "Harvest To Home"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/meghancasey/Documents/Michael%20Casey&apos;s%20Docs/CS/CSE439/final-project-aroracaseylinsteinmeyer/Harvest%20To%20Home/Harvest%20To%20Home/RecipeListVC.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "28"
+                  endingLineNumber = "28"
+                  offsetFromSymbolStart = "748">
+               </Location>
+            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -190,8 +282,8 @@
             filePath = "Harvest To Home/RecipeListVC.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "70"
-            endingLineNumber = "70"
+            startingLineNumber = "79"
+            endingLineNumber = "79"
             landmarkName = "viewWillAppear(_:)"
             landmarkType = "7">
          </BreakpointContent>
@@ -206,8 +298,8 @@
             filePath = "Harvest To Home/RecipeListVC.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "82"
-            endingLineNumber = "82"
+            startingLineNumber = "91"
+            endingLineNumber = "91"
             landmarkName = "viewWillAppear(_:)"
             landmarkType = "7">
          </BreakpointContent>
@@ -222,10 +314,10 @@
             filePath = "Harvest To Home/RecipeListVC.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "84"
-            endingLineNumber = "84"
-            landmarkName = "RecipeListVC"
-            landmarkType = "3">
+            startingLineNumber = "93"
+            endingLineNumber = "93"
+            landmarkName = "viewWillAppear(_:)"
+            landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -238,8 +330,8 @@
             filePath = "Harvest To Home/RecipeListVC.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "58"
-            endingLineNumber = "58"
+            startingLineNumber = "67"
+            endingLineNumber = "67"
             landmarkName = "viewDidLoad()"
             landmarkType = "7">
          </BreakpointContent>
@@ -254,9 +346,9 @@
             filePath = "Harvest To Home/RecipeListVC.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "61"
-            endingLineNumber = "61"
-            landmarkName = "viewWillAppear(_:)"
+            startingLineNumber = "70"
+            endingLineNumber = "70"
+            landmarkName = "viewDidLoad()"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
@@ -270,9 +362,9 @@
             filePath = "Harvest To Home/RecipeListVC.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "62"
-            endingLineNumber = "62"
-            landmarkName = "viewWillAppear(_:)"
+            startingLineNumber = "71"
+            endingLineNumber = "71"
+            landmarkName = "viewDidLoad()"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
@@ -286,42 +378,10 @@
             filePath = "Harvest To Home/RecipeListVC.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "94"
-            endingLineNumber = "94"
+            startingLineNumber = "103"
+            endingLineNumber = "103"
             landmarkName = "RecipeListVC"
             landmarkType = "3">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
-            uuid = "402C02FA-43C6-4763-8778-94C8D1A8B87F"
-            shouldBeEnabled = "No"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "Harvest To Home/RecipeListVC.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "95"
-            endingLineNumber = "95"
-            landmarkName = "tableView(_:cellForRowAt:)"
-            landmarkType = "7">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
-            uuid = "43F62B4B-A85C-47A1-8102-82BF0CAA71A9"
-            shouldBeEnabled = "No"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "Harvest To Home/RecipeListVC.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "97"
-            endingLineNumber = "97"
-            landmarkName = "tableView(_:cellForRowAt:)"
-            landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -350,8 +410,8 @@
             filePath = "Harvest To Home/RecipeListVC.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "43"
-            endingLineNumber = "43"
+            startingLineNumber = "48"
+            endingLineNumber = "48"
             landmarkName = "viewDidLoad()"
             landmarkType = "7">
          </BreakpointContent>
@@ -366,8 +426,8 @@
             filePath = "Harvest To Home/RecipeListVC.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "46"
-            endingLineNumber = "46"
+            startingLineNumber = "55"
+            endingLineNumber = "55"
             landmarkName = "viewDidLoad()"
             landmarkType = "7">
          </BreakpointContent>
@@ -382,25 +442,9 @@
             filePath = "Harvest To Home/RecipeListVC.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "53"
-            endingLineNumber = "53"
+            startingLineNumber = "62"
+            endingLineNumber = "62"
             landmarkName = "viewDidLoad()"
-            landmarkType = "7">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
-            uuid = "DF09CE75-76D3-4A2A-A3DA-3CE2F65AD83F"
-            shouldBeEnabled = "No"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "Harvest To Home/RecipeListVC.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "98"
-            endingLineNumber = "98"
-            landmarkName = "tableView(_:cellForRowAt:)"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>

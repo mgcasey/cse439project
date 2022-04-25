@@ -210,6 +210,27 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     // MARK: View Population Methods
     
     
+    /// This function sets the foods in season variable once the state has been set.
+    func setFoodsInSeason(completion: @escaping (_ success: Bool) -> Void) {
+        self.spinner.hidesWhenStopped = true
+        self.spinner.center = CGPoint(x:self.view.bounds.size.width/2.0,y: self.view.bounds.size.height/2.0);
+
+        self.spinner.startAnimating()
+            self.firebaseFunctions.getFoodsInSeason(forState: self.state, currentMonth: self.currentMonth, completion: {foods in
+                self.foodsInSeason = foods
+                FoodInfo.sharedInstance.foodsInSeason = foods
+                if self.foodsInSeason.isEmpty {
+                    self.noFoodsInSeasonError(view: self)
+                    completion(false)
+                } else {
+                    print("completed")
+                    completion(true)
+                }
+            })
+
+        
+    }
+    
     /// Updates the UI and VC's state variables based on the state selected in the picker view
     /// - Parameter state: State selected in the picker view
     func updateStateData(forState state:String) {
@@ -231,31 +252,27 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     }
     
     
-    /// This function sets the foods in season variable once the state has been set.
-    func setFoodsInSeason(completion: @escaping (_ success: Bool) -> Void) {
-        print("SETTING FOOOOOOOODS")
-        self.spinner.hidesWhenStopped = true
-        self.spinner.center = CGPoint(x:self.view.bounds.size.width/2.0,y: self.view.bounds.size.height/2.0);
-
-        self.spinner.startAnimating()
-//        DispatchQueue.global(qos: .userInitiated).async { [self] in
-            self.firebaseFunctions.getFoodsInSeason(forState: self.state, currentMonth: self.currentMonth, completion: {foods in
-                self.foodsInSeason = foods
-                FoodInfo.sharedInstance.foodsInSeason = foods
-                if self.foodsInSeason.isEmpty {
-                    self.noFoodsInSeasonError(view: self)
-                    completion(false)
-                } else {
-                    print("completed")
-                    completion(true)
-                }
-            })
-//            DispatchQueue.main.async {
-//                self.spinner.stopAnimating()
-//
-//            }
-//        }
-        
+    /// Updates the UI and VC's state variables based on the state selected in the picker view
+    /// - Parameter state: State selected in the picker view
+    func updateMonthData(forMonth month:String) {
+        let defaults = UserDefaults.standard
+        defaults.set(month, forKey:"currentMonth")
+        self.currentMonth = months.firstIndex(of: month)!+1
+        self.currentMonthButton.setTitle(month, for: .normal)
+        FoodInfo.sharedInstance.currentMonth = months.firstIndex(of: month)!+1
+        self.setFoodsInSeason(completion: { success in
+            
+            if success {
+                print("setting was successful")
+                self.foodTableView.reloadData()
+                self.spinner.stopAnimating()
+            } else {
+                print("setting was not successful")
+                self.foodTableView.reloadData()
+                self.spinner.stopAnimating()
+            }
+            
+        })
     }
     
     // MARK: Table View Methods
@@ -342,7 +359,6 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     /// UserDefaults as well as set `self.state` with the updated state.
     @objc func presentTutorialView(completion: @escaping (_ success: Bool) -> Void) {
         let bridge = ViewModel()
-//        let statePickerView = UIHostingController(rootView: LocationPickerView(vm: bridge))
         let tutorialView = UIHostingController(rootView: ParentModalTest(vm: bridge))
         
 
@@ -351,35 +367,9 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
         tutorialView.rootView.vm.closeAction = { finish in
             completion(true)
 
-//            self.presentLocationPickerView()
         }
     }
-    
-//    func finishTutorial() {
-////        let secondsToDelay = 1.5
-//            DispatchQueue.main.asyncAfter(deadline: .now() + secondsToDelay) {
-//               print("This message is delayed")
-//               // Put any code you want to be delayed here
-//                print("closing \(statePickerView.rootView.vm.closeAction)")
-//        //        statePickerView.rootView.vm.closeAction = { state in
-//                    print("in state setting return")
-//                let defaults = UserDefaults.standard
-//                defaults.set(FoodInfo.sharedInstance.currentState, forKey:"currentState")
-//                self.state = FoodInfo.sharedInstance.currentState
-//                self.currentStateButton.setTitle(self.state, for: .normal)
-//        //            FoodInfo.sharedInstance.currentState = state
-//                self.setFoodsInSeason(completion: { success in
-//                    if success {
-//                        self.foodTableView.reloadData()
-//                        self.spinner.stopAnimating()
-//                    } else {
-//                        self.foodTableView.reloadData()
-//                        self.spinner.stopAnimating()
-//                    }
-//                    
-//                })
-//            }
-//    }
+
     
     // MARK: Location Picker Method
     /// This function presents the SwiftUI view LocationPickerView so that the user can select the state for which they want
@@ -389,10 +379,8 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
         let bridge = ViewModel()
         print("PICKING STATE")
         let statePickerView = UIHostingController(rootView: LocationPickerView(vm: bridge))
-//        let statePickerView = UIHostingController(rootView: ParentModalTest(vm: bridge))
         statePickerView.rootView.vm.closeAction = { state in
-            
-            
+
             self.updateStateData(forState: state)
 
         }
@@ -409,24 +397,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
         let monthPickerView = UIHostingController(rootView: MonthPickerView(vm: bridge))
         monthPickerView.rootView.vm.closeAction = { month in
 
-            let defaults = UserDefaults.standard
-            defaults.set(month, forKey:"currentMonth")
-            self.currentMonth = months.firstIndex(of: month)!+1
-            self.currentMonthButton.setTitle(month, for: .normal)
-            FoodInfo.sharedInstance.currentMonth = months.firstIndex(of: month)!+1
-            self.setFoodsInSeason(completion: { success in
-                
-                if success {
-                    print("setting was successful")
-                    self.foodTableView.reloadData()
-                    self.spinner.stopAnimating()
-                } else {
-                    print("setting was not successful")
-                    self.foodTableView.reloadData()
-                    self.spinner.stopAnimating()
-                }
-                
-            })
+            self.updateMonthData(forMonth: month)
         }
         self.present(monthPickerView, animated: true, completion: nil)
     }
