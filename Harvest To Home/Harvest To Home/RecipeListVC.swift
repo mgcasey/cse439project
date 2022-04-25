@@ -54,14 +54,13 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         DispatchQueue.global(qos: .userInitiated).async {
 
             self.recipesData = self.recipeAPIFunctions.fetchRecipesData(forFoodsInSeason: self.foodsInSeason, numberOfRecipes: 10)
-            
-            
-            
             self.cacheRecipeImages()
             DispatchQueue.main.async {
                 
-                if self.recipesData == nil {
+                
+                guard self.recipesData != nil else {
                     self.failedToFetchDataError(view: self)
+                    return
                 }
                 
                 self.recipeTableView.reloadData()
@@ -94,6 +93,12 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
                 self.recipesData = self.recipeAPIFunctions.fetchRecipesData(forFoodsInSeason: self.foodsInSeason, numberOfRecipes: 10)
                 self.cacheRecipeImages()
                 DispatchQueue.main.async {
+                    
+                    guard self.recipesData != nil else {
+                        self.failedToFetchDataError(view: self)
+                        return
+                    }
+                    
                     self.recipeTableView.reloadData()
                     self.spinner.stopAnimating()
                 }
@@ -126,12 +131,18 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
                         self.recipesData = self.recipeAPIFunctions.fetchRecipesData(forFoodsInSeason: self.foodsInSeason, numberOfRecipes: 10)
                         self.cacheRecipeImages()
                         DispatchQueue.main.async {
+                            
+                            guard self.recipesData != nil else {
+                                self.failedToFetchDataError(view: self)
+                                return
+                            }
+                            
                             self.recipeTableView.reloadData()
                             self.spinner.stopAnimating()
                         }
                     }
                 } else {
-                    self.failedToFetchDataError(view: self)
+                    self.couldNotFindLocationError(view: self)
                     print("setting was not successful")
                 }
 
