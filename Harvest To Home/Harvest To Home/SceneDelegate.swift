@@ -64,22 +64,35 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 extension SceneDelegate {
     
     func handleURL(url: URL) {
-//        guard let recipe = recipeData?.first(where: { $0.widgetURL == url }) else {
-//            let message = "Sorry, we can't find the recipe named \'\(url.host?.removingPercentEncoding ?? "")\'"
-//            let alertController = UIAlertController(title: "Recipe Not Found", message: message, preferredStyle: .alert)
-//            let okAction = UIAlertAction(title: "OK", style: UIAlertAction.Style.default, handler: nil)
-//            alertController.addAction(okAction)
-//
-//            window?.rootViewController?.present(alertController, animated: true, completion: nil)
-//
-//            return
-//        }
-//        
-//        if let nc = window?.rootViewController?.children.first?.children.first as? UINavigationController {
-//            nc.pushViewController(HostingController(rootView: DetailRecipeView(recipe: recipe)), animated: true)
-//        } else {
-//            window?.rootViewController?.present(HostingController(rootView: DetailRecipeView(recipe: recipe)), animated: true, completion: nil)
-//        }
+        guard let recipe = FoodInfo.sharedInstance.widgetRecipe else {
+            let message = "Sorry, we can't find the recipe named \'\(url.host?.removingPercentEncoding ?? "")\'"
+            let alertController = UIAlertController(title: "Recipe Not Found", message: message, preferredStyle: .alert)
+            let okAction = UIAlertAction(title: "OK", style: UIAlertAction.Style.default, handler: nil)
+            alertController.addAction(okAction)
+
+            window?.rootViewController?.present(alertController, animated: true, completion: nil)
+
+            return
+        }
+        
+        
+        
+        if let nc = window?.rootViewController?.children.first?.children.first as? UINavigationController {
+            let detailedRecipe = DetailedRecipe()
+            detailedRecipe.name = recipe.recipeDetails?.title ?? "Recipe Title"
+            detailedRecipe.image = recipe.image
+            detailedRecipe.recipeId = recipe.recipeDetails?.id ?? 0
+            nc.pushViewController(detailedRecipe, animated: true)
+
+
+        } else {
+            let detailedRecipe = DetailedRecipe()
+            detailedRecipe.name = recipe.recipeDetails?.title ?? "Recipe Title"
+            detailedRecipe.image = recipe.image
+            detailedRecipe.recipeId = recipe.recipeDetails?.id ?? 0
+            
+            window?.rootViewController?.present(detailedRecipe, animated: true, completion: nil)
+        }
     }
     
 }

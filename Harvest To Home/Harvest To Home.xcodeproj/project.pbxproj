@@ -14,6 +14,7 @@
 		47A5FD1A27C6C95E008F1FB4 /* FoodListVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47A5FD1927C6C95D008F1FB4 /* FoodListVC.swift */; };
 		47A5FD2027C6CCAE008F1FB4 /* FoodCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47A5FD1F27C6CCAE008F1FB4 /* FoodCell.swift */; };
 		47D38AC727F14D3F003E0EBC /* NutrientCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47D38AC627F14D3F003E0EBC /* NutrientCell.swift */; };
+		7F00C19928188862007D8D58 /* FoodInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FA4EBDE27F23877006F73DF /* FoodInfo.swift */; };
 		7F144BD3280E373000A5A704 /* RecipeAPIFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FC20C96280E32800068F4CC /* RecipeAPIFunctions.swift */; };
 		7F144BD4280E373000A5A704 /* RecipeAPIFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FC20C96280E32800068F4CC /* RecipeAPIFunctions.swift */; };
 		7F19FDAE280754A800D495A1 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 7F7CB7C327F75430008F9D4D /* GoogleService-Info.plist */; };
@@ -521,6 +522,7 @@
 				7FC20C95280E2E6F0068F4CC /* APIKeys.swift in Sources */,
 				7FC20C98280E32800068F4CC /* RecipeAPIFunctions.swift in Sources */,
 				7F6AD10228062638002F1A50 /* SeasonalFoodsExtension.swift in Sources */,
+				7F00C19928188862007D8D58 /* FoodInfo.swift in Sources */,
 				7F54D05D280C9D7000CF12B7 /* FirebaseStructs.swift in Sources */,
 				7F54D059280B297400CF12B7 /* StatesForWidgetExtension.swift in Sources */,
 				7FC20C91280E2DE00068F4CC /* RecipeStructs.swift in Sources */,

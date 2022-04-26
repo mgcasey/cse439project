@@ -104,6 +104,11 @@ struct Provider: IntentTimelineProvider {
 
                         Provider.hasFetchedSeasonalFoodData = true
                         Provider.recipeDeepLink = URL(string: "recipe://\((Provider.randomRecipe[0].title ).addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? (Provider.randomRecipe[0].title ).filter { $0.isWhitespace })")
+                        
+//                        FoodInfo.sharedInstance.widgetRecipe = RecipeForWidget(apiResults: Provider.randomRecipe[0], image: recipeImage, recipeDetails: details, deeplink: Provider.recipeDeepLink)
+                        
+//                        let defaults = UserDefaults.standard
+//                        defaults.set(recipe, forKey:"RecipeForWidget")
 
                         let entries = [SimpleEntry(date: now, configuration: configuration, state: state, foods: foods, recipes: Provider.randomRecipe, recipeImage: recipeImage, recipeDetails: details, recipeDeepLink: Provider.recipeDeepLink)]
 

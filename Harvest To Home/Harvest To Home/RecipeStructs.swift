@@ -130,4 +130,11 @@ struct Temperature: Decodable {
 }
 
 
+public struct RecipeForWidget {
+    let apiResults: RecipeAPIResults?
+    let image: UIImage
+    let recipeDetails: RecipeDetails?
+    let deeplink: URL?
+}
+
 
