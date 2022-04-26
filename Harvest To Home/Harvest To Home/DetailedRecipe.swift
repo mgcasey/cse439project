@@ -19,6 +19,10 @@ class DetailedRecipe: UIViewController {
     var recipeToCopy: [String] = []
     let blankString = ""
     
+    let headerFont = UIFont.systemFont(ofSize: 24, weight: UIFont.Weight.bold)
+    let subheadFont = UIFont.systemFont(ofSize: 20, weight: UIFont.Weight.bold)
+    let bodyFont = UIFont.systemFont(ofSize: 16, weight: UIFont.Weight.light)
+    
     @IBOutlet weak var recipeTitle: UILabel!
     @IBOutlet weak var recipeImage: UIImageView!
     @IBOutlet weak var recipeInstructions: UITextView!
@@ -38,8 +42,8 @@ class DetailedRecipe: UIViewController {
                 if self.recipeDetailsData == nil {
                     self.failedToFetchDataError(view: self)
                 }
-                
-                let currentHeight: CGFloat = 0
+                let navBarHeight = self.navigationController?.navigationBar.frame.maxY
+                let currentHeight: CGFloat = navBarHeight ?? 44
                 self.setupDetailedRecipeInfo(currentObjectHeight: currentHeight)
             }
         }
@@ -94,33 +98,41 @@ class DetailedRecipe: UIViewController {
         imageView.image = image.resizeTopAlignedToFill(newWidth: imageView.frame.width)
         imageView.contentMode = .top
         scrollView.addSubview(imageView)
-        
-//        imageView.translatesAutoresizingMaskIntoConstraints = false
-//        imageView.widthAnchor.constraint(equalTo: view.safeAreaLayoutGuide.widthAnchor, multiplier: 1.0).isActive = true
-//        imageView.heightAnchor.constraint(equalTo: view.safeAreaLayoutGuide.heightAnchor, multiplier: imageView.image!.size.height/imageView.image!.size.width).isActive = true
-//        imageView.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
-//        imageView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 10).isActive = true
 
         self.view.sendSubviewToBack(imageView)
         return currentObjectHeight + imageView.frame.height
 
     }
     
-    
     func setupTitle(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
-        let theTextFrame = CGRect(x: 10, y: currentObjectHeight, width: view.frame.width - 20, height: 50)
-        let textView = UILabel(frame: theTextFrame)
+//        let theTextFrame = CGRect(x: 10, y: currentObjectHeight - 100, width: view.frame.width - 20, height: 50)
+//        let textView = UILabel(frame: theTextFrame)
+//        textView.text = name
+//        scrollView.addSubview(textView)
+//
+//        textView.textAlignment = .center
+//        textView.font = headerFont
+//        textView.numberOfLines = 2
+//        textView.lineBreakMode = .byWordWrapping
+//        return currentObjectHeight + textView.frame.height
+
+        let textView = UILabel()
         textView.text = name
         scrollView.addSubview(textView)
-        
+
         textView.textAlignment = .center
-        textView.font = UIFont(name: "San Fransisco Bold", size: 24)
-        textView.numberOfLines = 2
+        textView.font = headerFont
         textView.lineBreakMode = .byWordWrapping
-        return currentObjectHeight + textView.frame.height
+        textView.numberOfLines = 0
+
+        textView.translatesAutoresizingMaskIntoConstraints = false
+        textView.topAnchor.constraint(equalTo: scrollView.topAnchor, constant: currentObjectHeight - 150).isActive = true
+        textView.widthAnchor.constraint(equalTo: view.widthAnchor, constant: -20).isActive = true
+        textView.centerXAnchor.constraint(equalTo: view.centerXAnchor, constant: 10).isActive = true
+        textView.leadingAnchor.constraint(equalTo: view.leadingAnchor).isActive = true
+
+        return currentObjectHeight + textView.frame.height - 120
     }
-    
-    
     /// Adds the summary component to the page
     /// - Parameters:
     ///   - currentObjectHeight: The height that the current components take up so the place to put the next component can be determined
@@ -131,7 +143,7 @@ class DetailedRecipe: UIViewController {
             let textFrame = CGRect(x: 10, y: currentObjectHeight, width: scrollView.frame.width - 20, height: 30)
             let textView = UITextView(frame: textFrame)
             textView.text = filterSummaryText(summaryText: summary).htmlToString
-            textView.font?.withSize(16)
+            textView.font = bodyFont
             textView.isUserInteractionEnabled = false
             textView.isEditable = false
             textView.textContainer.lineBreakMode = .byWordWrapping
@@ -172,7 +184,7 @@ class DetailedRecipe: UIViewController {
             let textFrame = CGRect(x: 50, y: currentObjectHeight, width: (scrollView.frame.width - 80)/2, height: 30)
             let textView = UITextView(frame: textFrame)
             textView.text = "\(minutes) minutes"
-            textView.font?.withSize(14)
+            textView.font = bodyFont
             textView.isUserInteractionEnabled = false
             textView.isEditable = false
             textView.textContainer.lineBreakMode = .byWordWrapping
@@ -194,7 +206,7 @@ class DetailedRecipe: UIViewController {
             let textFrame2 = CGRect(x: (scrollView.frame.width - 80)/2 + 50, y: currentObjectHeight, width: (scrollView.frame.width - 60)/2, height: 30)
             let textView2 = UITextView(frame: textFrame2)
             textView2.text = "\(servings) servings"
-            textView2.font?.withSize(14)
+            textView2.font = bodyFont
             textView2.isUserInteractionEnabled = false
             textView2.isEditable = false
             textView2.textContainer.lineBreakMode = .byWordWrapping
@@ -217,7 +229,7 @@ class DetailedRecipe: UIViewController {
         let labelFrame = CGRect(x: 10, y: currentObjectHeight + 10, width: scrollView.frame.width - 20, height: 30)
         let labelTextView = UITextView(frame: labelFrame)
         labelTextView.text = labelText
-        labelTextView.font = UIFont.boldSystemFont(ofSize: 16)
+        labelTextView.font = subheadFont
         labelTextView.isScrollEnabled = false
         labelTextView.isUserInteractionEnabled = true
         labelTextView.isEditable = false
@@ -258,7 +270,7 @@ class DetailedRecipe: UIViewController {
                         textView.text = "\(ingredient.name ?? emptyString)"
                     }
                     recipeToCopy.append("\(textView.text ?? blankString)")
-                    textView.font?.withSize(14)
+                    textView.font = bodyFont
                     textView.translatesAutoresizingMaskIntoConstraints = true
                     textView.sizeToFit()
                     textView.isScrollEnabled = false
@@ -293,7 +305,7 @@ class DetailedRecipe: UIViewController {
                     textView.text = "\(step.number). \(step.step)"
                     recipeToCopy.append("\(textView.text ?? blankString)")
 
-                    textView.font?.withSize(14)
+                    textView.font = bodyFont
                     textView.translatesAutoresizingMaskIntoConstraints = true
                     textView.sizeToFit()
                     textView.isScrollEnabled = false
@@ -311,7 +323,7 @@ class DetailedRecipe: UIViewController {
                 textView.text = "\(instructions)"
                 recipeToCopy.append("\(textView.text ?? blankString)")
                 
-                textView.font?.withSize(14)
+                textView.font = bodyFont
                 textView.translatesAutoresizingMaskIntoConstraints = true
                 textView.sizeToFit()
                 textView.isScrollEnabled = false
