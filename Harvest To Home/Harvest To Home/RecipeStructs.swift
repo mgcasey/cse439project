@@ -23,7 +23,7 @@ class RecipeforStoryboard {
     
 }
 
-struct RecipeAPIResults: Decodable {
+struct RecipeAPIResults: Codable {
     let title: String
     let id: Int
     let image: String
@@ -31,13 +31,13 @@ struct RecipeAPIResults: Decodable {
     let usedIngredientCount: Int
 }
 
-struct Recipe: Decodable {
+struct Recipe: Codable {
     let title: String
     let usedIngredients: [Ingredient]
     let usedIngredientCount: Int
 }
 
-struct RecipeDetails: Decodable, Equatable {
+struct RecipeDetails: Codable, Equatable {
     let id: Int
     let title: String
     let image: String
@@ -80,7 +80,7 @@ struct RecipeDetails: Decodable, Equatable {
     }
 }
 
-struct Ingredient: Decodable {
+struct Ingredient: Codable {
     let aisle: String?
     let amount: Float?
     let id: Int?
@@ -95,44 +95,45 @@ struct Ingredient: Decodable {
     let measures: measurement?
 }
 
-struct measurement: Decodable {
+struct measurement: Codable {
     let us: measurementDetails 
 }
 
-struct measurementDetails: Decodable {
+struct measurementDetails: Codable {
     let amount: Float
     let unitLong: String
     let unitShort: String
 }
 
-struct AnalyzedInstructions: Decodable {
+struct AnalyzedInstructions: Codable {
     let name: String
     let steps: [InstructionStep]?
 }
 
-struct InstructionStep: Decodable {
+struct InstructionStep: Codable {
     let equipment: [Equipment]?
     let ingredients: [Ingredient]?
     let number: Int
     let step: String
 }
 
-struct Equipment: Decodable {
+struct Equipment: Codable {
     let id: Int
     let image: String?
     let name: String
     let temperature: Temperature?
 }
 
-struct Temperature: Decodable {
+struct Temperature: Codable {
     let number: Double
     let unit: String
 }
 
 
-public struct RecipeForWidget {
+public struct RecipeForWidget: Codable {
     let apiResults: RecipeAPIResults?
-    let image: UIImage
+//    let image: UIImage
+    let image: Data?
     let recipeDetails: RecipeDetails?
     let deeplink: URL?
 }

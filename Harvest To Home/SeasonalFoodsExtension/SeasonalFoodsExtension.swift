@@ -86,7 +86,7 @@ struct Provider: IntentTimelineProvider {
                     // setting random recipe
                     setRandomRecipe(completion: { details in
                         var recipeImage: UIImage
-                        
+                        var imageData: Data?
                         // checking that random recipe isn't empty. If it is, set image to BlankImage
                         if Provider.randomRecipe.isEmpty {
                             recipeImage = UIImage(named:"BlankImage")!
@@ -96,9 +96,10 @@ struct Provider: IntentTimelineProvider {
                             let data = try? Data(contentsOf: url)
                             if let image = data {
                                 recipeImage = UIImage(data:image)!
-
+                                imageData = image
                             } else {
                                 recipeImage = UIImage(named:"BlankImage")!
+
                             }
                         }
 
@@ -107,8 +108,25 @@ struct Provider: IntentTimelineProvider {
                         
 //                        FoodInfo.sharedInstance.widgetRecipe = RecipeForWidget(apiResults: Provider.randomRecipe[0], image: recipeImage, recipeDetails: details, deeplink: Provider.recipeDeepLink)
                         
-//                        let defaults = UserDefaults.standard
-//                        defaults.set(recipe, forKey:"RecipeForWidget")
+                        let widgetRecipe = RecipeForWidget(apiResults: Provider.randomRecipe[0], image: imageData, recipeDetails: details, deeplink: Provider.recipeDeepLink)
+                        
+                        // https://cocoacasts.com/ud-5-how-to-store-a-custom-object-in-user-defaults-in-swift
+                        do {
+                            // Create JSON Encoder
+                            let encoder = JSONEncoder()
+
+                            // Encode Recipe
+                            let data = try encoder.encode(widgetRecipe)
+
+                            // Write/Set Data
+                            if let groupDefaults = UserDefaults(suiteName: "group.com.harvesttohome.harvesttohome") {
+                                groupDefaults.set(data, forKey: "widgetRecipe")
+                            }
+
+                        } catch {
+                            print("Unable to Encode Widget (\(error))")
+                        }
+                        
 
                         let entries = [SimpleEntry(date: now, configuration: configuration, state: state, foods: foods, recipes: Provider.randomRecipe, recipeImage: recipeImage, recipeDetails: details, recipeDeepLink: Provider.recipeDeepLink)]
 

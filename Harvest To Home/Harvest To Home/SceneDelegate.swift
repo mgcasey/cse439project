@@ -64,35 +64,59 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 extension SceneDelegate {
     
     func handleURL(url: URL) {
-        guard let recipe = FoodInfo.sharedInstance.widgetRecipe else {
-            let message = "Sorry, we can't find the recipe named \'\(url.host?.removingPercentEncoding ?? "")\'"
-            let alertController = UIAlertController(title: "Recipe Not Found", message: message, preferredStyle: .alert)
-            let okAction = UIAlertAction(title: "OK", style: UIAlertAction.Style.default, handler: nil)
-            alertController.addAction(okAction)
-
-            window?.rootViewController?.present(alertController, animated: true, completion: nil)
-
+        // Read/Get Data
+        guard let groupDefaults = UserDefaults(suiteName: "group.com.harvesttohome.harvesttohome") else {
             return
         }
         
+        guard let data = groupDefaults.data(forKey: "widgetRecipe") else {
+            showNoRecipeAlert(forURL: url)
+            return
+        }
         
-        
-        if let nc = window?.rootViewController?.children.first?.children.first as? UINavigationController {
+        do {
+            // Create JSON Decoder
+            let decoder = JSONDecoder()
+
+            // Decode Note
+            let recipe = try decoder.decode(RecipeForWidget.self, from: data)
+            
             let detailedRecipe = DetailedRecipe()
             detailedRecipe.name = recipe.recipeDetails?.title ?? "Recipe Title"
-            detailedRecipe.image = recipe.image
-            detailedRecipe.recipeId = recipe.recipeDetails?.id ?? 0
-            nc.pushViewController(detailedRecipe, animated: true)
+            if let image = recipe.image {
+                detailedRecipe.image = UIImage(data: image)!
+            } else {
+                detailedRecipe.image = UIImage(named: "BlankImage")!
 
-
-        } else {
-            let detailedRecipe = DetailedRecipe()
-            detailedRecipe.name = recipe.recipeDetails?.title ?? "Recipe Title"
-            detailedRecipe.image = recipe.image
+            }
             detailedRecipe.recipeId = recipe.recipeDetails?.id ?? 0
             
-            window?.rootViewController?.present(detailedRecipe, animated: true, completion: nil)
+            if let nc = window?.rootViewController?.children.first?.children.first as? UINavigationController {
+                nc.pushViewController(detailedRecipe, animated: true)
+            } else {
+                
+                window?.rootViewController?.present(detailedRecipe, animated: true, completion: nil)
+            }
+            
+            
+
+        } catch {
+            print("Unable to Decode Recipe (\(error))")
+            showNoRecipeAlert(forURL: url)
         }
+
+        
+    }
+    
+    func showNoRecipeAlert(forURL url: URL) {
+        let message = "Sorry, we can't find the recipe named \'\(url.host?.removingPercentEncoding ?? "")\'"
+        let alertController = UIAlertController(title: "Recipe Not Found", message: message, preferredStyle: .alert)
+        let okAction = UIAlertAction(title: "OK", style: UIAlertAction.Style.default, handler: nil)
+        alertController.addAction(okAction)
+
+        window?.rootViewController?.present(alertController, animated: true, completion: nil)
+
+        return
     }
     
 }

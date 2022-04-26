@@ -122,6 +122,7 @@
 		47A5FD1927C6C95D008F1FB4 /* FoodListVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodListVC.swift; sourceTree = "<group>"; };
 		47A5FD1F27C6CCAE008F1FB4 /* FoodCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodCell.swift; sourceTree = "<group>"; };
 		47D38AC627F14D3F003E0EBC /* NutrientCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutrientCell.swift; sourceTree = "<group>"; };
+		7F00C19A281894CB007D8D58 /* SeasonalFoodsExtensionExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SeasonalFoodsExtensionExtension.entitlements; sourceTree = "<group>"; };
 		7F2CA8DE27CDC3CE0074D528 /* LocationPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationPickerView.swift; sourceTree = "<group>"; };
 		7F54D057280B297400CF12B7 /* StatesForWidgetExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatesForWidgetExtension.swift; sourceTree = "<group>"; };
 		7F54D05A280C9C5800CF12B7 /* FirebaseFunctions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseFunctions.swift; sourceTree = "<group>"; };
@@ -267,6 +268,7 @@
 		94D3D99F27AB2E8C005BA0FC = {
 			isa = PBXGroup;
 			children = (
+				7F00C19A281894CB007D8D58 /* SeasonalFoodsExtensionExtension.entitlements */,
 				94D3D9AA27AB2E8C005BA0FC /* Harvest To Home */,
 				94D3D9C127AB2E8D005BA0FC /* Harvest To HomeTests */,
 				94D3D9CC27AB2E8D005BA0FC /* Harvest To HomeUITests */,
@@ -637,6 +639,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CODE_SIGN_ENTITLEMENTS = SeasonalFoodsExtensionExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = Q2UPM5G78J;
@@ -665,6 +668,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CODE_SIGN_ENTITLEMENTS = SeasonalFoodsExtensionExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = Q2UPM5G78J;
