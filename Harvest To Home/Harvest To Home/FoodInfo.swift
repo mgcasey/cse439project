@@ -14,4 +14,5 @@ class FoodInfo {
     var currentState = "Missouri"
     var currentMonth = 1
     var stateHasChanged = false
+    var widgetRecipe: RecipeForWidget? = nil
 }

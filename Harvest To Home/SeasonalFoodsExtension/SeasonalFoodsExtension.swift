@@ -20,12 +20,13 @@ struct Provider: IntentTimelineProvider {
     static var randomRecipe: [RecipeAPIResults] = [RecipeAPIResults]()
     static var recipeImage: UIImage = UIImage(named:"BlankImage")!
     static var recipeDetails: RecipeDetails? = nil
+    static var recipeDeepLink: URL?
     
     let firebase = FirebaseFunctions()
     let recipeAPI = RecipeAPIFunctions()
     
     func placeholder(in context: Context) -> SimpleEntry {
-        SimpleEntry(date: Date(), configuration: ConfigurationIntent(), state: .missouri, foods: [], recipes: [RecipeAPIResults](), recipeImage: UIImage(named:"BlankImage")!, recipeDetails: nil )
+        SimpleEntry(date: Date(), configuration: ConfigurationIntent(), state: .missouri, foods: [], recipes: [RecipeAPIResults](), recipeImage: UIImage(named:"BlankImage")!, recipeDetails: nil, recipeDeepLink: nil )
     }
 
     func getSnapshot(for configuration: ConfigurationIntent, in context: Context, completion: @escaping (SimpleEntry) -> ()) {
@@ -33,10 +34,10 @@ struct Provider: IntentTimelineProvider {
         let entry: SimpleEntry
         
         if context.isPreview && !Provider.hasFetchedSeasonalFoodData {
-            entry = SimpleEntry(date: Date(),configuration: configuration, state: .unknown, foods: [], recipes: [RecipeAPIResults](), recipeImage: UIImage(named:"BlankImage")!, recipeDetails: nil)
+            entry = SimpleEntry(date: Date(),configuration: configuration, state: .unknown, foods: [], recipes: [RecipeAPIResults](), recipeImage: UIImage(named:"BlankImage")!, recipeDetails: nil, recipeDeepLink: nil)
         } else {
             
-            entry = SimpleEntry(date: Date(),configuration: configuration, state: .missouri, foods: Provider.seasonalFoods, recipes: Provider.randomRecipe, recipeImage: Provider.recipeImage, recipeDetails: Provider.recipeDetails)
+            entry = SimpleEntry(date: Date(),configuration: configuration, state: .missouri, foods: Provider.seasonalFoods, recipes: Provider.randomRecipe, recipeImage: Provider.recipeImage, recipeDetails: Provider.recipeDetails, recipeDeepLink: Provider.recipeDeepLink)
             
         }
         
@@ -85,7 +86,7 @@ struct Provider: IntentTimelineProvider {
                     // setting random recipe
                     setRandomRecipe(completion: { details in
                         var recipeImage: UIImage
-                        
+                        var imageData: Data?
                         // checking that random recipe isn't empty. If it is, set image to BlankImage
                         if Provider.randomRecipe.isEmpty {
                             recipeImage = UIImage(named:"BlankImage")!
@@ -95,14 +96,39 @@ struct Provider: IntentTimelineProvider {
                             let data = try? Data(contentsOf: url)
                             if let image = data {
                                 recipeImage = UIImage(data:image)!
-
+                                imageData = image
                             } else {
                                 recipeImage = UIImage(named:"BlankImage")!
+
                             }
                         }
 
                         Provider.hasFetchedSeasonalFoodData = true
-                        let entries = [SimpleEntry(date: now, configuration: configuration, state: state, foods: foods, recipes: Provider.randomRecipe, recipeImage: recipeImage, recipeDetails: details)]
+                        Provider.recipeDeepLink = URL(string: "recipe://\((Provider.randomRecipe[0].title ).addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? (Provider.randomRecipe[0].title ).filter { $0.isWhitespace })")
+                        
+//                        FoodInfo.sharedInstance.widgetRecipe = RecipeForWidget(apiResults: Provider.randomRecipe[0], image: recipeImage, recipeDetails: details, deeplink: Provider.recipeDeepLink)
+                        
+                        let widgetRecipe = RecipeForWidget(apiResults: Provider.randomRecipe[0], image: imageData, recipeDetails: details, deeplink: Provider.recipeDeepLink)
+                        
+                        // https://cocoacasts.com/ud-5-how-to-store-a-custom-object-in-user-defaults-in-swift
+                        do {
+                            // Create JSON Encoder
+                            let encoder = JSONEncoder()
+
+                            // Encode Recipe
+                            let data = try encoder.encode(widgetRecipe)
+
+                            // Write/Set Data
+                            if let groupDefaults = UserDefaults(suiteName: "group.com.harvesttohome.harvesttohome") {
+                                groupDefaults.set(data, forKey: "widgetRecipe")
+                            }
+
+                        } catch {
+                            print("Unable to Encode Widget (\(error))")
+                        }
+                        
+
+                        let entries = [SimpleEntry(date: now, configuration: configuration, state: state, foods: foods, recipes: Provider.randomRecipe, recipeImage: recipeImage, recipeDetails: details, recipeDeepLink: Provider.recipeDeepLink)]
 
                         completion(Timeline(entries: entries, policy: .after(nextUpdate)))
                     })
@@ -126,6 +152,7 @@ struct SimpleEntry: TimelineEntry {
     let recipes: [RecipeAPIResults]
     let recipeImage: UIImage
     let recipeDetails: RecipeDetails?
+    let recipeDeepLink: URL?
 }
 
 struct SeasonalFoodsExtensionEntryView : View {
@@ -195,6 +222,7 @@ struct DailyRecipeWidgetSmallView: View {
             }
             .padding()
         }
+        .widgetURL(entry.recipeDeepLink)
     }
 }
 
@@ -262,6 +290,7 @@ struct DailyRecipeWidgetMediumView: View {
             }
             .padding()
         }
+        .widgetURL(entry.recipeDeepLink)
         
     }
 }
@@ -360,10 +389,7 @@ struct DailyRecipeWidgetLargeView: View {
             }
             .padding()
         }
-        
-        
-        
-        
+        .widgetURL(entry.recipeDeepLink)
       
     }
 }
@@ -389,28 +415,7 @@ struct SeasonalFoodsExtension: Widget {
     }
     
     
-    
-//    @Environment(\.widgetFamily) var family: WidgetFamily
-//
-//        @ViewBuilder
-//        var body: some View {
-//            switch family {
-//            case .systemSmall:
-//                DailyRecipeWidgetSmallView(entry: entry)
-//            case .systemMedium:
-//                DailyRecipeWidgetMediumView(entry: entry)
-//            case .systemLarge:
-//                DailyRecipeWidgetLargeView(entry: entry)
-//            @unknown default:
-//                EmptyView()
-//            }
-//        }
+
 }
 
 
-//struct SeasonalFoodsExtension_Previews: PreviewProvider {
-//    static var previews: some View {
-//        SeasonalFoodsExtensionEntryView(entry: SimpleEntry(date: Date(), configuration: ConfigurationIntent(), state: .missouri, foods: ["Asparagus"]))
-//            .previewContext(WidgetPreviewContext(family: .systemSmall))
-//    }
-//}
