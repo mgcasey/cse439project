@@ -293,19 +293,17 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
         let lowerCasedFood = self.foodsInSeason[indexPath.row].lowercased()
         if let foodImage = UIImage(named: lowerCasedFood){
             food.foodImage.image = foodImage
-        } else if let foodImage = UIImage(named: String(lowerCasedFood.dropLast(1))) {
-            let foodPadding: CGFloat = -15
             food.foodImage.contentMode = .scaleAspectFill
-            food.foodImage.image = foodImage.withAlignmentRectInsets(UIEdgeInsets(top: foodPadding, left: foodPadding, bottom: foodPadding, right: foodPadding))
         } else{
             food.foodImage.image = UIImage(named: "defaultFood")
         }
-        //food.foodImage.layer.cornerRadius = 10
-        //food.foodImage.clipsToBounds = true
+
         food.foodImage.heightAnchor.constraint(equalTo: food.foodImage.widthAnchor).isActive = true
         
-        food.foodImage.layer.borderColor = UIColor.lightGray.cgColor
-        food.foodImage.layer.borderWidth = 1.0
+//        food.foodImage.layer.cornerRadius = 10
+//        food.foodImage.clipsToBounds = true
+//        food.foodImage.layer.borderColor = UIColor.lightGray.cgColor
+//        food.foodImage.layer.borderWidth = 1.0
 
         return food
     }

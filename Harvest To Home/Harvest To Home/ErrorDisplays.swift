@@ -18,7 +18,7 @@ extension UIViewController {
     }
 
     func failedToFetchDataError(view: UIViewController) {
-        let alertError = UIAlertController(title: "Error: failed to fetch data", message: "Check to make sure your api key is valid", preferredStyle: .alert)
+        let alertError = UIAlertController(title: "Error: failed to fetch data", message: "Sorry! Your recipe data could not be found. Please try again.", preferredStyle: .alert)
         alertError.addAction(UIAlertAction(title: "Dismiss", style: .default, handler: nil))
         view.present(alertError, animated: true, completion: nil)
     }

@@ -67,8 +67,6 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
                 self.spinner.stopAnimating()
             }
         }
-
-    
     }
     /// Will check to see if the state or month have been changed, update those fields, and reload the data accordingly.
     /// - Parameter animated: variable of whether the view animated or not
@@ -232,6 +230,16 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
             
             recipe.recipeTitleLabel.text = recipesData[indexPath.row].title
             recipe.recipeImageView?.image = recipeImageCache[indexPath.row]
+            
+            recipe.recipeTitleLabel.font = recipeTitleFont
+            recipe.recipeTitleLabel.lineBreakMode = .byWordWrapping
+            recipe.recipeTitleLabel.numberOfLines = 0
+
+            recipe.recipeTitleLabel.translatesAutoresizingMaskIntoConstraints = false
+            recipe.recipeTitleLabel.centerYAnchor.constraint(equalTo: recipe.recipeImageView.centerYAnchor).isActive = true
+//            recipe.recipeTitleLabel.widthAnchor.constraint(equalTo: view.widthAnchor, constant: -20).isActive = true
+//            recipe.recipeTitleLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor, constant: 10).isActive = true
+//            recipe.recipeTitleLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor).isActive = true
         }
 
         return recipe
