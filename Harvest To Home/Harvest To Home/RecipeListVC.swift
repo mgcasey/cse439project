@@ -126,6 +126,8 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
             self.setFoodsInSeason(completion: { success in
 
                 if success {
+                    self.recipesData = []
+                    self.recipeTableView.reloadData()
                     DispatchQueue.global(qos: .userInitiated).async {
 
                         self.recipesData = self.recipeAPIFunctions.fetchRecipesData(forFoodsInSeason: self.foodsInSeason, numberOfRecipes: 10)
@@ -176,6 +178,9 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
         
         let monthPickerView = UIHostingController(rootView: MonthPickerView(vm: bridge))
         monthPickerView.rootView.vm.closeAction = { month in
+            
+            self.recipesData = []
+            self.recipeTableView.reloadData()
 
             let defaults = UserDefaults.standard
             defaults.set(month, forKey:"currentMonth")
