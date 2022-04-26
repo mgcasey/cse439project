@@ -85,6 +85,9 @@ class DetailedFood: UIViewController {
 
 extension DetailedFood: UITableViewDelegate, UITableViewDataSource{
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        if(foodNutrientsInfo.count > 12){
+            return 12
+        }
         return foodNutrientsInfo.count
     }
     
