@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="QJU-0L-vsL">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="19529" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="QJU-0L-vsL">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19519"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -272,10 +272,6 @@
                         <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="medium" id="wlc-hi-KCW" userLabel="Spinner">
-                                <rect key="frame" x="0.0" y="88" width="414" height="725"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                            </activityIndicatorView>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="150" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="LQo-bO-3zF">
                                 <rect key="frame" x="0.0" y="160" width="414" height="631"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -285,7 +281,7 @@
                                         <rect key="frame" x="0.0" y="44.5" width="414" height="150"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="KJV-d3-zvK" id="VwS-h8-fdF">
-                                            <rect key="frame" x="0.0" y="0.0" width="384.5" height="100"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="385.5" height="150"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="kAu-hP-ia5" userLabel="Recipe Bg View">
@@ -459,11 +455,14 @@
                                     </userDefinedRuntimeAttribute>
                                 </userDefinedRuntimeAttributes>
                             </view>
+                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="medium" id="wlc-hi-KCW" userLabel="Spinner">
+                                <rect key="frame" x="0.0" y="85" width="414" height="725"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </activityIndicatorView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="5Cf-oc-MMS"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="LQo-bO-3zF" firstAttribute="trailing" secondItem="wlc-hi-KCW" secondAttribute="trailing" id="3o9-bj-g2N"/>
                             <constraint firstItem="4cf-j1-rbe" firstAttribute="leading" secondItem="SrG-hG-i3i" secondAttribute="leadingMargin" id="7dP-0w-g39"/>
                             <constraint firstItem="LQo-bO-3zF" firstAttribute="top" secondItem="4cf-j1-rbe" secondAttribute="bottom" constant="22" id="DdO-n9-KtQ"/>
                             <constraint firstItem="5Cf-oc-MMS" firstAttribute="trailing" secondItem="LQo-bO-3zF" secondAttribute="trailing" id="Gho-7h-Egc"/>
@@ -471,7 +470,6 @@
                             <constraint firstItem="5Cf-oc-MMS" firstAttribute="bottom" secondItem="LQo-bO-3zF" secondAttribute="bottom" constant="22" id="VsD-gx-d8w"/>
                             <constraint firstItem="4cf-j1-rbe" firstAttribute="centerX" secondItem="LQo-bO-3zF" secondAttribute="centerX" id="b56-iN-PcS"/>
                             <constraint firstItem="LQo-bO-3zF" firstAttribute="leading" secondItem="5Cf-oc-MMS" secondAttribute="leading" id="cN1-az-D0s"/>
-                            <constraint firstItem="LQo-bO-3zF" firstAttribute="leading" secondItem="wlc-hi-KCW" secondAttribute="leading" id="wxy-Yy-UFj"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Recipes" id="wmR-HO-yic"/>

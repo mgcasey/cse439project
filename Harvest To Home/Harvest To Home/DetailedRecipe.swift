@@ -114,7 +114,7 @@ class DetailedRecipe: UIViewController {
         scrollView.addSubview(textView)
         
         textView.textAlignment = .center
-        textView.font = UIFont(name: "San Fransisco Bold", size: 16)
+        textView.font = UIFont(name: "San Fransisco Bold", size: 24)
         textView.numberOfLines = 2
         textView.lineBreakMode = .byWordWrapping
         return currentObjectHeight + textView.frame.height
