@@ -296,10 +296,10 @@
                                                             </constraints>
                                                         </imageView>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="RecipeLabel" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" minimumFontSize="9" translatesAutoresizingMaskIntoConstraints="NO" id="JnD-Ie-xdZ">
-                                                            <rect key="frame" x="209" y="8" width="153" height="123"/>
+                                                            <rect key="frame" x="215" y="8" width="135" height="123"/>
                                                             <accessibility key="accessibilityConfiguration" identifier="Recipe Title"/>
                                                             <constraints>
-                                                                <constraint firstAttribute="width" constant="153" id="FY2-9Y-BkC"/>
+                                                                <constraint firstAttribute="width" constant="135" id="FY2-9Y-BkC"/>
                                                             </constraints>
                                                             <fontDescription key="fontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="17"/>
                                                             <nil key="textColor"/>
@@ -309,7 +309,7 @@
                                                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                     <constraints>
                                                         <constraint firstAttribute="bottom" secondItem="JnD-Ie-xdZ" secondAttribute="bottom" constant="8" id="2mM-5U-Xq0"/>
-                                                        <constraint firstItem="JnD-Ie-xdZ" firstAttribute="trailing" secondItem="kAu-hP-ia5" secondAttribute="trailingMargin" constant="-3" id="8Nz-T9-9wy"/>
+                                                        <constraint firstItem="JnD-Ie-xdZ" firstAttribute="trailing" secondItem="kAu-hP-ia5" secondAttribute="trailingMargin" constant="-15" id="8Nz-T9-9wy"/>
                                                         <constraint firstItem="LhE-Xr-TQn" firstAttribute="centerY" secondItem="kAu-hP-ia5" secondAttribute="centerY" constant="1.5" id="Vdy-la-YIQ"/>
                                                         <constraint firstAttribute="bottom" secondItem="LhE-Xr-TQn" secondAttribute="bottom" constant="8" id="c86-5L-Eup"/>
                                                         <constraint firstItem="JnD-Ie-xdZ" firstAttribute="top" secondItem="kAu-hP-ia5" secondAttribute="top" constant="8" id="jDz-rX-0ta"/>

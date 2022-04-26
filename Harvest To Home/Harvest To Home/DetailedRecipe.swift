@@ -10,6 +10,11 @@ import Foundation
 import UIKit
 import SwiftUI
 
+let headerFont = UIFont.systemFont(ofSize: 24, weight: UIFont.Weight.bold)
+let subheadFont = UIFont.systemFont(ofSize: 20, weight: UIFont.Weight.bold)
+let recipeTitleFont = UIFont.systemFont(ofSize: 18, weight: UIFont.Weight.light)
+let bodyFont = UIFont.systemFont(ofSize: 16, weight: UIFont.Weight.light)
+
 class DetailedRecipe: UIViewController {
     var name: String = ""
     var image: UIImage = UIImage(named: "BlankImage")!
@@ -18,10 +23,6 @@ class DetailedRecipe: UIViewController {
     let recipeAPIFunctions = RecipeAPIFunctions()
     var recipeToCopy: [String] = []
     let blankString = ""
-    
-    let headerFont = UIFont.systemFont(ofSize: 24, weight: UIFont.Weight.bold)
-    let subheadFont = UIFont.systemFont(ofSize: 20, weight: UIFont.Weight.bold)
-    let bodyFont = UIFont.systemFont(ofSize: 16, weight: UIFont.Weight.light)
     
     @IBOutlet weak var recipeTitle: UILabel!
     @IBOutlet weak var recipeImage: UIImageView!
@@ -101,7 +102,6 @@ class DetailedRecipe: UIViewController {
 
         self.view.sendSubviewToBack(imageView)
         return currentObjectHeight + imageView.frame.height
-
     }
     
     func setupTitle(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
@@ -126,12 +126,12 @@ class DetailedRecipe: UIViewController {
         textView.numberOfLines = 0
 
         textView.translatesAutoresizingMaskIntoConstraints = false
-        textView.topAnchor.constraint(equalTo: scrollView.topAnchor, constant: currentObjectHeight - 150).isActive = true
+        textView.topAnchor.constraint(equalTo: scrollView.topAnchor, constant: currentObjectHeight - 115).isActive = true
         textView.widthAnchor.constraint(equalTo: view.widthAnchor, constant: -20).isActive = true
         textView.centerXAnchor.constraint(equalTo: view.centerXAnchor, constant: 10).isActive = true
         textView.leadingAnchor.constraint(equalTo: view.leadingAnchor).isActive = true
-
-        return currentObjectHeight + textView.frame.height - 120
+        
+        return currentObjectHeight + textView.frame.height - 50
     }
     /// Adds the summary component to the page
     /// - Parameters:
@@ -149,7 +149,7 @@ class DetailedRecipe: UIViewController {
             textView.textContainer.lineBreakMode = .byWordWrapping
             textView.sizeToFit()
             scrollView.addSubview(textView)
-            return currentObjectHeight + textView.frame.height
+            return currentObjectHeight + textView.frame.height + 20
         }
         return currentObjectHeight
     }
@@ -174,14 +174,15 @@ class DetailedRecipe: UIViewController {
             //load image
             recipeToCopy.append("***")
             recipeToCopy.append("\(minutes) minutes")
-            let iconFrame = CGRect(x: 10, y: currentObjectHeight, width: 30, height: 30)
+            let iconFrame = CGRect(x: 20, y: currentObjectHeight, width: 30, height: 30)
             let imageView = UIImageView(frame: iconFrame)
             imageView.contentMode = .scaleAspectFit
-            imageView.image = UIImage(named: "Timer")
+            imageView.image = UIImage(named: "Timer")?.withRenderingMode(.alwaysTemplate)
+            imageView.tintColor = darkGreen
             scrollView.addSubview(imageView)
             
             //load text
-            let textFrame = CGRect(x: 50, y: currentObjectHeight, width: (scrollView.frame.width - 80)/2, height: 30)
+            let textFrame = CGRect(x: 60, y: currentObjectHeight, width: (scrollView.frame.width - 80)/2, height: 30)
             let textView = UITextView(frame: textFrame)
             textView.text = "\(minutes) minutes"
             textView.font = bodyFont
@@ -197,13 +198,14 @@ class DetailedRecipe: UIViewController {
             recipeToCopy.append("***")
             recipeToCopy.append("\(servings) servings")
 
-            let iconFrame = CGRect(x: (scrollView.frame.width - 80)/2 + 10, y: currentObjectHeight, width: 30, height: 30)
+            let iconFrame = CGRect(x: (scrollView.frame.width - 80)/2 + 20, y: currentObjectHeight, width: 30, height: 30)
             let imageView = UIImageView(frame: iconFrame)
             imageView.contentMode = .scaleAspectFit
-            imageView.image = UIImage(named: "Servings")
+            imageView.image = UIImage(named: "Servings")?.withRenderingMode(.alwaysTemplate)
+            imageView.tintColor = darkGreen
             scrollView.addSubview(imageView)
             
-            let textFrame2 = CGRect(x: (scrollView.frame.width - 80)/2 + 50, y: currentObjectHeight, width: (scrollView.frame.width - 60)/2, height: 30)
+            let textFrame2 = CGRect(x: (scrollView.frame.width - 80)/2 + 60, y: currentObjectHeight, width: (scrollView.frame.width - 60)/2, height: 30)
             let textView2 = UITextView(frame: textFrame2)
             textView2.text = "\(servings) servings"
             textView2.font = bodyFont
@@ -215,7 +217,7 @@ class DetailedRecipe: UIViewController {
             returnHeight += textView2.frame.height
         }
         
-        return returnHeight
+        return returnHeight - 40
     }
     
     
@@ -226,7 +228,7 @@ class DetailedRecipe: UIViewController {
     ///   - scrollView: scrollable container to add label to
     /// - Returns: The new height that the current components take up so the place to put the next component can be determined
     func createLabel(labelText: String, currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
-        let labelFrame = CGRect(x: 10, y: currentObjectHeight + 10, width: scrollView.frame.width - 20, height: 30)
+        let labelFrame = CGRect(x: 10, y: currentObjectHeight + 15, width: scrollView.frame.width - 20, height: 30)
         let labelTextView = UITextView(frame: labelFrame)
         labelTextView.text = labelText
         labelTextView.font = subheadFont
