@@ -259,8 +259,6 @@
 		7FC20C8F280E2DC80068F4CC /* Structs */ = {
 			isa = PBXGroup;
 			children = (
-				7FDC669E27C4852E00307C04 /* FirebaseStructs.swift */,
-				94D3D9DD27ACE05E005BA0FC /* RecipeStructs.swift */,
 			);
 			name = Structs;
 			sourceTree = "<group>";

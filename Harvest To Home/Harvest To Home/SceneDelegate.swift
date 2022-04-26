@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import SwiftUI
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
@@ -46,7 +47,40 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // Use this method to save data, release shared resources, and store enough scene-specific state information
         // to restore the scene back to its current state.
     }
+    
+    // from this tutorial: https://gits.id/blog/how-to-make-app-widgets-ios-different-sizes/
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        guard let url = URLContexts.first?.url else {
+            return NSLog("No URL passed to open the app")
+        }
+        
+        handleURL(url: url)
+    }
 
 
+}
+
+// Also from https://gits.id/blog/how-to-make-app-widgets-ios-different-sizes/
+extension SceneDelegate {
+    
+    func handleURL(url: URL) {
+//        guard let recipe = recipeData?.first(where: { $0.widgetURL == url }) else {
+//            let message = "Sorry, we can't find the recipe named \'\(url.host?.removingPercentEncoding ?? "")\'"
+//            let alertController = UIAlertController(title: "Recipe Not Found", message: message, preferredStyle: .alert)
+//            let okAction = UIAlertAction(title: "OK", style: UIAlertAction.Style.default, handler: nil)
+//            alertController.addAction(okAction)
+//
+//            window?.rootViewController?.present(alertController, animated: true, completion: nil)
+//
+//            return
+//        }
+//        
+//        if let nc = window?.rootViewController?.children.first?.children.first as? UINavigationController {
+//            nc.pushViewController(HostingController(rootView: DetailRecipeView(recipe: recipe)), animated: true)
+//        } else {
+//            window?.rootViewController?.present(HostingController(rootView: DetailRecipeView(recipe: recipe)), animated: true, completion: nil)
+//        }
+    }
+    
 }
 
