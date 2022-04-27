@@ -92,11 +92,12 @@ class DetailedRecipe: UIViewController {
     /// - Returns: The height that the title and image take up so the area to place the next component can be determined
     func setupImage(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
         //add recipe image
-        let theImageFrame = CGRect(x: view.frame.midX - (view.frame.maxX)/2, y: view.frame.minY, width: view.frame.maxX, height: view.frame.maxY/2)
-
+        
+        let theImageFrame = CGRect(x: view.frame.midX - (view.frame.maxX)/2, y: view.frame.minY, width: view.frame.maxX, height: image.size.height)
+        print("IMAGE HEIGHT \(image.size.height) VIEW HEIGHT \(view.frame.height)")
         let imageView = UIImageView(frame: theImageFrame)
         imageView.image = image
-        imageView.image = image.resizeTopAlignedToFill(newWidth: imageView.frame.width)
+//        imageView.image = image.resizeTopAlignedToFill(newWidth: imageView.frame.width)
         imageView.contentMode = .top
         scrollView.addSubview(imageView)
 
@@ -105,8 +106,10 @@ class DetailedRecipe: UIViewController {
     }
     
     func setupTitle(currentObjectHeight: CGFloat, scrollView: UIScrollView) -> CGFloat {
-//        let theTextFrame = CGRect(x: 10, y: currentObjectHeight - 100, width: view.frame.width - 20, height: 50)
-//        let textView = UILabel(frame: theTextFrame)
+        let theTextFrame = CGRect(x: 0, y: currentObjectHeight + 10, width: view.frame.width, height: 50)
+        
+        let textView = UILabel(frame: theTextFrame)
+        textView.backgroundColor = UIColor.systemBackground
 //        textView.text = name
 //        scrollView.addSubview(textView)
 //
@@ -116,22 +119,23 @@ class DetailedRecipe: UIViewController {
 //        textView.lineBreakMode = .byWordWrapping
 //        return currentObjectHeight + textView.frame.height
 
-        let textView = UILabel()
+//        let textView = UILabel()
         textView.text = name
         scrollView.addSubview(textView)
 
         textView.textAlignment = .center
         textView.font = headerFont
         textView.lineBreakMode = .byWordWrapping
-        textView.numberOfLines = 0
-
-        textView.translatesAutoresizingMaskIntoConstraints = false
-        textView.topAnchor.constraint(equalTo: scrollView.topAnchor, constant: currentObjectHeight - 115).isActive = true
-        textView.widthAnchor.constraint(equalTo: view.widthAnchor, constant: -20).isActive = true
-        textView.centerXAnchor.constraint(equalTo: view.centerXAnchor, constant: 10).isActive = true
-        textView.leadingAnchor.constraint(equalTo: view.leadingAnchor).isActive = true
+        textView.numberOfLines = 2
         
-        return currentObjectHeight + textView.frame.height - 50
+        textView.translatesAutoresizingMaskIntoConstraints = false
+        textView.topAnchor.constraint(equalTo: scrollView.topAnchor, constant: currentObjectHeight + 10).isActive = true
+        textView.widthAnchor.constraint(equalTo: view.widthAnchor, constant: -20).isActive = true
+        textView.centerXAnchor.constraint(equalTo: view.centerXAnchor, constant: 0).isActive = true
+        textView.leadingAnchor.constraint(equalTo: view.leadingAnchor).isActive = true
+        textView.trailingAnchor.constraint(equalTo: view.trailingAnchor).isActive = true
+
+        return currentObjectHeight + textView.frame.height + 10
     }
     /// Adds the summary component to the page
     /// - Parameters:

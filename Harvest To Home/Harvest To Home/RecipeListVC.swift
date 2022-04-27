@@ -53,7 +53,7 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
 
         DispatchQueue.global(qos: .userInitiated).async {
 
-            self.recipesData = self.recipeAPIFunctions.fetchRecipesData(forFoodsInSeason: self.foodsInSeason, numberOfRecipes: 10)
+            self.recipesData = self.recipeAPIFunctions.fetchRecipesData(forFoodsInSeason: self.foodsInSeason, numberOfRecipes: 1)
             self.cacheRecipeImages()
             DispatchQueue.main.async {
                 
