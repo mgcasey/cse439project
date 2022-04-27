@@ -1,0 +1,334 @@
+"0tBDBG" = "Idaho";
+
+"2GWZOl" = "Arizona";
+
+"2MmlXI" = "New Hampshire";
+
+"6exX9H" = "Louisiana";
+
+"76KFgj" = "California";
+
+"7lYA7e" = "New York";
+
+"8AAxZI" = "Wyoming";
+
+"8WeqDT-0tBDBG" = "There are ${count} options matching ‘Idaho’.";
+
+"8WeqDT-2GWZOl" = "There are ${count} options matching ‘Arizona’.";
+
+"8WeqDT-2MmlXI" = "There are ${count} options matching ‘New Hampshire’.";
+
+"8WeqDT-6exX9H" = "There are ${count} options matching ‘Louisiana’.";
+
+"8WeqDT-76KFgj" = "There are ${count} options matching ‘California’.";
+
+"8WeqDT-7lYA7e" = "There are ${count} options matching ‘New York’.";
+
+"8WeqDT-8AAxZI" = "There are ${count} options matching ‘Wyoming’.";
+
+"8WeqDT-B9xKqF" = "There are ${count} options matching ‘Maryland’.";
+
+"8WeqDT-C6CoXS" = "There are ${count} options matching ‘Montana’.";
+
+"8WeqDT-FeA0ST" = "There are ${count} options matching ‘Indiana’.";
+
+"8WeqDT-GMJZpO" = "There are ${count} options matching ‘Oklahoma’.";
+
+"8WeqDT-GpDGjp" = "There are ${count} options matching ‘Texas’.";
+
+"8WeqDT-Gs4lZc" = "There are ${count} options matching ‘Vermont’.";
+
+"8WeqDT-HfGrE4" = "There are ${count} options matching ‘Delaware’.";
+
+"8WeqDT-IGFFZL" = "There are ${count} options matching ‘South Dakota’.";
+
+"8WeqDT-ImI0hp" = "There are ${count} options matching ‘Mississippi’.";
+
+"8WeqDT-KEnFyH" = "There are ${count} options matching ‘North Dakota’.";
+
+"8WeqDT-L1hvOc" = "There are ${count} options matching ‘West Virginia’.";
+
+"8WeqDT-LYMBPo" = "There are ${count} options matching ‘Colorado’.";
+
+"8WeqDT-M1a7E8" = "There are ${count} options matching ‘Connecticut’.";
+
+"8WeqDT-NthWO3" = "There are ${count} options matching ‘Massachusetts’.";
+
+"8WeqDT-OJnEtO" = "There are ${count} options matching ‘Missouri’.";
+
+"8WeqDT-RiCRzP" = "There are ${count} options matching ‘Kansas’.";
+
+"8WeqDT-SwwEqY" = "There are ${count} options matching ‘Iowa’.";
+
+"8WeqDT-W3MhKQ" = "There are ${count} options matching ‘Illinois’.";
+
+"8WeqDT-XK7ZzD" = "There are ${count} options matching ‘New Mexico’.";
+
+"8WeqDT-ZVZJBj" = "There are ${count} options matching ‘Utah’.";
+
+"8WeqDT-aPrJ4B" = "There are ${count} options matching ‘Hawaii’.";
+
+"8WeqDT-cxfVBG" = "There are ${count} options matching ‘South Carolina’.";
+
+"8WeqDT-czs24j" = "There are ${count} options matching ‘Maine’.";
+
+"8WeqDT-dDBbDI" = "There are ${count} options matching ‘North Carolina’.";
+
+"8WeqDT-dxmpfs" = "There are ${count} options matching ‘Pennsylvania’.";
+
+"8WeqDT-ji1i3P" = "There are ${count} options matching ‘Florida’.";
+
+"8WeqDT-pKxeD9" = "There are ${count} options matching ‘Alaska’.";
+
+"8WeqDT-qkE8Lj" = "There are ${count} options matching ‘Washington’.";
+
+"8WeqDT-r8nBFD" = "There are ${count} options matching ‘Rhode Island’.";
+
+"8WeqDT-sZGjj3" = "There are ${count} options matching ‘Virginia’.";
+
+"8WeqDT-sgz0KY" = "There are ${count} options matching ‘New Jersey’.";
+
+"8WeqDT-svVDXX" = "There are ${count} options matching ‘Nevada’.";
+
+"8WeqDT-ttJ13I" = "There are ${count} options matching ‘Arkansas’.";
+
+"8WeqDT-ualnF5" = "There are ${count} options matching ‘Michigan’.";
+
+"8WeqDT-urHIrC" = "There are ${count} options matching ‘Alabama’.";
+
+"8WeqDT-vOnmi6" = "There are ${count} options matching ‘Georgia’.";
+
+"8WeqDT-vbXLz8" = "There are ${count} options matching ‘Minnesota’.";
+
+"8WeqDT-vmPSBx" = "There are ${count} options matching ‘Oregon’.";
+
+"8WeqDT-w6eRIu" = "There are ${count} options matching ‘Tennessee’.";
+
+"8WeqDT-xssLOy" = "There are ${count} options matching ‘Nebraska’.";
+
+"8WeqDT-y4XNn0" = "There are ${count} options matching ‘Kentucky’.";
+
+"8WeqDT-yVYyLc" = "There are ${count} options matching ‘Wisconsin’.";
+
+"8WeqDT-z0eTXn" = "There are ${count} options matching ‘Ohio’.";
+
+"B9xKqF" = "Maryland";
+
+"C6CoXS" = "Montana";
+
+"FeA0ST" = "Indiana";
+
+"GMJZpO" = "Oklahoma";
+
+"GpDGjp" = "Texas";
+
+"Gs4lZc" = "Vermont";
+
+"HfGrE4" = "Delaware";
+
+"IGFFZL" = "South Dakota";
+
+"ImI0hp" = "Mississippi";
+
+"KEnFyH" = "North Dakota";
+
+"L1hvOc" = "West Virginia";
+
+"LYMBPo" = "Colorado";
+
+"M1a7E8" = "Connecticut";
+
+"NthWO3" = "Massachusetts";
+
+"OJnEtO" = "Missouri";
+
+"OnUV3e" = "Ill in oy";
+
+"PI4Mk4" = "States For Widget";
+
+"PkEYlp" = "George uh";
+
+"R9aUeD" = "cal if or knee uh";
+
+"RiCRzP" = "Kansas";
+
+"SwwEqY" = "Iowa";
+
+"TozmUo" = "call or rod oh";
+
+"W3MhKQ" = "Illinois";
+
+"XK7ZzD" = "New Mexico";
+
+"ZVZJBj" = "Utah";
+
+"aPrJ4B" = "Hawaii";
+
+"cbHJ1H" = "huh why e";
+
+"cxfVBG" = "South Carolina";
+
+"czs24j" = "Maine";
+
+"dDBbDI" = "North Carolina";
+
+"dxmpfs" = "Pennsylvania";
+
+"exRzl1" = "all ask uh";
+
+"gpCwrM" = "Select State";
+
+"iOL1Am" = "floor id uh";
+
+"ji1i3P" = "Florida";
+
+"o0VBx8" = "dell uh wear";
+
+"pKxeD9" = "Alaska";
+
+"qRtTnL" = "ark an saw";
+
+"qkE8Lj" = "Washington";
+
+"r8nBFD" = "Rhode Island";
+
+"rrJDim-0tBDBG" = "Just to confirm, you wanted ‘Idaho’?";
+
+"rrJDim-2GWZOl" = "Just to confirm, you wanted ‘Arizona’?";
+
+"rrJDim-2MmlXI" = "Just to confirm, you wanted ‘New Hampshire’?";
+
+"rrJDim-6exX9H" = "Just to confirm, you wanted ‘Louisiana’?";
+
+"rrJDim-76KFgj" = "Just to confirm, you wanted ‘California’?";
+
+"rrJDim-7lYA7e" = "Just to confirm, you wanted ‘New York’?";
+
+"rrJDim-8AAxZI" = "Just to confirm, you wanted ‘Wyoming’?";
+
+"rrJDim-B9xKqF" = "Just to confirm, you wanted ‘Maryland’?";
+
+"rrJDim-C6CoXS" = "Just to confirm, you wanted ‘Montana’?";
+
+"rrJDim-FeA0ST" = "Just to confirm, you wanted ‘Indiana’?";
+
+"rrJDim-GMJZpO" = "Just to confirm, you wanted ‘Oklahoma’?";
+
+"rrJDim-GpDGjp" = "Just to confirm, you wanted ‘Texas’?";
+
+"rrJDim-Gs4lZc" = "Just to confirm, you wanted ‘Vermont’?";
+
+"rrJDim-HfGrE4" = "Just to confirm, you wanted ‘Delaware’?";
+
+"rrJDim-IGFFZL" = "Just to confirm, you wanted ‘South Dakota’?";
+
+"rrJDim-ImI0hp" = "Just to confirm, you wanted ‘Mississippi’?";
+
+"rrJDim-KEnFyH" = "Just to confirm, you wanted ‘North Dakota’?";
+
+"rrJDim-L1hvOc" = "Just to confirm, you wanted ‘West Virginia’?";
+
+"rrJDim-LYMBPo" = "Just to confirm, you wanted ‘Colorado’?";
+
+"rrJDim-M1a7E8" = "Just to confirm, you wanted ‘Connecticut’?";
+
+"rrJDim-NthWO3" = "Just to confirm, you wanted ‘Massachusetts’?";
+
+"rrJDim-OJnEtO" = "Just to confirm, you wanted ‘Missouri’?";
+
+"rrJDim-RiCRzP" = "Just to confirm, you wanted ‘Kansas’?";
+
+"rrJDim-SwwEqY" = "Just to confirm, you wanted ‘Iowa’?";
+
+"rrJDim-W3MhKQ" = "Just to confirm, you wanted ‘Illinois’?";
+
+"rrJDim-XK7ZzD" = "Just to confirm, you wanted ‘New Mexico’?";
+
+"rrJDim-ZVZJBj" = "Just to confirm, you wanted ‘Utah’?";
+
+"rrJDim-aPrJ4B" = "Just to confirm, you wanted ‘Hawaii’?";
+
+"rrJDim-cxfVBG" = "Just to confirm, you wanted ‘South Carolina’?";
+
+"rrJDim-czs24j" = "Just to confirm, you wanted ‘Maine’?";
+
+"rrJDim-dDBbDI" = "Just to confirm, you wanted ‘North Carolina’?";
+
+"rrJDim-dxmpfs" = "Just to confirm, you wanted ‘Pennsylvania’?";
+
+"rrJDim-ji1i3P" = "Just to confirm, you wanted ‘Florida’?";
+
+"rrJDim-pKxeD9" = "Just to confirm, you wanted ‘Alaska’?";
+
+"rrJDim-qkE8Lj" = "Just to confirm, you wanted ‘Washington’?";
+
+"rrJDim-r8nBFD" = "Just to confirm, you wanted ‘Rhode Island’?";
+
+"rrJDim-sZGjj3" = "Just to confirm, you wanted ‘Virginia’?";
+
+"rrJDim-sgz0KY" = "Just to confirm, you wanted ‘New Jersey’?";
+
+"rrJDim-svVDXX" = "Just to confirm, you wanted ‘Nevada’?";
+
+"rrJDim-ttJ13I" = "Just to confirm, you wanted ‘Arkansas’?";
+
+"rrJDim-ualnF5" = "Just to confirm, you wanted ‘Michigan’?";
+
+"rrJDim-urHIrC" = "Just to confirm, you wanted ‘Alabama’?";
+
+"rrJDim-vOnmi6" = "Just to confirm, you wanted ‘Georgia’?";
+
+"rrJDim-vbXLz8" = "Just to confirm, you wanted ‘Minnesota’?";
+
+"rrJDim-vmPSBx" = "Just to confirm, you wanted ‘Oregon’?";
+
+"rrJDim-w6eRIu" = "Just to confirm, you wanted ‘Tennessee’?";
+
+"rrJDim-xssLOy" = "Just to confirm, you wanted ‘Nebraska’?";
+
+"rrJDim-y4XNn0" = "Just to confirm, you wanted ‘Kentucky’?";
+
+"rrJDim-yVYyLc" = "Just to confirm, you wanted ‘Wisconsin’?";
+
+"rrJDim-z0eTXn" = "Just to confirm, you wanted ‘Ohio’?";
+
+"s8vsZT" = "State";
+
+"sZGjj3" = "Virginia";
+
+"sgz0KY" = "New Jersey";
+
+"svVDXX" = "Nevada";
+
+"ttJ13I" = "Arkansas";
+
+"ualnF5" = "Michigan";
+
+"urHIrC" = "Alabama";
+
+"vOnmi6" = "Georgia";
+
+"vbXLz8" = "Minnesota";
+
+"vmPSBx" = "Oregon";
+
+"vsiTas" = "I owe uh";
+
+"w3BmTG" = "al uh bam uh";
+
+"w6eRIu" = "Tennessee";
+
+"x8rHO1" = "I'd uh hoe";
+
+"xssLOy" = "Nebraska";
+
+"y4XNn0" = "Kentucky";
+
+"yVYyLc" = "Wisconsin";
+
+"yk8phf" = "air is zone uh";
+
+"z0eTXn" = "Ohio";
+
+"zfrEWf" = "con ettiquette";
+
