@@ -53,7 +53,7 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
 
         DispatchQueue.global(qos: .userInitiated).async {
 
-            self.recipesData = self.recipeAPIFunctions.fetchRecipesData(forFoodsInSeason: self.foodsInSeason, numberOfRecipes: 1)
+            self.recipesData = self.recipeAPIFunctions.fetchRecipesData(forFoodsInSeason: self.foodsInSeason, numberOfRecipes: 10)
             self.cacheRecipeImages()
             DispatchQueue.main.async {
                 
@@ -126,6 +126,8 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
                 if success {
                     self.recipesData = []
                     self.recipeTableView.reloadData()
+                    self.spinner.startAnimating()
+
                     DispatchQueue.global(qos: .userInitiated).async {
 
                         self.recipesData = self.recipeAPIFunctions.fetchRecipesData(forFoodsInSeason: self.foodsInSeason, numberOfRecipes: 10)
@@ -179,7 +181,7 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
             
             self.recipesData = []
             self.recipeTableView.reloadData()
-
+            self.spinner.startAnimating()
             let defaults = UserDefaults.standard
             defaults.set(month, forKey:"currentMonth")
             self.currentMonth = months.firstIndex(of: month)!+1
