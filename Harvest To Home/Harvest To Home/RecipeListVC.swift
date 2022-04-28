@@ -239,9 +239,6 @@ class RecipeListVC: UIViewController, UITableViewDelegate, UITableViewDataSource
 
             recipe.recipeTitleLabel.translatesAutoresizingMaskIntoConstraints = false
             recipe.recipeTitleLabel.centerYAnchor.constraint(equalTo: recipe.recipeImageView.centerYAnchor).isActive = true
-//            recipe.recipeTitleLabel.widthAnchor.constraint(equalTo: view.widthAnchor, constant: -20).isActive = true
-//            recipe.recipeTitleLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor, constant: 10).isActive = true
-//            recipe.recipeTitleLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor).isActive = true
         }
 
         return recipe

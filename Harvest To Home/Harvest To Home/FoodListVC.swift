@@ -341,7 +341,7 @@ class FoodListVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
 
                         let nutrientInfoForFood: DetailedFoodNutrient = DetailedFoodNutrient(nutrient: nutrient.nutrientName, nutrientUnit: nutrient.unitName, nutrientValue: nutrientValue, nutrientPercent: Double(nutrient.value)/Double(foundValue))
                         foodNutrientsInfo.append(nutrientInfoForFood)
-//                        print("\(self.foodsInSeason[indexPath.row]) nutrient name \(nutrient.nutrientName) nutrient value \(nutrient.value) percent \(Double(nutrient.value)/Double(foundValue))")
+
                     }
                 }
             foodNutrientsInfo.sort(by: {$0.nutrientPercent > $1.nutrientPercent})

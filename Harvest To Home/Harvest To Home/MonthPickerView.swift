@@ -46,21 +46,3 @@ struct MonthPickerView: View {
 }
 
 
-//struct ContentView: View {
-//    @State private var showingSheet = false
-//
-//    var body: some View {
-//        Button("Click Here to Select State") {
-//            showingSheet.toggle()
-//        }
-//        .sheet(isPresented: $showingSheet) {
-//            LocationPickerView(vm: ViewModel())
-//        }
-//    }
-//}
-
-//struct ContentView_Previews: PreviewProvider {
-//    static var previews: some View {
-//        ContentView()
-//    }
-//}

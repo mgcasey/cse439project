@@ -438,11 +438,6 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
             }
             
         }
-
-    
-        
-        // Handle failure to get a user’s location
-//        couldNotFindLocationError(view: self)
         
     }
     

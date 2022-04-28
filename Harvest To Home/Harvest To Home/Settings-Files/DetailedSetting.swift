@@ -68,16 +68,5 @@ class DetailedSetting: UIViewController {
         settingsTextView.rightAnchor.constraint(equalTo: view.rightAnchor).isActive = true
         settingsTextView.bottomAnchor.constraint(equalTo: view.bottomAnchor).isActive = true
     }
-    
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
-    }
-    */
 
 }

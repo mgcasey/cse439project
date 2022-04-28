@@ -110,16 +110,7 @@ class DetailedRecipe: UIViewController {
         
         let textView = UILabel(frame: theTextFrame)
         textView.backgroundColor = UIColor.systemBackground
-//        textView.text = name
-//        scrollView.addSubview(textView)
-//
-//        textView.textAlignment = .center
-//        textView.font = headerFont
-//        textView.numberOfLines = 2
-//        textView.lineBreakMode = .byWordWrapping
-//        return currentObjectHeight + textView.frame.height
 
-//        let textView = UILabel()
         textView.text = name
         scrollView.addSubview(textView)
 
